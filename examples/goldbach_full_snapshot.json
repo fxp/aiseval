@@ -60,26 +60,32 @@
       "gpt-6.3-astra",
       "minimax-m4"
     ],
-    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens.",
+    "token_data_gap": "Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available.",
     "missing_fields": [
-      "per_model_desk_tokens",
-      "per_model_desk_usd_spend",
       "per_proof_model_header_in_lean_repo",
-      "signed_vs_unsigned_attribution_split_by_model",
       "live_write_probe_battery_on_production_desk",
       "open_ended_pairwise_votes_for_L3"
     ],
     "closed_gaps": [
       "analytical_probe_battery_results",
       "capability_composite_v2",
+      "capability_pairwise_proxy_not_l3",
       "confounder_sensitivity_tables",
       "efficiency_channel_mathbench_proofbench",
       "l2_conformance_via_probe_eval",
       "local_lean_model_header_parser",
+      "public_estimate_desk_tokens_usd",
+      "public_lean_attribution_sample",
       "rank_stability_loo_bootstrap",
       "sandbox_probe_battery_fixtures",
       "schema_report_alignment",
       "spearman_bootstrap_ci"
+    ],
+    "estimated_fields": [
+      "open_ended_pairwise_proxy_from_capability",
+      "per_model_desk_tokens",
+      "per_model_desk_usd_spend",
+      "signed_vs_unsigned_attribution_split_by_model"
     ]
   },
   "providers": [

@@ -77,21 +77,21 @@ def to_markdown(report: dict[str, Any]) -> str:
         "",
         "## Efficiency channel — tokens & cost (not Axis A)",
         "",
-        "| Model | Desk tokens | Acc/TB | MB $/cell | Lean/USD | Lean/MTok | PB cost | PB tokens |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Model | Desk tokens | Conf. | Desk USD est. | Acc/TB | MB $/cell | Lean/USD | PB tokens |",
+        "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in (report.get("efficiency_channel") or {}).get("rows") or []:
         lines.append(
-            "| {label} | {tok} | {atb} | {usd} | {lu} | {lm} | {pc} | {pt} |".format(
+            "| {label} | {tok} | {conf} | {desk_usd} | {atb} | {usd} | {lu} | {pt} |".format(
                 label=row["label"],
                 tok="—" if row.get("desk_tokens_total") is None else row["desk_tokens_total"],
+                conf=row.get("desk_tokens_confidence") or "—",
+                desk_usd="—" if row.get("desk_usd_est") is None else row["desk_usd_est"],
                 atb="—" if row.get("accepted_per_TB") is None else row["accepted_per_TB"],
                 usd="—"
                 if row.get("mathbench_cost_per_cell_usd") is None
                 else row["mathbench_cost_per_cell_usd"],
                 lu="—" if row.get("lean_correct_per_usd") is None else row["lean_correct_per_usd"],
-                lm="—" if row.get("lean_correct_per_MTok") is None else row["lean_correct_per_MTok"],
-                pc="—" if row.get("proofbench_cost_usd") is None else row["proofbench_cost_usd"],
                 pt="—"
                 if row.get("proofbench_tokens_per_test") is None
                 else row["proofbench_tokens_per_test"],
@@ -197,10 +197,34 @@ def to_markdown(report: dict[str, Any]) -> str:
             )
         lines.append("")
 
-    missing = (report.get("coverage") or {}).get("missing_fields") or []
+    cov2 = report.get("coverage") or {}
+    estimated = cov2.get("estimated_fields") or []
+    if estimated:
+        lines += [
+            "## Estimated from public data (proxies)",
+            "",
+        ]
+        for m in estimated:
+            lines.append(f"- `{m}`")
+        attr = ((report.get("diagnostics") or {}).get("public_estimates") or {}).get(
+            "lean_attribution_sample"
+        ) or {}
+        if attr:
+            lines += [
+                "",
+                (
+                    f"- Lean attribution sample `{attr.get('sample_id')}`: "
+                    f"signed={attr.get('signed_files')} unsigned={attr.get('unsigned_files')} "
+                    f"(signed share `{attr.get('signed_share')}`); by-model files "
+                    f"`{attr.get('by_model_file_counts')}`"
+                ),
+                f"- _{attr.get('note')}_",
+            ]
+        lines.append("")
+    missing = cov2.get("missing_fields") or []
     if missing:
         lines += [
-            "## Still missing (public-data boundary)",
+            "## Still missing (no public substitute)",
             "",
         ]
         for m in missing:

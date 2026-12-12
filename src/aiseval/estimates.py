@@ -1,0 +1,169 @@
+"""Public-data estimators for fields the desk does not publish.
+
+All outputs are labeled estimates/proxies and MUST stay in the efficiency /
+diagnostics channels — never Axis A capability raw.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .metrics import _parse_token_count
+
+
+def _m4_anchor(models: list[dict[str, Any]]) -> dict[str, float] | None:
+    for m in models:
+        if m.get("id") != "minimax-m4":
+            continue
+        tok = (m.get("tokens") or {}).get("tokens_total")
+        acc = int(m.get("accepted") or 0)
+        if tok and acc > 0:
+            return {
+                "tokens_total": float(tok),
+                "accepted": float(acc),
+                "tokens_per_accepted": float(tok) / acc,
+            }
+    return None
+
+
+def _scale_vs_m4(model: dict[str, Any], m4: dict[str, Any]) -> tuple[float, str]:
+    """Relative tokens-per-accepted scale vs M4 from ProofBench, else MathBench."""
+    m4_pb = ((m4.get("external_cost") or {}).get("proofbench") or {})
+    m_pb = ((model.get("external_cost") or {}).get("proofbench") or {})
+    m4_pb_t = _parse_token_count(m4_pb.get("tokens_per_test"))
+    m_pb_t = _parse_token_count(m_pb.get("tokens_per_test"))
+    if m4_pb_t and m_pb_t and m4_pb_t > 0:
+        return m_pb_t / m4_pb_t, "proofbench_tokens_per_test_vs_m4"
+
+    m4_mb = (m4.get("external_cost") or {}).get("mathbench_output_tokens_per_cell")
+    m_mb = (model.get("external_cost") or {}).get("mathbench_output_tokens_per_cell")
+    if m4_mb and m_mb and float(m4_mb) > 0:
+        return float(m_mb) / float(m4_mb), "mathbench_output_tokens_vs_m4"
+
+    return 1.0, "m4_tokens_per_accepted_prior"
+
+
+def estimate_desk_tokens_and_usd(models: list[dict[str, Any]]) -> dict[str, Any]:
+    """Estimate per-model desk tokens and USD from M4 self-report + external benches."""
+    anchor = _m4_anchor(models)
+    if not anchor:
+        return {"rows": [], "note": "No M4 token anchor; cannot estimate desk tokens."}
+
+    m4_row = next(m for m in models if m.get("id") == "minimax-m4")
+    rows: list[dict[str, Any]] = []
+    for m in models:
+        mid = m["id"]
+        acc = int(m.get("accepted") or 0)
+        scale, method = _scale_vs_m4(m, m4_row)
+        if mid == "minimax-m4":
+            tokens = anchor["tokens_total"]
+            conf = "self_report"
+            method = "saladday_zhihu_500B"
+        else:
+            tokens = acc * anchor["tokens_per_accepted"] * scale
+            conf = "estimate"
+        # USD: prefer MathBench implied $/MTok applied to estimated desk tokens.
+        ext = m.get("external_cost") or {}
+        mb_cost = ext.get("mathbench_cost_per_cell_usd")
+        mb_tok = ext.get("mathbench_output_tokens_per_cell")
+        usd = None
+        usd_method = None
+        if mb_cost and mb_tok and float(mb_tok) > 0:
+            usd_per_mtok = float(mb_cost) / (float(mb_tok) / 1e6)
+            usd = tokens / 1e6 * usd_per_mtok
+            usd_method = "mathbench_implied_usd_per_MTok_x_est_tokens"
+        elif mb_cost and acc > 0:
+            usd = acc * float(mb_cost)
+            usd_method = "accepted_x_mathbench_cost_per_cell"
+        pb = ext.get("proofbench") if isinstance(ext.get("proofbench"), dict) else {}
+        if usd is None and pb.get("cost_usd") is not None and acc > 0:
+            usd = acc * float(pb["cost_usd"])
+            usd_method = "accepted_x_proofbench_cost_usd"
+
+        rows.append(
+            {
+                "id": mid,
+                "accepted": acc,
+                "desk_tokens_est": round(tokens),
+                "desk_tokens_confidence": conf,
+                "desk_tokens_method": method,
+                "scale_vs_m4_tpa": round(scale, 4),
+                "desk_usd_est": None if usd is None else round(usd, 2),
+                "desk_usd_method": usd_method,
+                "tokens_per_accepted_est": None if acc <= 0 else round(tokens / acc),
+            }
+        )
+
+    return {
+        "anchor": {
+            "model": "minimax-m4",
+            "tokens_total": anchor["tokens_total"],
+            "accepted": anchor["accepted"],
+            "tokens_per_accepted": round(anchor["tokens_per_accepted"]),
+            "source": "saladday Zhihu 2026-12-09 (500B / ~7 days)",
+        },
+        "rows": rows,
+        "note": (
+            "Desk token totals other than M4 are extrapolated: "
+            "accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4). "
+            "USD uses MathBench implied $/MTok × estimated tokens when available. "
+            "These are public-data proxies, not platform /usage ledgers."
+        ),
+    }
+
+
+def estimate_attribution_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a frozen public Lean-tree scan into by-model / signed splits."""
+    by_model = dict(sample.get("by_model_file_counts") or {})
+    signed = int(sample.get("signed_files") or 0)
+    unsigned = int(sample.get("unsigned_files") or 0)
+    total = signed + unsigned
+    return {
+        "sample_id": sample.get("id"),
+        "sources": sample.get("sources") or [],
+        "n_files": sample.get("n_files"),
+        "by_model_file_counts": by_model,
+        "signed_files": signed,
+        "unsigned_files": unsigned,
+        "signed_share": None if total <= 0 else round(signed / total, 4),
+        "unsigned_share": None if total <= 0 else round(unsigned / total, 4),
+        "mapping": sample.get("mapping") or {},
+        "note": sample.get("note")
+        or (
+            "Public Lean mirrors rarely carry per-proof Model: headers; Authors/Codex lines "
+            "and methodology docs are used as attribution proxies."
+        ),
+    }
+
+
+def proxy_pairwise_from_capability(
+    capability_ranks: dict[str, float],
+    *,
+    top_n: int = 8,
+) -> dict[str, Any]:
+    """Deterministic pairwise preferences from capability relative ranks (NOT L3 votes)."""
+    ranked = sorted(capability_ranks.items(), key=lambda kv: (-kv[1], kv[0]))[:top_n]
+    votes: list[dict[str, Any]] = []
+    for i, (a, ra) in enumerate(ranked):
+        for b, rb in ranked[i + 1 :]:
+            if ra == rb:
+                continue
+            winner, loser = (a, b) if ra > rb else (b, a)
+            votes.append(
+                {
+                    "winner": winner,
+                    "loser": loser,
+                    "weight": 1.0,
+                    "source": "proxy_from_capability_relative_rank",
+                }
+            )
+    return {
+        "status": "proxy_only",
+        "n_votes": len(votes),
+        "pairwise_votes": votes,
+        "note": (
+            "Synthetic pairwise preferences derived from Axis A relative ranks. "
+            "This is a reproducibility aid, NOT ScienceArena-style human/blind votes, "
+            "and MUST NOT elevate conformance to L3."
+        ),
+    }

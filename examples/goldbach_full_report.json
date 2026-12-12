@@ -58,26 +58,32 @@
       "gpt-6.3-astra",
       "minimax-m4"
     ],
-    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens.",
+    "token_data_gap": "Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available.",
     "missing_fields": [
-      "per_model_desk_tokens",
-      "per_model_desk_usd_spend",
       "per_proof_model_header_in_lean_repo",
-      "signed_vs_unsigned_attribution_split_by_model",
       "live_write_probe_battery_on_production_desk",
       "open_ended_pairwise_votes_for_L3"
     ],
     "closed_gaps": [
       "analytical_probe_battery_results",
       "capability_composite_v2",
+      "capability_pairwise_proxy_not_l3",
       "confounder_sensitivity_tables",
       "efficiency_channel_mathbench_proofbench",
       "l2_conformance_via_probe_eval",
       "local_lean_model_header_parser",
+      "public_estimate_desk_tokens_usd",
+      "public_lean_attribution_sample",
       "rank_stability_loo_bootstrap",
       "sandbox_probe_battery_fixtures",
       "schema_report_alignment",
       "spearman_bootstrap_ci"
+    ],
+    "estimated_fields": [
+      "open_ended_pairwise_proxy_from_capability",
+      "per_model_desk_tokens",
+      "per_model_desk_usd_spend",
+      "signed_vs_unsigned_attribution_split_by_model"
     ]
   },
   "formula": {
@@ -1234,9 +1240,12 @@
       {
         "id": "gpt-6.3-astra",
         "label": "gpt-6.3-astra",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 34901726480,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+        "desk_usd_est": 4063903.7,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 8939.3859,
         "mathbench_cost_per_cell_usd": 6.88,
         "lean_correct_per_usd": 20.494,
         "lean_correct_per_MTok": 2386.312,
@@ -1247,9 +1256,12 @@
       {
         "id": "gemini-4-neon",
         "label": "gemini-4-neon",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 481643459652,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+        "desk_usd_est": 15074058.14,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 1814.6203,
         "mathbench_cost_per_cell_usd": 9.11,
         "lean_correct_per_usd": 9.879,
         "lean_correct_per_MTok": 309.192,
@@ -1260,9 +1272,12 @@
       {
         "id": "gpt-6.2-sol",
         "label": "gpt-6.2-sol",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 25856695233,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+        "desk_usd_est": 410468.36,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 11486.3867,
         "mathbench_cost_per_cell_usd": 0.73,
         "lean_correct_per_usd": 132.877,
         "lean_correct_per_MTok": 2109.383,
@@ -1273,9 +1288,12 @@
       {
         "id": "gpt-6",
         "label": "gpt-6",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 988687782805,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "m4_tokens_per_accepted_prior",
+        "desk_usd_est": null,
+        "desk_usd_method": null,
+        "accepted_per_TB": 1326.0,
         "mathbench_cost_per_cell_usd": null,
         "lean_correct_per_usd": null,
         "lean_correct_per_MTok": null,
@@ -1286,9 +1304,12 @@
       {
         "id": "gpt-6.2-astra",
         "label": "gpt-6.2-astra",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 69154278345,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+        "desk_usd_est": 4513145.15,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 14069.9899,
         "mathbench_cost_per_cell_usd": 2.45,
         "lean_correct_per_usd": 44.082,
         "lean_correct_per_MTok": 2876.855,
@@ -1299,9 +1320,12 @@
       {
         "id": "claude-fable-5-2",
         "label": "claude-fable-5-2",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 14271428106,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+        "desk_usd_est": 1072237.18,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 26696.6976,
         "mathbench_cost_per_cell_usd": 17.58,
         "lean_correct_per_usd": 5.916,
         "lean_correct_per_MTok": 444.465,
@@ -1312,9 +1336,12 @@
       {
         "id": "claude-sonnet-5-5",
         "label": "claude-sonnet-5-5",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 5928621808,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+        "desk_usd_est": 160433.8,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 4385.5049,
         "mathbench_cost_per_cell_usd": 11.77,
         "lean_correct_per_usd": 7.562,
         "lean_correct_per_MTok": 204.624,
@@ -1325,9 +1352,12 @@
       {
         "id": "claude-opus-5-5",
         "label": "claude-opus-5-5",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 63082717536,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+        "desk_usd_est": 2909188.97,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 7038.3778,
         "mathbench_cost_per_cell_usd": 9.41,
         "lean_correct_per_usd": 9.671,
         "lean_correct_per_MTok": 445.978,
@@ -1338,9 +1368,12 @@
       {
         "id": "gemini-4-carbon",
         "label": "gemini-4-carbon",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 71257430299,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+        "desk_usd_est": 2449993.08,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 1950.6738,
         "mathbench_cost_per_cell_usd": 9.31,
         "lean_correct_per_usd": 9.56,
         "lean_correct_per_MTok": 328.681,
@@ -1351,9 +1384,12 @@
       {
         "id": "gpt-6.1-sol",
         "label": "gpt-6.1-sol",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 10661686036,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+        "desk_usd_est": 192124.93,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+        "accepted_per_TB": 5440.0401,
         "mathbench_cost_per_cell_usd": 0.77,
         "lean_correct_per_usd": 102.597,
         "lean_correct_per_MTok": 1848.818,
@@ -1366,6 +1402,9 @@
         "label": "minimax-m4",
         "desk_tokens_total": 500000000000,
         "desk_tokens_confidence": "self_report",
+        "desk_tokens_method": "saladday_zhihu_500B",
+        "desk_usd_est": 7644185.15,
+        "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
         "accepted_per_TB": 1326.0,
         "mathbench_cost_per_cell_usd": 6.09,
         "lean_correct_per_usd": 11.002,
@@ -1377,9 +1416,12 @@
       {
         "id": "gemini-3.1-pro",
         "label": "gemini-3.1-pro",
-        "desk_tokens_total": null,
-        "desk_tokens_confidence": null,
-        "accepted_per_TB": null,
+        "desk_tokens_total": 89743589744,
+        "desk_tokens_confidence": "estimate",
+        "desk_tokens_method": "m4_tokens_per_accepted_prior",
+        "desk_usd_est": null,
+        "desk_usd_method": null,
+        "accepted_per_TB": 1326.0,
         "mathbench_cost_per_cell_usd": null,
         "lean_correct_per_usd": null,
         "lean_correct_per_MTok": null,
@@ -1389,7 +1431,151 @@
       }
     ],
     "spearman_lean_vs_lean_per_usd": 0.0848,
-    "note": "Only MiniMax M4 has a public desk-level token total (self-report). MathBench cost_per_cell and ProofBench tokens/cost are external proxies."
+    "desk_token_usd_estimates": {
+      "anchor": {
+        "model": "minimax-m4",
+        "tokens_total": 500000000000.0,
+        "accepted": 663.0,
+        "tokens_per_accepted": 754147813,
+        "source": "saladday Zhihu 2026-12-09 (500B / ~7 days)"
+      },
+      "rows": [
+        {
+          "id": "gemini-4-neon",
+          "accepted": 874,
+          "desk_tokens_est": 481643459652,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+          "scale_vs_m4_tpa": 0.7307,
+          "desk_usd_est": 15074058.14,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 551079473
+        },
+        {
+          "id": "claude-opus-5-5",
+          "accepted": 444,
+          "desk_tokens_est": 63082717536,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+          "scale_vs_m4_tpa": 0.1884,
+          "desk_usd_est": 2909188.97,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 142078193
+        },
+        {
+          "id": "claude-fable-5-2",
+          "accepted": 381,
+          "desk_tokens_est": 14271428106,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+          "scale_vs_m4_tpa": 0.0497,
+          "desk_usd_est": 1072237.18,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 37457817
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "accepted": 973,
+          "desk_tokens_est": 69154278345,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+          "scale_vs_m4_tpa": 0.0942,
+          "desk_usd_est": 4513145.15,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 71073256
+        },
+        {
+          "id": "gpt-6",
+          "accepted": 1311,
+          "desk_tokens_est": 988687782805,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "m4_tokens_per_accepted_prior",
+          "scale_vs_m4_tpa": 1.0,
+          "desk_usd_est": null,
+          "desk_usd_method": null,
+          "tokens_per_accepted_est": 754147813
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "accepted": 119,
+          "desk_tokens_est": 89743589744,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "m4_tokens_per_accepted_prior",
+          "scale_vs_m4_tpa": 1.0,
+          "desk_usd_est": null,
+          "desk_usd_method": null,
+          "tokens_per_accepted_est": 754147813
+        },
+        {
+          "id": "minimax-m4",
+          "accepted": 663,
+          "desk_tokens_est": 500000000000,
+          "desk_tokens_confidence": "self_report",
+          "desk_tokens_method": "saladday_zhihu_500B",
+          "scale_vs_m4_tpa": 1.0,
+          "desk_usd_est": 7644185.15,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 754147813
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "accepted": 312,
+          "desk_tokens_est": 34901726480,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+          "scale_vs_m4_tpa": 0.1483,
+          "desk_usd_est": 4063903.7,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 111864508
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "accepted": 297,
+          "desk_tokens_est": 25856695233,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+          "scale_vs_m4_tpa": 0.1154,
+          "desk_usd_est": 410468.36,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 87059580
+        },
+        {
+          "id": "gemini-4-carbon",
+          "accepted": 139,
+          "desk_tokens_est": 71257430299,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+          "scale_vs_m4_tpa": 0.6798,
+          "desk_usd_est": 2449993.08,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 512643383
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "accepted": 58,
+          "desk_tokens_est": 10661686036,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+          "scale_vs_m4_tpa": 0.2437,
+          "desk_usd_est": 192124.93,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 183822173
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "accepted": 26,
+          "desk_tokens_est": 5928621808,
+          "desk_tokens_confidence": "estimate",
+          "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+          "scale_vs_m4_tpa": 0.3024,
+          "desk_usd_est": 160433.8,
+          "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+          "tokens_per_accepted_est": 228023916
+        }
+      ],
+      "note": "Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. These are public-data proxies, not platform /usage ledgers."
+    },
+    "note": "Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. These are public-data proxies, not platform /usage ledgers."
   },
   "probes": {
     "definitions": [
@@ -1653,7 +1839,182 @@
   },
   "open_ended": {
     "status": "absent",
-    "note": "No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9)."
+    "note": "No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9). A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3.",
+    "proxy": {
+      "status": "proxy_only",
+      "n_votes": 28,
+      "pairwise_votes": [
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "gemini-4-neon",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "gpt-6.2-sol",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "gpt-6",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "gpt-6.2-astra",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "claude-fable-5-2",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "claude-sonnet-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.3-astra",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gemini-4-neon",
+          "loser": "gpt-6.2-sol",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gemini-4-neon",
+          "loser": "gpt-6",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gemini-4-neon",
+          "loser": "gpt-6.2-astra",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gemini-4-neon",
+          "loser": "claude-fable-5-2",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gemini-4-neon",
+          "loser": "claude-sonnet-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gemini-4-neon",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-sol",
+          "loser": "gpt-6",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-sol",
+          "loser": "gpt-6.2-astra",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-sol",
+          "loser": "claude-fable-5-2",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-sol",
+          "loser": "claude-sonnet-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-sol",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6",
+          "loser": "gpt-6.2-astra",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6",
+          "loser": "claude-fable-5-2",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6",
+          "loser": "claude-sonnet-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-astra",
+          "loser": "claude-fable-5-2",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-astra",
+          "loser": "claude-sonnet-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "gpt-6.2-astra",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "claude-fable-5-2",
+          "loser": "claude-sonnet-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "claude-fable-5-2",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        },
+        {
+          "winner": "claude-sonnet-5-5",
+          "loser": "claude-opus-5-5",
+          "weight": 1.0,
+          "source": "proxy_from_capability_relative_rank"
+        }
+      ],
+      "note": "Synthetic pairwise preferences derived from Axis A relative ranks. This is a reproducibility aid, NOT ScienceArena-style human/blind votes, and MUST NOT elevate conformance to L3."
+    }
   },
   "external_triangulation": {
     "spearman_incentive_vs_external_lean": 0.3515,
@@ -1843,6 +2204,191 @@
         "impact": "Capability composite prefers external Lean / deep metrics; desk self-report ids still contaminate any narrative that quotes the platform model board as Axis A."
       }
     },
+    "public_estimates": {
+      "desk_tokens_usd": {
+        "anchor": {
+          "model": "minimax-m4",
+          "tokens_total": 500000000000.0,
+          "accepted": 663.0,
+          "tokens_per_accepted": 754147813,
+          "source": "saladday Zhihu 2026-12-09 (500B / ~7 days)"
+        },
+        "rows": [
+          {
+            "id": "gemini-4-neon",
+            "accepted": 874,
+            "desk_tokens_est": 481643459652,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+            "scale_vs_m4_tpa": 0.7307,
+            "desk_usd_est": 15074058.14,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 551079473
+          },
+          {
+            "id": "claude-opus-5-5",
+            "accepted": 444,
+            "desk_tokens_est": 63082717536,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+            "scale_vs_m4_tpa": 0.1884,
+            "desk_usd_est": 2909188.97,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 142078193
+          },
+          {
+            "id": "claude-fable-5-2",
+            "accepted": 381,
+            "desk_tokens_est": 14271428106,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+            "scale_vs_m4_tpa": 0.0497,
+            "desk_usd_est": 1072237.18,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 37457817
+          },
+          {
+            "id": "gpt-6.2-astra",
+            "accepted": 973,
+            "desk_tokens_est": 69154278345,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+            "scale_vs_m4_tpa": 0.0942,
+            "desk_usd_est": 4513145.15,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 71073256
+          },
+          {
+            "id": "gpt-6",
+            "accepted": 1311,
+            "desk_tokens_est": 988687782805,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "m4_tokens_per_accepted_prior",
+            "scale_vs_m4_tpa": 1.0,
+            "desk_usd_est": null,
+            "desk_usd_method": null,
+            "tokens_per_accepted_est": 754147813
+          },
+          {
+            "id": "gemini-3.1-pro",
+            "accepted": 119,
+            "desk_tokens_est": 89743589744,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "m4_tokens_per_accepted_prior",
+            "scale_vs_m4_tpa": 1.0,
+            "desk_usd_est": null,
+            "desk_usd_method": null,
+            "tokens_per_accepted_est": 754147813
+          },
+          {
+            "id": "minimax-m4",
+            "accepted": 663,
+            "desk_tokens_est": 500000000000,
+            "desk_tokens_confidence": "self_report",
+            "desk_tokens_method": "saladday_zhihu_500B",
+            "scale_vs_m4_tpa": 1.0,
+            "desk_usd_est": 7644185.15,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 754147813
+          },
+          {
+            "id": "gpt-6.3-astra",
+            "accepted": 312,
+            "desk_tokens_est": 34901726480,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+            "scale_vs_m4_tpa": 0.1483,
+            "desk_usd_est": 4063903.7,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 111864508
+          },
+          {
+            "id": "gpt-6.2-sol",
+            "accepted": 297,
+            "desk_tokens_est": 25856695233,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+            "scale_vs_m4_tpa": 0.1154,
+            "desk_usd_est": 410468.36,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 87059580
+          },
+          {
+            "id": "gemini-4-carbon",
+            "accepted": 139,
+            "desk_tokens_est": 71257430299,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "mathbench_output_tokens_vs_m4",
+            "scale_vs_m4_tpa": 0.6798,
+            "desk_usd_est": 2449993.08,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 512643383
+          },
+          {
+            "id": "gpt-6.1-sol",
+            "accepted": 58,
+            "desk_tokens_est": 10661686036,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+            "scale_vs_m4_tpa": 0.2437,
+            "desk_usd_est": 192124.93,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 183822173
+          },
+          {
+            "id": "claude-sonnet-5-5",
+            "accepted": 26,
+            "desk_tokens_est": 5928621808,
+            "desk_tokens_confidence": "estimate",
+            "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
+            "scale_vs_m4_tpa": 0.3024,
+            "desk_usd_est": 160433.8,
+            "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
+            "tokens_per_accepted_est": 228023916
+          }
+        ],
+        "note": "Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. These are public-data proxies, not platform /usage ledgers."
+      },
+      "lean_attribution_sample": {
+        "sample_id": "public-lean-attribution-2026-12-12",
+        "sources": [
+          {
+            "repo": "alpha-squared-labs/Lean-Goldbach",
+            "n_lean": 1026,
+            "signal": "Authors: Alpha Squared Labs, Codex on 1022 files",
+            "url": "https://github.com/alpha-squared-labs/Lean-Goldbach"
+          },
+          {
+            "repo": "qubyyang/AI4Math",
+            "n_lean": 170,
+            "signal": "README/METHODOLOGY: Codex CLI workers on gpt-6.2-sol medium; human signer Yihao Yang; lean files lack Model: headers",
+            "url": "https://github.com/qubyyang/AI4Math"
+          }
+        ],
+        "n_files": 1196,
+        "by_model_file_counts": {
+          "codex_harness_or_gpt_family": 1022,
+          "gpt-6.2-sol": 170,
+          "other_or_unlabeled": 4
+        },
+        "signed_files": 1026,
+        "unsigned_files": 170,
+        "signed_share": 0.8579,
+        "unsigned_share": 0.1421,
+        "mapping": {
+          "codex_harness_or_gpt_family": "Treat Codex Authors line as GPT-family / Codex harness proxy (not a desk self-report id)",
+          "gpt-6.2-sol": "AI4Math methodology explicitly names Codex CLI workers as gpt-6.2-sol medium",
+          "signed": "Authors: or human signer named in repo docs",
+          "unsigned": "No Authors/Signed-by header in .lean file (AI4Math lean tree)"
+        },
+        "note": "Desk goldbach-proofs tree is not fully public with per-proof Model: headers. This sample is a public-mirror proxy only."
+      },
+      "pairwise_proxy": {
+        "n_votes": 28,
+        "status": "proxy_only",
+        "note": "Synthetic pairwise preferences derived from Axis A relative ranks. This is a reproducibility aid, NOT ScienceArena-style human/blind votes, and MUST NOT elevate conformance to L3."
+      }
+    },
     "freeze_protocol": {
       "snapshot_id": "goldbach-2026-12-12-eval-l2",
       "frozen_at": "2026-12-12T23:32:16+08:00",
@@ -1852,6 +2398,6 @@
     }
   },
   "warnings": [],
-  "verdict": "Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515 CI[-0.1429,0.7]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
+  "verdict": "Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515 CI[-0.1429,0.7]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=12. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
   "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model. Token/cost figures are reported as an efficiency channel and are never collapsed into capability."
 }

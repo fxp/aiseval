@@ -10,7 +10,7 @@ AISEval does not emit a single model IQ score. Incentive rankings are Axis C, no
 
 ## Verdict
 
-Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515 CI[-0.1429,0.7]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
+Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515 CI[-0.1429,0.7]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=12. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
 
 ## Formula
 
@@ -25,7 +25,7 @@ Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). cap
 - Deep metrics models: claude-fable-5-2, claude-opus-5-5, gemini-4-neon, gpt-6, gpt-6.2-astra, gpt-6.2-sol, minimax-m4
 - External Lean models: claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, gemini-4-carbon, gemini-4-neon, gpt-6.1-sol, gpt-6.2-astra, gpt-6.2-sol, gpt-6.3-astra, minimax-m4
 - Desk token models: minimax-m4
-- Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens.
+- Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available.
 
 ## Axis A — model capability (relative)
 
@@ -46,22 +46,22 @@ Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). cap
 
 ## Efficiency channel — tokens & cost (not Axis A)
 
-| Model | Desk tokens | Acc/TB | MB $/cell | Lean/USD | Lean/MTok | PB cost | PB tokens |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| gpt-6.3-astra | — | — | 6.88 | 20.494 | 2386.312 | — | — |
-| gemini-4-neon | — | — | 9.11 | 9.879 | 309.192 | — | — |
-| gpt-6.2-sol | — | — | 0.73 | 132.877 | 2109.383 | — | — |
-| gpt-6 | — | — | — | — | — | — | — |
-| gpt-6.2-astra | — | — | 2.45 | 44.082 | 2876.855 | — | — |
-| claude-fable-5-2 | — | — | 17.58 | 5.916 | 444.465 | 0.79 | 69040.0 |
-| claude-sonnet-5-5 | — | — | 11.77 | 7.562 | 204.624 | 0.52 | 420280.0 |
-| claude-opus-5-5 | — | — | 9.41 | 9.671 | 445.978 | 0.92 | 261870.0 |
-| gemini-4-carbon | — | — | 9.31 | 9.56 | 328.681 | — | — |
-| gpt-6.1-sol | — | — | 0.77 | 102.597 | 1848.818 | 0.23 | 338810.0 |
-| minimax-m4 | 500000000000 | 1326.0 | 6.09 | 11.002 | 168.197 | 0.31 | 1390000.0 |
-| gemini-3.1-pro | — | — | — | — | — | — | — |
+| Model | Desk tokens | Conf. | Desk USD est. | Acc/TB | MB $/cell | Lean/USD | PB tokens |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| gpt-6.3-astra | 34901726480 | estimate | 4063903.7 | 8939.3859 | 6.88 | 20.494 | — |
+| gemini-4-neon | 481643459652 | estimate | 15074058.14 | 1814.6203 | 9.11 | 9.879 | — |
+| gpt-6.2-sol | 25856695233 | estimate | 410468.36 | 11486.3867 | 0.73 | 132.877 | — |
+| gpt-6 | 988687782805 | estimate | — | 1326.0 | — | — | — |
+| gpt-6.2-astra | 69154278345 | estimate | 4513145.15 | 14069.9899 | 2.45 | 44.082 | — |
+| claude-fable-5-2 | 14271428106 | estimate | 1072237.18 | 26696.6976 | 17.58 | 5.916 | 69040.0 |
+| claude-sonnet-5-5 | 5928621808 | estimate | 160433.8 | 4385.5049 | 11.77 | 7.562 | 420280.0 |
+| claude-opus-5-5 | 63082717536 | estimate | 2909188.97 | 7038.3778 | 9.41 | 9.671 | 261870.0 |
+| gemini-4-carbon | 71257430299 | estimate | 2449993.08 | 1950.6738 | 9.31 | 9.56 | — |
+| gpt-6.1-sol | 10661686036 | estimate | 192124.93 | 5440.0401 | 0.77 | 102.597 | 338810.0 |
+| minimax-m4 | 500000000000 | self_report | 7644185.15 | 1326.0 | 6.09 | 11.002 | 1390000.0 |
+| gemini-3.1-pro | 89743589744 | estimate | — | 1326.0 | — | — | — |
 
-_Only MiniMax M4 has a public desk-level token total (self-report). MathBench cost_per_cell and ProofBench tokens/cost are external proxies._
+_Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. These are public-data proxies, not platform /usage ledgers._
 
 ## Axis B — operations / fleet
 
@@ -134,12 +134,19 @@ _Only MiniMax M4 has a public desk-level token total (self-report). MathBench co
 | gpt-6 | 0.082 | 72.7 | no |
 | gemini-4-neon | 0.035 | 90.9 | no |
 
-## Still missing (public-data boundary)
+## Estimated from public data (proxies)
 
+- `open_ended_pairwise_proxy_from_capability`
 - `per_model_desk_tokens`
 - `per_model_desk_usd_spend`
-- `per_proof_model_header_in_lean_repo`
 - `signed_vs_unsigned_attribution_split_by_model`
+
+- Lean attribution sample `public-lean-attribution-2026-12-12`: signed=1026 unsigned=170 (signed share `0.8579`); by-model files `{'codex_harness_or_gpt_family': 1022, 'gpt-6.2-sol': 170, 'other_or_unlabeled': 4}`
+- _Desk goldbach-proofs tree is not fully public with per-proof Model: headers. This sample is a public-mirror proxy only._
+
+## Still missing (no public substitute)
+
+- `per_proof_model_header_in_lean_repo`
 - `live_write_probe_battery_on_production_desk`
 - `open_ended_pairwise_votes_for_L3`
 
@@ -147,7 +154,7 @@ _Only MiniMax M4 has a public desk-level token total (self-report). MathBench co
 ## Open-ended track (L3)
 
 - Status: `absent`
-- No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9).
+- No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9). A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3.
 
 ## Ledgers
 

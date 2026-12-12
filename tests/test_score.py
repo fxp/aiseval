@@ -41,7 +41,11 @@ def test_full_snapshot_v2_and_efficiency():
     report = score_snapshot(data)
     assert len(report["axes"]["A"]["rows"]) == 12
     assert report["coverage"]["token_data_models"] == ["minimax-m4"]
-    assert "per_model_desk_tokens" in report["coverage"]["missing_fields"]
+    assert "per_model_desk_tokens" in report["coverage"]["estimated_fields"]
+    assert "live_write_probe_battery_on_production_desk" in report["coverage"]["missing_fields"]
+    assert report["efficiency_channel"]["rows"]
+    assert all(r.get("desk_tokens_total") is not None for r in report["efficiency_channel"]["rows"])
+    assert (report.get("open_ended") or {}).get("proxy", {}).get("status") == "proxy_only"
     # Sparse models without Lean/deep must not win on zero cuts alone.
     raw = {r["id"]: r["capability_raw_for_ranking_only"] for r in report["axes"]["A"]["rows"]}
     assert raw["gemini-3.1-pro"] == 0.0

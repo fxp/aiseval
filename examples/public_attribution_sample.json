@@ -1,0 +1,33 @@
+{
+  "id": "public-lean-attribution-2026-12-12",
+  "frozen_at": "2026-12-12T23:55:00+08:00",
+  "n_files": 1196,
+  "signed_files": 1026,
+  "unsigned_files": 170,
+  "by_model_file_counts": {
+    "codex_harness_or_gpt_family": 1022,
+    "gpt-6.2-sol": 170,
+    "other_or_unlabeled": 4
+  },
+  "sources": [
+    {
+      "repo": "alpha-squared-labs/Lean-Goldbach",
+      "n_lean": 1026,
+      "signal": "Authors: Alpha Squared Labs, Codex on 1022 files",
+      "url": "https://github.com/alpha-squared-labs/Lean-Goldbach"
+    },
+    {
+      "repo": "qubyyang/AI4Math",
+      "n_lean": 170,
+      "signal": "README/METHODOLOGY: Codex CLI workers on gpt-6.2-sol medium; human signer Yihao Yang; lean files lack Model: headers",
+      "url": "https://github.com/qubyyang/AI4Math"
+    }
+  ],
+  "mapping": {
+    "codex_harness_or_gpt_family": "Treat Codex Authors line as GPT-family / Codex harness proxy (not a desk self-report id)",
+    "gpt-6.2-sol": "AI4Math methodology explicitly names Codex CLI workers as gpt-6.2-sol medium",
+    "signed": "Authors: or human signer named in repo docs",
+    "unsigned": "No Authors/Signed-by header in .lean file (AI4Math lean tree)"
+  },
+  "note": "Desk goldbach-proofs tree is not fully public with per-proof Model: headers. This sample is a public-mirror proxy only."
+}

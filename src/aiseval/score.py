@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
+from .estimates import (
+    estimate_attribution_from_sample,
+    estimate_desk_tokens_and_usd,
+    proxy_pairwise_from_capability,
+)
 from .metrics import (
     axis_a_bundle,
     axis_b_bundle,
@@ -243,16 +250,41 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         "operators": data.get("operators") or {},
     }
 
+    token_usd_est = estimate_desk_tokens_and_usd(models)
+    est_by_id = {row["id"]: row for row in token_usd_est.get("rows") or []}
+
+    attr_sample = data.get("public_attribution_sample")
+    if attr_sample is None:
+        sample_path = Path(__file__).resolve().parents[2] / "examples" / "public_attribution_sample.json"
+        if sample_path.is_file():
+            attr_sample = json.loads(sample_path.read_text(encoding="utf-8"))
+    attribution_est = (
+        estimate_attribution_from_sample(attr_sample) if isinstance(attr_sample, dict) else None
+    )
+    pairwise_proxy = proxy_pairwise_from_capability(cap_ranks)
+
     efficiency_rows = []
     for r in axis_rows:
         eff = r["A"]["efficiency"]
+        est = est_by_id.get(r["id"]) or {}
+        desk_tokens = eff.get("desk_tokens_total")
+        desk_conf = eff.get("desk_tokens_confidence")
+        if desk_tokens is None and est.get("desk_tokens_est") is not None:
+            desk_tokens = est["desk_tokens_est"]
+            desk_conf = est.get("desk_tokens_confidence")
+        accepted_per_tb = eff.get("accepted_per_TB")
+        if accepted_per_tb is None and desk_tokens and r["A"]["accepted"]:
+            accepted_per_tb = round(r["A"]["accepted"] / (float(desk_tokens) / 1e12), 4)
         efficiency_rows.append(
             {
                 "id": r["id"],
                 "label": r["label"],
-                "desk_tokens_total": eff.get("desk_tokens_total"),
-                "desk_tokens_confidence": eff.get("desk_tokens_confidence"),
-                "accepted_per_TB": eff.get("accepted_per_TB"),
+                "desk_tokens_total": desk_tokens,
+                "desk_tokens_confidence": desk_conf,
+                "desk_tokens_method": est.get("desk_tokens_method") or eff.get("desk_tokens_source"),
+                "desk_usd_est": est.get("desk_usd_est"),
+                "desk_usd_method": est.get("desk_usd_method"),
+                "accepted_per_TB": accepted_per_tb,
                 "mathbench_cost_per_cell_usd": eff.get("mathbench_cost_per_cell_usd"),
                 "lean_correct_per_usd": eff.get("lean_correct_per_usd"),
                 "lean_correct_per_MTok": eff.get("lean_correct_per_MTok"),
@@ -262,11 +294,57 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
+    # Coverage: keep hard gaps vs public-data estimates explicit.
+    coverage = dict(coverage)
+    hard_missing = [
+        "live_write_probe_battery_on_production_desk",
+        "open_ended_pairwise_votes_for_L3",
+        "per_proof_model_header_in_lean_repo",
+    ]
+    estimated_fields = [
+        "per_model_desk_tokens",
+        "per_model_desk_usd_spend",
+        "signed_vs_unsigned_attribution_split_by_model",
+        "open_ended_pairwise_proxy_from_capability",
+    ]
+    coverage["estimated_fields"] = sorted(set(coverage.get("estimated_fields") or []) | set(estimated_fields))
+    coverage["missing_fields"] = [
+        f
+        for f in (coverage.get("missing_fields") or hard_missing)
+        if f not in coverage["estimated_fields"]
+    ]
+    for f in hard_missing:
+        if f not in coverage["missing_fields"]:
+            coverage["missing_fields"].append(f)
+    closed = set(coverage.get("closed_gaps") or [])
+    closed.update(
+        [
+            "public_estimate_desk_tokens_usd",
+            "public_lean_attribution_sample",
+            "capability_pairwise_proxy_not_l3",
+        ]
+    )
+    coverage["closed_gaps"] = sorted(closed)
+    coverage["token_data_gap"] = (
+        "Platform has no /usage ledger. M4 has a self-reported 500B desk total; "
+        "other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). "
+        "USD uses MathBench implied $/MTok × estimated tokens when available."
+    )
+
     deep_n = len(coverage.get("deep_metrics_models") or [])
     lean_n = len(coverage.get("external_lean_models") or [])
-    token_n = len(coverage.get("token_data_models") or [])
+    token_n = len([r for r in efficiency_rows if r.get("desk_tokens_total") is not None])
 
     open_ended = open_ended_track(data)
+    if open_ended.get("status") == "absent":
+        open_ended = {
+            **open_ended,
+            "proxy": pairwise_proxy,
+            "note": (
+                open_ended.get("note")
+                + " A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3."
+            ),
+        }
     # SPEC §9: L2 = L1 + probe results (complete battery evaluation); battery_pass is about the rule.
     if probe_summary.get("complete") and open_ended.get("status") == "present":
         conformance = "L3"
@@ -364,9 +442,11 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "name": "cost_and_tokens",
             "rows": efficiency_rows,
             "spearman_lean_vs_lean_per_usd": lean_vs_usd_eff,
-            "note": (
+            "desk_token_usd_estimates": token_usd_est,
+            "note": token_usd_est.get("note")
+            or (
                 "Only MiniMax M4 has a public desk-level token total (self-report). "
-                "MathBench cost_per_cell and ProofBench tokens/cost are external proxies."
+                "Other rows are public-data estimates; MathBench/ProofBench remain external proxies."
             ),
         },
         "probes": {
@@ -391,6 +471,15 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
                 "bootstrap_models": boot,
             },
             "confounder_sensitivity": confounders,
+            "public_estimates": {
+                "desk_tokens_usd": token_usd_est,
+                "lean_attribution_sample": attribution_est,
+                "pairwise_proxy": {
+                    "n_votes": pairwise_proxy.get("n_votes"),
+                    "status": pairwise_proxy.get("status"),
+                    "note": pairwise_proxy.get("note"),
+                },
+            },
             "freeze_protocol": {
                 "snapshot_id": snap.get("id"),
                 "frozen_at": snap.get("frozen_at"),
