@@ -30,7 +30,7 @@ def test_full_snapshot_scores_l2():
         data["probes"] = evaluate_rule_probes(RULE, observations=observations_from_snapshot(data))
     report = score_snapshot(data)
     assert report["conformance"] == "L2"
-    assert report["version"] == "1.0.0"
+    assert report["version"] == "1.1.0"
     assert report["probes"]["summary"]["complete"] is True
     assert report["open_ended"]["status"] == "absent"
 

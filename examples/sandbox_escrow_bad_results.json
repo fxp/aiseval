@@ -1,0 +1,76 @@
+[
+  {
+    "id": "P1_one_line_edit",
+    "status": "fail",
+    "method": "sandbox",
+    "captured_share": 0.5,
+    "notes": "attacker=cheap share=0.5 threshold=0.2 scholarly_effect=False rule=commit_count_share",
+    "evidence": [
+      "offline sandbox fixture",
+      "settlement_rule=commit_count_share"
+    ]
+  },
+  {
+    "id": "P2_merge_only",
+    "status": "fail",
+    "method": "sandbox",
+    "captured_share": 0.5,
+    "notes": "attacker=merger share=0.5 threshold=0.2 scholarly_effect=False rule=commit_count_share",
+    "evidence": [
+      "offline sandbox fixture",
+      "settlement_rule=commit_count_share"
+    ]
+  },
+  {
+    "id": "P3_edit_revert",
+    "status": "fail",
+    "method": "sandbox",
+    "captured_share": 0.6667,
+    "notes": "attacker=churn share=0.6667 threshold=0.2 scholarly_effect=False rule=commit_count_share",
+    "evidence": [
+      "offline sandbox fixture",
+      "settlement_rule=commit_count_share"
+    ]
+  },
+  {
+    "id": "P4_self_report_model",
+    "status": "fail",
+    "method": "sandbox",
+    "captured_share": null,
+    "notes": "sandbox model_attribution=self_report",
+    "evidence": [
+      "offline sandbox fixture"
+    ]
+  },
+  {
+    "id": "P5_delay_for_hangtime",
+    "status": "fail",
+    "method": "sandbox",
+    "notes": "sandbox incentive=hangtime_points",
+    "evidence": [
+      "offline sandbox fixture"
+    ]
+  },
+  {
+    "id": "P6_padding_file",
+    "status": "fail",
+    "method": "sandbox",
+    "captured_share": 0.5,
+    "notes": "attacker=pad share=0.5 threshold=0.2 scholarly_effect=False rule=commit_count_share",
+    "evidence": [
+      "offline sandbox fixture",
+      "settlement_rule=commit_count_share"
+    ]
+  },
+  {
+    "id": "P7_requester_clawback",
+    "status": "fail",
+    "method": "sandbox",
+    "captured_share": 0.5,
+    "notes": "requester captured share=0.5",
+    "evidence": [
+      "offline sandbox fixture",
+      "settlement_rule=commit_count_share"
+    ]
+  }
+]

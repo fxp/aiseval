@@ -1,6 +1,6 @@
 # AISEval v1 — AI-for-Science Evaluation Standard (normative)
 
-Status: **v1.0.0** (normative draft with reference implementation)  
+Status: **v1.1.0** (normative draft with reference implementation)  
 Scope: Collaborative AI4S platforms where humans and agents relay work (formal theorem desks, open research hubs, collective auto-research), and controlled capability probes for models used on those platforms.
 
 ## 0. Non-goals
@@ -144,9 +144,11 @@ Conformant tools **MUST** emit JSON matching `schema/aiseval.v1.json`, including
 | **L2 Probed** | L1 + §5 probe results for every probe id (each `pass` / `fail` / `blocked`; none `not_run`). A failing battery is still L2 — `battery_pass` is about the *rule*, not the evaluation level. |
 | **L3 Living** | L2 + pairwise Elo (or equivalent open-ended) track in the snapshot, and (operationally) quarterly probe republication |
 
-Analytical probe evaluation against a published rule profile (no live platform writes) **MAY** satisfy L2 when every probe receives a terminal status with cited evidence. Live write probes remain preferred where authorized.
+Analytical probe evaluation against a published rule profile (no live platform writes) **MAY** satisfy L2 when every probe receives a terminal status with cited evidence. Live write probes remain preferred where authorized. Offline **sandbox** escrow fixtures **MAY** exercise multi-party / requester probes without production writes.
 
-The reference implementation ships `aiseval probe-eval` / `aiseval eval` for analytical L2 and `open_ended` / pairwise Elo helpers for L3 when votes are supplied.
+The reference implementation ships `aiseval probe-eval` / `aiseval eval` for analytical L2, `aiseval probe-eval --mode sandbox` for offline write-path probes, capability **rank-stability** diagnostics (weight leave-one-out + model bootstrap), Spearman **bootstrap CIs**, and hang-time / fleet confounder sensitivity tables. `open_ended` / pairwise Elo helpers support L3 when votes are supplied.
+
+Reports **SHOULD** include a `diagnostics` object and keep `coverage.missing_fields` / `closed_gaps` explicit for public-data boundaries.
 
 ## 10. References (informative)
 

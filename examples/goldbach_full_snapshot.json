@@ -71,10 +71,15 @@
     ],
     "closed_gaps": [
       "analytical_probe_battery_results",
-      "l2_conformance_via_probe_eval",
-      "efficiency_channel_mathbench_proofbench",
       "capability_composite_v2",
-      "schema_report_alignment"
+      "confounder_sensitivity_tables",
+      "efficiency_channel_mathbench_proofbench",
+      "l2_conformance_via_probe_eval",
+      "local_lean_model_header_parser",
+      "rank_stability_loo_bootstrap",
+      "sandbox_probe_battery_fixtures",
+      "schema_report_alignment",
+      "spearman_bootstrap_ci"
     ]
   },
   "providers": [

@@ -121,11 +121,15 @@ def to_markdown(report: dict[str, Any]) -> str:
         )
 
     sens = report["axes"]["C"].get("sensitivity") or {}
+    lean_d = sens.get("spearman_incentive_vs_external_lean_detail") or {}
+    lean_ci = ""
+    if lean_d.get("ci_low") is not None:
+        lean_ci = f" · CI95 [{lean_d.get('ci_low')}, {lean_d.get('ci_high')}] (n={lean_d.get('n')})"
     lines += [
         "",
         "## Axis C — platform mechanism",
         "",
-        f"- Spearman(incentive, external Lean) = `{sens.get('spearman_incentive_vs_external_lean')}`",
+        f"- Spearman(incentive, external Lean) = `{sens.get('spearman_incentive_vs_external_lean')}`{lean_ci}",
         f"- Spearman(incentive, accepted) = `{sens.get('spearman_incentive_vs_accepted')}`",
         f"- Spearman(accepted, external Lean) = `{sens.get('spearman_accepted_vs_external_lean')}`",
         f"- Spearman(incentive, points/accepted) = `{sens.get('spearman_incentive_vs_points_per_accepted')}`",
@@ -161,6 +165,47 @@ def to_markdown(report: dict[str, Any]) -> str:
         if len(notes) > 80:
             notes = notes[:77] + "..."
         lines.append(f"| {row.get('id')} | {row.get('status')} | {notes or '—'} |")
+
+    diag = report.get("diagnostics") or {}
+    stab = (diag.get("capability_rank_stability") or {}).get("bootstrap_models") or {}
+    loo = (diag.get("capability_rank_stability") or {}).get("leave_one_out_weights") or {}
+    conf = diag.get("confounder_sensitivity") or {}
+    hang = conf.get("hangtime_strip") or {}
+    lines += [
+        "",
+        "## Diagnostics — rank stability & confounders",
+        "",
+        f"- Bootstrap Kendall τ (capability ranks): `{stab.get('mean_kendall_tau')}` "
+        f"CI95 [{stab.get('ci_low')}, {stab.get('ci_high')}] · top1 retention `{stab.get('top1_retention_rate')}`",
+        f"- Leave-one-out weights: min τ `{loo.get('min_kendall_tau')}` · top1 flips `{loo.get('top1_flip_count')}` "
+        f"(baseline top1 `{loo.get('baseline_top1')}`)",
+        f"- Hang-time strip proxy Kendall(incentive ranks, accepted ranks) = "
+        f"`{hang.get('kendall_incentive_vs_accepted_ranks')}`",
+        f"- Self-report model ids: {(conf.get('self_report_model_ids') or {}).get('impact')}",
+        "",
+    ]
+    hhi_rows = ((conf.get("fleet_hhi_vs_capability") or {}).get("rows")) or []
+    if hhi_rows:
+        lines += [
+            "| Model | HHI | Cap. rel. rank | High conc. |",
+            "| --- | ---: | ---: | --- |",
+        ]
+        for row in hhi_rows[:12]:
+            lines.append(
+                f"| {row.get('id')} | {row.get('hhi')} | {row.get('capability_relative_rank')} | "
+                f"{'yes' if row.get('high_concentration') else 'no'} |"
+            )
+        lines.append("")
+
+    missing = (report.get("coverage") or {}).get("missing_fields") or []
+    if missing:
+        lines += [
+            "## Still missing (public-data boundary)",
+            "",
+        ]
+        for m in missing:
+            lines.append(f"- `{m}`")
+        lines.append("")
 
     oe = report.get("open_ended") or {}
     lines += [

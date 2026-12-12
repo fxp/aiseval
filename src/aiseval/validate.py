@@ -56,6 +56,30 @@ def validate_snapshot(data: dict[str, Any]) -> list[str]:
     if "probes" in data and data["probes"] is not None:
         if not isinstance(data["probes"], list):
             raise ValidationError("probes must be an array when present")
+        allowed = {"pass", "fail", "not_run", "blocked"}
+        for i, pr in enumerate(data["probes"]):
+            if not isinstance(pr, dict):
+                raise ValidationError(f"probes[{i}] must be an object")
+            if "id" not in pr or not pr["id"]:
+                raise ValidationError(f"probes[{i}]: id required")
+            st = pr.get("status")
+            if st not in allowed:
+                raise ValidationError(f"probes[{i}]: status must be one of {sorted(allowed)}")
+            if "method" in pr and pr["method"] not in (None, "analytical", "sandbox", "live"):
+                warnings.append(f"probes[{i}]: unusual method={pr['method']!r}")
+
+    cov = data.get("coverage")
+    if cov is not None:
+        if not isinstance(cov, dict):
+            raise ValidationError("coverage must be an object when present")
+        mf = cov.get("missing_fields")
+        if mf is not None:
+            if not isinstance(mf, list) or not all(isinstance(x, str) and x for x in mf):
+                raise ValidationError("coverage.missing_fields must be an array of non-empty strings")
+        cg = cov.get("closed_gaps")
+        if cg is not None:
+            if not isinstance(cg, list) or not all(isinstance(x, str) and x for x in cg):
+                raise ValidationError("coverage.closed_gaps must be an array of non-empty strings")
 
     if not data.get("responsibility_signer"):
         warnings.append("responsibility_signer missing — L1 reports should name a human contact")

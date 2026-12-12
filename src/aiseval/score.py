@@ -1,4 +1,4 @@
-"""Build an AISEval L1 report from a frozen snapshot."""
+"""Build an AISEval L1+ report from a frozen snapshot."""
 
 from __future__ import annotations
 
@@ -9,14 +9,15 @@ from .metrics import (
     axis_b_bundle,
     axis_c_bundle,
     relative_ranks,
-    spearman,
+    spearman_detail,
 )
 from .openended import open_ended_track
-from .probes import battery_status, list_probes
+from .probes import RULE_PROFILES, battery_status, list_probes
+from .stability import bootstrap_rank_stability, confounder_sensitivity_table, leave_one_out_weights
 from .validate import validate_snapshot
 
-STANDARD_VERSION = "1.0.0"
-IMPLEMENTATION = "aiseval==1.0.0"
+STANDARD_VERSION = "1.1.0"
+IMPLEMENTATION = "aiseval==1.1.0"
 
 DISCLAIMER = (
     "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, "
@@ -38,7 +39,7 @@ CAPABILITY_WEIGHTS = {
 }
 
 
-def _capability_composite(a: dict[str, Any]) -> float:
+def _capability_composite(a: dict[str, Any], weights: dict[str, float] | None = None) -> float:
     """Weighted 0–100 composite for relative ranking only — never a published IQ.
 
     v2 changes vs v1:
@@ -48,6 +49,7 @@ def _capability_composite(a: dict[str, Any]) -> float:
     - Keep refute/milestone as small bonuses, not volume scores.
     - Token efficiency stays outside this composite (see efficiency channel).
     """
+    w = weights or CAPABILITY_WEIGHTS
     weighted: list[tuple[float, float]] = []
     has_lean = a.get("external_lean_pct") is not None
     has_deep = any(
@@ -55,43 +57,43 @@ def _capability_composite(a: dict[str, Any]) -> float:
         for k in ("median_novel_long_lines", "big_proof_copy_pct", "reuse_pct")
     )
 
-    if has_lean:
-        weighted.append((float(a["external_lean_pct"]), CAPABILITY_WEIGHTS["external_lean"]))
+    if has_lean and w.get("external_lean", 0) > 0:
+        weighted.append((float(a["external_lean_pct"]), w["external_lean"]))
 
     med = a.get("median_novel_long_lines")
-    if med is not None:
-        weighted.append((min(100.0, float(med) / 3.0), CAPABILITY_WEIGHTS["novelty"]))
+    if med is not None and w.get("novelty", 0) > 0:
+        weighted.append((min(100.0, float(med) / 3.0), w["novelty"]))
 
     bc = a.get("big_proof_copy_pct")
-    if bc is not None:
-        weighted.append((max(0.0, 100.0 - float(bc)), CAPABILITY_WEIGHTS["anti_copy"]))
+    if bc is not None and w.get("anti_copy", 0) > 0:
+        weighted.append((max(0.0, 100.0 - float(bc)), w["anti_copy"]))
 
     rp = a.get("reuse_pct")
-    if rp is not None:
-        weighted.append((min(100.0, float(rp) * 4.0), CAPABILITY_WEIGHTS["reuse"]))
+    if rp is not None and w.get("reuse", 0) > 0:
+        weighted.append((min(100.0, float(rp) * 4.0), w["reuse"]))
 
     # Cut survival only when Lean or deep text metrics exist — never alone
     # (a zero-cut sparse row must not outrank triangulated models).
     cut_pct = a.get("cut_pct")
-    if cut_pct is not None and (has_lean or has_deep):
-        weighted.append((max(0.0, 100.0 - float(cut_pct)), CAPABILITY_WEIGHTS["cut_survival"]))
+    if cut_pct is not None and (has_lean or has_deep) and w.get("cut_survival", 0) > 0:
+        weighted.append((max(0.0, 100.0 - float(cut_pct)), w["cut_survival"]))
 
     ms = a.get("milestone_closure_count")
-    if ms is not None and (has_lean or has_deep):
-        weighted.append((70.0 if float(ms) > 0 else 20.0, CAPABILITY_WEIGHTS["milestone"]))
+    if ms is not None and (has_lean or has_deep) and w.get("milestone", 0) > 0:
+        weighted.append((70.0 if float(ms) > 0 else 20.0, w["milestone"]))
 
     # Refute only when deep role/text metrics exist; absence is neutral-low.
-    if has_deep:
+    if has_deep and w.get("refute", 0) > 0:
         if a.get("refute", 0) > 0:
-            weighted.append((80.0, CAPABILITY_WEIGHTS["refute"]))
+            weighted.append((80.0, w["refute"]))
         else:
-            weighted.append((40.0, CAPABILITY_WEIGHTS["refute"]))
+            weighted.append((40.0, w["refute"]))
 
     if not weighted:
         return 0.0
 
-    num = sum(v * w for v, w in weighted)
-    den = sum(w for _, w in weighted)
+    num = sum(v * wt for v, wt in weighted)
+    den = sum(wt for _, wt in weighted)
     return round(num / den, 2)
 
 
@@ -113,7 +115,7 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "A": a,
             "B": b,
             "C": c,
-            "_capability_raw": _capability_composite(a),
+            "_capability_raw": _capability_composite(a, CAPABILITY_WEIGHTS),
         }
 
     cap_raw = {mid: per[mid]["_capability_raw"] for mid in per}
@@ -145,12 +147,38 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         for mid in per
         if per[mid]["A"]["efficiency"].get("lean_correct_per_MTok") is not None
     }
+    hhi_by_id = {
+        mid: float(per[mid]["B"]["hhi"])
+        for mid in per
+        if per[mid]["B"].get("hhi") is not None
+    }
 
-    incentive_vs_accepted = spearman(incentive, accepted) if incentive and accepted else None
-    incentive_vs_lean = spearman(incentive, lean) if incentive and lean else None
-    accepted_vs_lean = spearman(accepted, lean) if accepted and lean else None
-    incentive_vs_pts_per = spearman(incentive, pts_per) if incentive and pts_per else None
-    lean_vs_usd_eff = spearman(lean, lean_per_usd) if lean and lean_per_usd else None
+    incentive_vs_accepted_d = spearman_detail(incentive, accepted) if incentive and accepted else None
+    incentive_vs_lean_d = spearman_detail(incentive, lean) if incentive and lean else None
+    accepted_vs_lean_d = spearman_detail(accepted, lean) if accepted and lean else None
+    incentive_vs_pts_per_d = spearman_detail(incentive, pts_per) if incentive and pts_per else None
+    lean_vs_usd_eff_d = spearman_detail(lean, lean_per_usd) if lean and lean_per_usd else None
+    incentive_vs_accepted = None if incentive_vs_accepted_d is None else incentive_vs_accepted_d["rho"]
+    incentive_vs_lean = None if incentive_vs_lean_d is None else incentive_vs_lean_d["rho"]
+    accepted_vs_lean = None if accepted_vs_lean_d is None else accepted_vs_lean_d["rho"]
+    incentive_vs_pts_per = None if incentive_vs_pts_per_d is None else incentive_vs_pts_per_d["rho"]
+    lean_vs_usd_eff = None if lean_vs_usd_eff_d is None else lean_vs_usd_eff_d["rho"]
+
+    axis_a_by_id = {mid: per[mid]["A"] for mid in per}
+    loo = leave_one_out_weights(axis_a_by_id, CAPABILITY_WEIGHTS, _capability_composite)
+    boot = bootstrap_rank_stability(axis_a_by_id, CAPABILITY_WEIGHTS, _capability_composite)
+    rules_rev = snap.get("rules_revision") or ""
+    prof = RULE_PROFILES.get(rules_rev) or {}
+    self_report = str(prof.get("model_attribution") or "self_report") == "self_report"
+    confounders = confounder_sensitivity_table(
+        incentive=incentive,
+        accepted=accepted,
+        lean=lean,
+        pts_per=pts_per,
+        hhi_by_id=hhi_by_id,
+        capability_ranks=cap_ranks,
+        self_report_model_attribution=self_report,
+    )
 
     subjects = []
     axis_rows = []
@@ -197,10 +225,15 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "spearman_incentive_vs_external_lean": incentive_vs_lean,
             "spearman_accepted_vs_external_lean": accepted_vs_lean,
             "spearman_incentive_vs_points_per_accepted": incentive_vs_pts_per,
+            "spearman_incentive_vs_accepted_detail": incentive_vs_accepted_d,
+            "spearman_incentive_vs_external_lean_detail": incentive_vs_lean_d,
+            "spearman_accepted_vs_external_lean_detail": accepted_vs_lean_d,
+            "spearman_incentive_vs_points_per_accepted_detail": incentive_vs_pts_per_d,
             "interpretation": (
                 "Low or negative correlation between incentive points and external Lean "
                 "indicates hang-time / fleet contamination for capability claims. "
-                "points_per_accepted is a hang-time intensity proxy under the desk rule."
+                "points_per_accepted is a hang-time intensity proxy under the desk rule. "
+                "Detail objects include bootstrap percentile CIs when n≥4."
             ),
         },
     }
@@ -246,10 +279,23 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         f"Conformance {conformance} on snapshot {snap['id']}.",
         f"n_models={len(axis_rows)} (board).",
         f"capability composite=v2 (weights {CAPABILITY_WEIGHTS}).",
-        f"incentive↔lean Spearman={incentive_vs_lean}.",
+        (
+            f"incentive↔lean Spearman={incentive_vs_lean}"
+            + (
+                f" CI[{incentive_vs_lean_d.get('ci_low')},{incentive_vs_lean_d.get('ci_high')}]"
+                if incentive_vs_lean_d and incentive_vs_lean_d.get("ci_low") is not None
+                else ""
+            )
+            + "."
+        ),
         f"probe battery complete={probe_summary.get('complete')} pass={probe_summary.get('battery_pass')} "
         f"(fail={probe_summary.get('failed')}, blocked={probe_summary.get('blocked')}).",
         f"coverage: deep_metrics={deep_n}, external_lean={lean_n}, desk_token_models={token_n}.",
+        (
+            f"rank stability: bootstrap Kendall τ≈{boot.get('mean_kendall_tau')} "
+            f"(top1 retention={boot.get('top1_retention_rate')}); "
+            f"LOO min τ={loo.get('min_kendall_tau')} flips={loo.get('top1_flip_count')}."
+        ),
     ]
     if coverage.get("token_data_gap"):
         verdict_bits.append("Token gap: " + coverage["token_data_gap"])
@@ -334,7 +380,27 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "spearman_accepted_vs_external_lean": accepted_vs_lean,
             "spearman_incentive_vs_points_per_accepted": incentive_vs_pts_per,
             "spearman_lean_vs_lean_per_usd": lean_vs_usd_eff,
+            "spearman_incentive_vs_external_lean_detail": incentive_vs_lean_d,
+            "spearman_accepted_vs_external_lean_detail": accepted_vs_lean_d,
+            "spearman_lean_vs_lean_per_usd_detail": lean_vs_usd_eff_d,
             "lean_correct_per_MTok_available_n": len(lean_per_mtok),
+        },
+        "diagnostics": {
+            "capability_rank_stability": {
+                "leave_one_out_weights": loo,
+                "bootstrap_models": boot,
+            },
+            "confounder_sensitivity": confounders,
+            "freeze_protocol": {
+                "snapshot_id": snap.get("id"),
+                "frozen_at": snap.get("frozen_at"),
+                "rules_revision": snap.get("rules_revision"),
+                "timezone_label": snap.get("timezone_label"),
+                "note": (
+                    "Reports are reproducible for a fixed snapshot id; re-fetching live desk "
+                    "APIs yields a new freeze and must bump snapshot.id."
+                ),
+            },
         },
         "warnings": warnings,
         "verdict": " ".join(verdict_bits),

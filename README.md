@@ -18,12 +18,13 @@ aiseval validate examples/goldbach_demo.json
 aiseval probes
 aiseval profiles
 aiseval probe-eval examples/goldbach_full_snapshot.json --in-place   # analytical L2 probes
+aiseval probe-eval examples/goldbach_full_snapshot.json --mode sandbox --sandbox-fixture examples/sandbox_escrow_bad.json
 aiseval eval examples/goldbach_full_snapshot.json --md               # validate + probes + score
 aiseval score examples/goldbach_full_snapshot.json
 pytest && ruff check .
 ```
 
-**v1.0.0** ships composite **v2**, an analytical §5 probe evaluator (`probe-eval` / `eval`), efficiency channel, and open-ended Elo helpers for L3 when pairwise votes are supplied. Accepted volume, incentive points, and desk tokens stay **out** of capability raw. Goldbach public-desk evaluation reaches **L2** (rule fails P4/P5 by design); L3 needs pairwise votes the desk does not publish.
+**v1.1.0** adds capability **rank stability** (weight leave-one-out + model bootstrap), Spearman **bootstrap CIs**, confounder sensitivity tables, offline **sandbox** probes for multi-party/requester paths, and a local Lean `Model:` / signer parser. v1.0.0 already shipped composite **v2**, analytical §5 probes, efficiency channel, and Elo helpers. Accepted volume, incentive points, and desk tokens stay **out** of capability raw. Goldbach public-desk evaluation reaches **L2** (rule fails P4/P5 by design); L3 needs pairwise votes the desk does not publish.
 
 ## What “SOTA” means here
 

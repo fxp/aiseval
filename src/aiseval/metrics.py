@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 from typing import Any
 
 
@@ -48,6 +49,19 @@ def rank_map(values: dict[str, float], *, higher_is_better: bool = True) -> dict
 
 def spearman(xs: dict[str, float], ys: dict[str, float]) -> float | None:
     """Spearman rank correlation on shared keys. Returns None if < 3 keys."""
+    detail = spearman_detail(xs, ys, bootstrap=0)
+    return None if detail is None else detail["rho"]
+
+
+def spearman_detail(
+    xs: dict[str, float],
+    ys: dict[str, float],
+    *,
+    bootstrap: int = 1000,
+    seed: int = 42,
+    alpha: float = 0.05,
+) -> dict[str, Any] | None:
+    """Spearman ρ with optional percentile bootstrap CI (stdlib only)."""
     keys = sorted(set(xs) & set(ys))
     n = len(keys)
     if n < 3:
@@ -55,7 +69,65 @@ def spearman(xs: dict[str, float], ys: dict[str, float]) -> float | None:
     rx = rank_map({k: xs[k] for k in keys})
     ry = rank_map({k: ys[k] for k in keys})
     d2 = sum((rx[k] - ry[k]) ** 2 for k in keys)
-    return round(1 - (6 * d2) / (n * (n * n - 1)), 4)
+    rho = round(1 - (6 * d2) / (n * (n * n - 1)), 4)
+    out: dict[str, Any] = {"rho": rho, "n": n, "ci_low": None, "ci_high": None, "method": "point"}
+    if bootstrap <= 0 or n < 4:
+        return out
+
+    rng = random.Random(seed)
+    samples: list[float] = []
+    for _ in range(bootstrap):
+        draw = [keys[rng.randrange(n)] for _ in range(n)]
+        # With-replacement resample of pairs; need ≥3 unique for a defined ρ.
+        uniq = sorted(set(draw))
+        if len(uniq) < 3:
+            continue
+        xs_b = {k: xs[k] for k in draw}
+        ys_b = {k: ys[k] for k in draw}
+        # Collapse duplicate keys by last draw value (same as original).
+        xs_u = {k: xs_b[k] for k in uniq}
+        ys_u = {k: ys_b[k] for k in uniq}
+        r = spearman(xs_u, ys_u)
+        if r is not None:
+            samples.append(r)
+    if len(samples) < 30:
+        return out
+    samples.sort()
+    lo_i = int((alpha / 2) * (len(samples) - 1))
+    hi_i = int((1 - alpha / 2) * (len(samples) - 1))
+    out["ci_low"] = round(samples[lo_i], 4)
+    out["ci_high"] = round(samples[hi_i], 4)
+    out["method"] = f"bootstrap_{bootstrap}"
+    out["bootstrap_ok"] = len(samples)
+    return out
+
+
+def kendall_tau(xs: dict[str, float], ys: dict[str, float]) -> float | None:
+    """Kendall τ-a on shared keys (competition ranks). None if < 3 keys."""
+    keys = sorted(set(xs) & set(ys))
+    n = len(keys)
+    if n < 3:
+        return None
+    rx = rank_map({k: xs[k] for k in keys})
+    ry = rank_map({k: ys[k] for k in keys})
+    concord = 0
+    discord = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            a = keys[i]
+            b = keys[j]
+            dx = rx[a] - rx[b]
+            dy = ry[a] - ry[b]
+            if dx == 0 or dy == 0:
+                continue
+            if dx * dy > 0:
+                concord += 1
+            else:
+                discord += 1
+    denom = concord + discord
+    if denom == 0:
+        return 1.0
+    return round((concord - discord) / denom, 4)
 
 
 def relative_ranks(values: dict[str, float], *, higher_is_better: bool = True) -> dict[str, float]:

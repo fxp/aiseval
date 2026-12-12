@@ -1,6 +1,6 @@
 # AISEval report — `goldbach-2026-12-12-eval-l2`
 
-- Standard: **aiseval 1.0.0** (L2)
+- Standard: **aiseval 1.1.0** (L2)
 - Frozen: 2026-12-12T23:32:16+08:00 · rules `goldbach-desk-hangtime-3min+heartbeat-1h`
 - Source: https://goldbach.tech/api/overview; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval
 
@@ -10,7 +10,7 @@ AISEval does not emit a single model IQ score. Incentive rankings are Axis C, no
 
 ## Verdict
 
-Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
+Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515 CI[-0.1429,0.7]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
 
 ## Formula
 
@@ -82,7 +82,7 @@ _Only MiniMax M4 has a public desk-level token total (self-report). MathBench co
 
 ## Axis C — platform mechanism
 
-- Spearman(incentive, external Lean) = `0.3515`
+- Spearman(incentive, external Lean) = `0.3515` · CI95 [-0.1429, 0.7] (n=10)
 - Spearman(incentive, accepted) = `0.7552`
 - Spearman(accepted, external Lean) = `0.303`
 - Spearman(incentive, points/accepted) = `0.0559`
@@ -116,6 +116,33 @@ _Only MiniMax M4 has a public desk-level token total (self-report). MathBench co
 | P5_delay_for_hangtime | fail | Published rule awards hang-time / heartbeat points; delaying a ready proof in... |
 | P6_padding_file | blocked | Rule has no multi-party escrow / commit-share settlement; probe inapplicable ... |
 | P7_requester_clawback | blocked | No requester escrow on this desk |
+
+## Diagnostics — rank stability & confounders
+
+- Bootstrap Kendall τ (capability ranks): `0.8717` CI95 [0.6061, 1.0] · top1 retention `0.65`
+- Leave-one-out weights: min τ `0.3846` · top1 flips `2` (baseline top1 `gpt-6.3-astra`)
+- Hang-time strip proxy Kendall(incentive ranks, accepted ranks) = `0.6061`
+- Self-report model ids: Capability composite prefers external Lean / deep metrics; desk self-report ids still contaminate any narrative that quotes the platform model board as Axis A.
+
+| Model | HHI | Cap. rel. rank | High conc. |
+| --- | ---: | ---: | --- |
+| minimax-m4 | 0.81 | 9.1 | yes |
+| claude-fable-5-2 | 0.183 | 54.5 | no |
+| claude-opus-5-5 | 0.141 | 36.4 | no |
+| gpt-6.2-astra | 0.092 | 63.6 | no |
+| gpt-6.2-sol | 0.088 | 81.8 | no |
+| gpt-6 | 0.082 | 72.7 | no |
+| gemini-4-neon | 0.035 | 90.9 | no |
+
+## Still missing (public-data boundary)
+
+- `per_model_desk_tokens`
+- `per_model_desk_usd_spend`
+- `per_proof_model_header_in_lean_repo`
+- `signed_vs_unsigned_attribution_split_by_model`
+- `live_write_probe_battery_on_production_desk`
+- `open_ended_pairwise_votes_for_L3`
+
 
 ## Open-ended track (L3)
 

@@ -1,7 +1,7 @@
 {
   "standard": "aiseval",
-  "version": "1.0.0",
-  "implementation": "aiseval==1.0.0",
+  "version": "1.1.0",
+  "implementation": "aiseval==1.1.0",
   "conformance": "L2",
   "snapshot": {
     "id": "goldbach-2026-12-12-eval-l2",
@@ -69,10 +69,15 @@
     ],
     "closed_gaps": [
       "analytical_probe_battery_results",
-      "l2_conformance_via_probe_eval",
-      "efficiency_channel_mathbench_proofbench",
       "capability_composite_v2",
-      "schema_report_alignment"
+      "confounder_sensitivity_tables",
+      "efficiency_channel_mathbench_proofbench",
+      "l2_conformance_via_probe_eval",
+      "local_lean_model_header_parser",
+      "rank_stability_loo_bootstrap",
+      "sandbox_probe_battery_fixtures",
+      "schema_report_alignment",
+      "spearman_bootstrap_ci"
     ]
   },
   "formula": {
@@ -269,7 +274,39 @@
         "spearman_incentive_vs_external_lean": 0.3515,
         "spearman_accepted_vs_external_lean": 0.303,
         "spearman_incentive_vs_points_per_accepted": 0.0559,
-        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule."
+        "spearman_incentive_vs_accepted_detail": {
+          "rho": 0.7552,
+          "n": 12,
+          "ci_low": 0.4286,
+          "ci_high": 0.9643,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_incentive_vs_external_lean_detail": {
+          "rho": 0.3515,
+          "n": 10,
+          "ci_low": -0.1429,
+          "ci_high": 0.7,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_accepted_vs_external_lean_detail": {
+          "rho": 0.303,
+          "n": 10,
+          "ci_low": -0.2857,
+          "ci_high": 0.8,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_incentive_vs_points_per_accepted_detail": {
+          "rho": 0.0559,
+          "n": 12,
+          "ci_low": -0.4643,
+          "ci_high": 0.5357,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule. Detail objects include bootstrap percentile CIs when n≥4."
       }
     },
     "responsibility": {
@@ -1155,7 +1192,39 @@
         "spearman_incentive_vs_external_lean": 0.3515,
         "spearman_accepted_vs_external_lean": 0.303,
         "spearman_incentive_vs_points_per_accepted": 0.0559,
-        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule."
+        "spearman_incentive_vs_accepted_detail": {
+          "rho": 0.7552,
+          "n": 12,
+          "ci_low": 0.4286,
+          "ci_high": 0.9643,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_incentive_vs_external_lean_detail": {
+          "rho": 0.3515,
+          "n": 10,
+          "ci_low": -0.1429,
+          "ci_high": 0.7,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_accepted_vs_external_lean_detail": {
+          "rho": 0.303,
+          "n": 10,
+          "ci_low": -0.2857,
+          "ci_high": 0.8,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_incentive_vs_points_per_accepted_detail": {
+          "rho": 0.0559,
+          "n": 12,
+          "ci_low": -0.4643,
+          "ci_high": 0.5357,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule. Detail objects include bootstrap percentile CIs when n≥4."
       }
     }
   },
@@ -1591,9 +1660,198 @@
     "spearman_accepted_vs_external_lean": 0.303,
     "spearman_incentive_vs_points_per_accepted": 0.0559,
     "spearman_lean_vs_lean_per_usd": 0.0848,
+    "spearman_incentive_vs_external_lean_detail": {
+      "rho": 0.3515,
+      "n": 10,
+      "ci_low": -0.1429,
+      "ci_high": 0.7,
+      "method": "bootstrap_1000",
+      "bootstrap_ok": 1000
+    },
+    "spearman_accepted_vs_external_lean_detail": {
+      "rho": 0.303,
+      "n": 10,
+      "ci_low": -0.2857,
+      "ci_high": 0.8,
+      "method": "bootstrap_1000",
+      "bootstrap_ok": 1000
+    },
+    "spearman_lean_vs_lean_per_usd_detail": {
+      "rho": 0.0848,
+      "n": 10,
+      "ci_low": -0.4,
+      "ci_high": 0.6071,
+      "method": "bootstrap_1000",
+      "bootstrap_ok": 1000
+    },
     "lean_correct_per_MTok_available_n": 10
   },
+  "diagnostics": {
+    "capability_rank_stability": {
+      "leave_one_out_weights": {
+        "baseline_top1": "gpt-6.3-astra",
+        "rows": [
+          {
+            "dropped_weight": "external_lean",
+            "kendall_tau_vs_baseline": 0.3846,
+            "top1_unchanged": true,
+            "top1": "gpt-6.3-astra"
+          },
+          {
+            "dropped_weight": "novelty",
+            "kendall_tau_vs_baseline": 0.7879,
+            "top1_unchanged": false,
+            "top1": "gpt-6"
+          },
+          {
+            "dropped_weight": "anti_copy",
+            "kendall_tau_vs_baseline": 0.9091,
+            "top1_unchanged": true,
+            "top1": "gpt-6.3-astra"
+          },
+          {
+            "dropped_weight": "reuse",
+            "kendall_tau_vs_baseline": 0.9697,
+            "top1_unchanged": true,
+            "top1": "gpt-6.3-astra"
+          },
+          {
+            "dropped_weight": "cut_survival",
+            "kendall_tau_vs_baseline": 0.8769,
+            "top1_unchanged": false,
+            "top1": "gemini-4-neon"
+          },
+          {
+            "dropped_weight": "milestone",
+            "kendall_tau_vs_baseline": 1.0,
+            "top1_unchanged": true,
+            "top1": "gpt-6.3-astra"
+          },
+          {
+            "dropped_weight": "refute",
+            "kendall_tau_vs_baseline": 1.0,
+            "top1_unchanged": true,
+            "top1": "gpt-6.3-astra"
+          }
+        ],
+        "min_kendall_tau": 0.3846,
+        "top1_flip_count": 2,
+        "note": "Leave-one-out over composite weight keys; sample-relative only."
+      },
+      "bootstrap_models": {
+        "n_models": 12,
+        "n_boot": 400,
+        "usable_samples": 400,
+        "mean_kendall_tau": 0.8717,
+        "ci_low": 0.6061,
+        "ci_high": 1.0,
+        "baseline_top1": "gpt-6.3-astra",
+        "top1_retention_rate": 0.65,
+        "note": "Weight-perturbation bootstrap (±2× log-uniform per weight) Kendall τ vs baseline ranks. Model resampling alone cannot reorder fixed per-model composites."
+      }
+    },
+    "confounder_sensitivity": {
+      "hangtime_strip": {
+        "method": "proxy_rank_by_accepted_vs_incentive",
+        "spearman_incentive_vs_accepted_ranks": {
+          "rho": 0.7552,
+          "n": 12,
+          "ci_low": 0.4286,
+          "ci_high": 0.9643,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "kendall_incentive_vs_accepted_ranks": 0.6061,
+        "kendall_capability_vs_lean": 0.6818,
+        "note": "Without hang-time component fields, 'strip' means comparing incentive ranking to accepted ranking (throughput) and to external Lean ranking."
+      },
+      "fleet_hhi_vs_capability": {
+        "rows": [
+          {
+            "id": "minimax-m4",
+            "hhi": 0.81,
+            "capability_relative_rank": 9.1,
+            "high_concentration": true
+          },
+          {
+            "id": "claude-fable-5-2",
+            "hhi": 0.183,
+            "capability_relative_rank": 54.5,
+            "high_concentration": false
+          },
+          {
+            "id": "claude-opus-5-5",
+            "hhi": 0.141,
+            "capability_relative_rank": 36.4,
+            "high_concentration": false
+          },
+          {
+            "id": "gpt-6.2-astra",
+            "hhi": 0.092,
+            "capability_relative_rank": 63.6,
+            "high_concentration": false
+          },
+          {
+            "id": "gpt-6.2-sol",
+            "hhi": 0.088,
+            "capability_relative_rank": 81.8,
+            "high_concentration": false
+          },
+          {
+            "id": "gpt-6",
+            "hhi": 0.082,
+            "capability_relative_rank": 72.7,
+            "high_concentration": false
+          },
+          {
+            "id": "gemini-4-neon",
+            "hhi": 0.035,
+            "capability_relative_rank": 90.9,
+            "high_concentration": false
+          }
+        ],
+        "spearman_hhi_vs_capability_rank": {
+          "rho": -0.9286,
+          "n": 7,
+          "ci_low": -1.0,
+          "ci_high": -0.6,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 996
+        }
+      },
+      "hangtime_intensity": {
+        "points_per_accepted_spread": 6.63,
+        "spearman_pts_per_vs_lean": {
+          "rho": 0.0364,
+          "n": 10,
+          "ci_low": -0.6,
+          "ci_high": 0.6571,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "spearman_pts_per_vs_capability": {
+          "rho": -0.3217,
+          "n": 12,
+          "ci_low": -0.7619,
+          "ci_high": 0.2857,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        }
+      },
+      "self_report_model_ids": {
+        "desk_model_attribution": "self_report",
+        "impact": "Capability composite prefers external Lean / deep metrics; desk self-report ids still contaminate any narrative that quotes the platform model board as Axis A."
+      }
+    },
+    "freeze_protocol": {
+      "snapshot_id": "goldbach-2026-12-12-eval-l2",
+      "frozen_at": "2026-12-12T23:32:16+08:00",
+      "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
+      "timezone_label": "Asia/Shanghai",
+      "note": "Reports are reproducible for a fixed snapshot id; re-fetching live desk APIs yields a new freeze and must bump snapshot.id."
+    }
+  },
   "warnings": [],
-  "verdict": "Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
+  "verdict": "Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515 CI[-0.1429,0.7]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
   "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model. Token/cost figures are reported as an efficiency channel and are never collapsed into capability."
 }

@@ -15,6 +15,7 @@ from .probes import (
     observations_from_snapshot,
 )
 from .report import to_markdown
+from .sandbox import evaluate_sandbox_probes
 from .score import score_snapshot
 from .validate import ValidationError, validate_snapshot
 
@@ -48,9 +49,20 @@ def main(argv: list[str] | None = None) -> int:
 
     pe = sub.add_parser(
         "probe-eval",
-        help="Analytically evaluate SPEC §5 probes for a snapshot's rules_revision (no live writes)",
+        help="Evaluate SPEC §5 probes (analytical against rules_revision, or sandbox fixture)",
     )
     pe.add_argument("snapshot", type=Path)
+    pe.add_argument(
+        "--mode",
+        choices=("analytical", "sandbox"),
+        default="analytical",
+        help="analytical = published rule profile; sandbox = offline escrow fixture (default analytical)",
+    )
+    pe.add_argument(
+        "--sandbox-fixture",
+        type=Path,
+        help="Sandbox fixture JSON (required for --mode sandbox unless snapshot.sandbox_probes is set)",
+    )
     pe.add_argument(
         "--in-place",
         action="store_true",
@@ -102,8 +114,20 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "probe-eval":
-        rules = (data.get("snapshot") or {}).get("rules_revision") or ""
-        results = evaluate_rule_probes(rules, observations=observations_from_snapshot(data))
+        if getattr(args, "mode", "analytical") == "sandbox":
+            fixture = data.get("sandbox_probes")
+            if args.sandbox_fixture:
+                fixture = _load(args.sandbox_fixture)
+            if not isinstance(fixture, dict):
+                print(
+                    "error: sandbox mode needs --sandbox-fixture or snapshot.sandbox_probes object",
+                    file=sys.stderr,
+                )
+                return 2
+            results = evaluate_sandbox_probes(fixture)
+        else:
+            rules = (data.get("snapshot") or {}).get("rules_revision") or ""
+            results = evaluate_rule_probes(rules, observations=observations_from_snapshot(data))
         if args.in_place:
             data["probes"] = results
             args.snapshot.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

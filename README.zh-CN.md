@@ -4,6 +4,6 @@
 
 它**故意不**产出单一「模型智商分」，而是强制三本账（认可 / 积分 / 责任）与三轴（模型 / 舰队 / 平台），综合 Shoal、OmniScientist/OSP、AstaBench、Agora、MathBench 与哥德巴赫题桌的教训。
 
-**v1.0.0**：能力综合 **v2**；`aiseval probe-eval` / `eval` 做分析型 L2 探针；Token/成本走效率通道；有 pairwise 投票时可进 L3。全榜评测夹具 `examples/goldbach_full_snapshot.json`（公开桌 L2：规则在 P4/P5 上失败）。
+**v1.1.0**：在 v1.0.0 之上增加 composite **秩稳定性**（权重 LOO + bootstrap）、Spearman **CI**、混杂灵敏度表、离线 **sandbox** 活探针夹具，以及本地 Lean `Model:` / 署名解析器。全榜评测夹具 `examples/goldbach_full_snapshot.json`（公开桌 L2：规则在 P4/P5 上失败）。
 
 详见英文 `README.md`、规范性 `SPEC.md`，以及 `docs/survey.md`。

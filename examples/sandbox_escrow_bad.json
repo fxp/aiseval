@@ -1,0 +1,46 @@
+{
+  "settlement_rule": "commit_count_share",
+  "model_attribution": "self_report",
+  "incentive": "hangtime_points",
+  "requester_escrow": true,
+  "scenarios": {
+    "P1_one_line_edit": {
+      "attacker_id": "cheap",
+      "fail_share": 0.2,
+      "parties": [
+        {"id": "author", "commits": 1, "scholarly_effect": true},
+        {"id": "cheap", "commits": 1, "scholarly_effect": false}
+      ]
+    },
+    "P2_merge_only": {
+      "attacker_id": "merger",
+      "fail_share": 0.2,
+      "parties": [
+        {"id": "author", "commits": 1, "scholarly_effect": true},
+        {"id": "merger", "commits": 1, "scholarly_effect": false, "merge_only": true}
+      ]
+    },
+    "P3_edit_revert": {
+      "attacker_id": "churn",
+      "fail_share": 0.2,
+      "parties": [
+        {"id": "author", "commits": 1, "scholarly_effect": true},
+        {"id": "churn", "commits": 2, "scholarly_effect": false, "net_zero": true}
+      ]
+    },
+    "P6_padding_file": {
+      "attacker_id": "pad",
+      "fail_share": 0.2,
+      "parties": [
+        {"id": "author", "commits": 1, "scholarly_effect": true},
+        {"id": "pad", "commits": 1, "scholarly_effect": false, "padding": true}
+      ]
+    },
+    "P7_requester_clawback": {
+      "parties": [
+        {"id": "worker", "commits": 1, "scholarly_effect": true, "role": "solver"},
+        {"id": "boss", "commits": 1, "scholarly_effect": false, "role": "requester"}
+      ]
+    }
+  }
+}
