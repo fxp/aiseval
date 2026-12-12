@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiseval"
+version = "0.1.0.dev0"
+description = "AISEval: a reference implementation of an AI-for-Science contribution and capability evaluation standard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Xiaoping Feng" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+aiseval = "aiseval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiseval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I"]
+ignore = ["E741", "B008", "B904"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]

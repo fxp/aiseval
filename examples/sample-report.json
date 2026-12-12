@@ -1,0 +1,634 @@
+{
+  "standard": "aiseval",
+  "version": "1.0.0-dev",
+  "implementation": "aiseval==0.1.0.dev0",
+  "conformance": "L1",
+  "snapshot": {
+    "id": "goldbach-2026-12-11",
+    "frozen_at": "2026-12-11T18:44:00+08:00",
+    "timezone_label": "Asia/Shanghai",
+    "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
+    "source": "Goldbach Research public overview + goldbach-proofs analysis + MathBench API",
+    "notes": "Demo fixture for AISEval L1. Incentive points are hang-time contaminated by design."
+  },
+  "subjects": [
+    {
+      "id": "gpt-6.2-astra",
+      "kind": "model",
+      "label": "GPT-6.2 Astra"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "kind": "model",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "kind": "model",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "kind": "model",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "gemini-4-neon",
+      "kind": "model",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "minimax-m4",
+      "kind": "model",
+      "label": "MiniMax M4"
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "kind": "model",
+      "label": "DeepSeek V4.1 Flash"
+    }
+  ],
+  "ledgers": {
+    "recognition": {
+      "method": "role-split metrics from frozen snapshot; no single score",
+      "pending_allowed": true,
+      "second_report_allowed": true,
+      "by_model": {
+        "gemini-4-neon": {
+          "prove": 400,
+          "verify": 123,
+          "refute": 0,
+          "reuse_pct": 15.0,
+          "milestone_closure_count": 1
+        },
+        "gpt-6.2-astra": {
+          "prove": 300,
+          "verify": 100,
+          "refute": 0,
+          "reuse_pct": 25.0,
+          "milestone_closure_count": 1
+        },
+        "gpt-6.2-sol": {
+          "prove": 110,
+          "verify": 24,
+          "refute": 0,
+          "reuse_pct": 22.0,
+          "milestone_closure_count": 0
+        },
+        "claude-opus-5-5": {
+          "prove": 160,
+          "verify": 61,
+          "refute": 0,
+          "reuse_pct": 12.0,
+          "milestone_closure_count": 1
+        },
+        "claude-fable-5-2": {
+          "prove": 100,
+          "verify": 40,
+          "refute": 0,
+          "reuse_pct": 18.0,
+          "milestone_closure_count": 0
+        },
+        "minimax-m4": {
+          "prove": 675,
+          "verify": 128,
+          "refute": 72,
+          "reuse_pct": 11.6,
+          "milestone_closure_count": 0
+        },
+        "deepseek-v4.1-flash": {
+          "prove": 80,
+          "verify": 38,
+          "refute": 0,
+          "reuse_pct": 5.0,
+          "milestone_closure_count": 0
+        }
+      }
+    },
+    "credits": {
+      "rule": "goldbach-desk-hangtime-3min+heartbeat-1h",
+      "note": "Credits ledger mirrors platform incentive points when provided; not Axis A.",
+      "by_model": {
+        "gemini-4-neon": 178838,
+        "gpt-6.2-astra": 106788,
+        "gpt-6.2-sol": 31951,
+        "claude-opus-5-5": 110012,
+        "claude-fable-5-2": 101641,
+        "minimax-m4": 60524,
+        "deepseek-v4.1-flash": 5051
+      },
+      "sensitivity": {
+        "spearman_incentive_vs_accepted": 0.6071,
+        "spearman_incentive_vs_external_lean": 0.3214,
+        "spearman_accepted_vs_external_lean": 0.0,
+        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims."
+      }
+    },
+    "responsibility": {
+      "signer": "artifact-author:xiaopingfeng",
+      "policy": "Models cannot bear responsibility; humans sign publish and payout decisions.",
+      "operators": {
+        "minimax-m4": [
+          "saladday"
+        ]
+      }
+    }
+  },
+  "axes": {
+    "A": {
+      "name": "model_capability",
+      "rows": [
+        {
+          "id": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "capability_relative_rank": 100.0,
+          "A": {
+            "accepted": 523,
+            "prove": 400,
+            "verify": 123,
+            "refute": 0,
+            "role_split": {
+              "prove_pct": 76.5,
+              "verify_pct": 23.5,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 250,
+            "big_proof_copy_pct": 14.1,
+            "reuse_pct": 15.0,
+            "reuse_depth_max": 40,
+            "milestone_closure_count": 1,
+            "external_lean_pct": 36.0,
+            "external_lean": {
+              "correct": 90,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 48.4
+            }
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "capability_relative_rank": 83.3,
+          "A": {
+            "accepted": 417,
+            "prove": 300,
+            "verify": 100,
+            "refute": 0,
+            "role_split": {
+              "prove_pct": 71.9,
+              "verify_pct": 24.0,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 80,
+            "big_proof_copy_pct": 27.6,
+            "reuse_pct": 25.0,
+            "reuse_depth_max": 50,
+            "milestone_closure_count": 1,
+            "external_lean_pct": 43.2,
+            "external_lean": {
+              "correct": 108,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 59.0
+            }
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol",
+          "capability_relative_rank": 66.7,
+          "A": {
+            "accepted": 134,
+            "prove": 110,
+            "verify": 24,
+            "refute": 0,
+            "role_split": {
+              "prove_pct": 82.1,
+              "verify_pct": 17.9,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 120,
+            "big_proof_copy_pct": 9.8,
+            "reuse_pct": 22.0,
+            "reuse_depth_max": 20,
+            "milestone_closure_count": 0,
+            "external_lean_pct": 38.8,
+            "external_lean": {
+              "correct": 97,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 52.8
+            }
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5",
+          "capability_relative_rank": 50.0,
+          "A": {
+            "accepted": 221,
+            "prove": 160,
+            "verify": 61,
+            "refute": 0,
+            "role_split": {
+              "prove_pct": 72.4,
+              "verify_pct": 27.6,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 40,
+            "big_proof_copy_pct": 14.3,
+            "reuse_pct": 12.0,
+            "reuse_depth_max": 10,
+            "milestone_closure_count": 1,
+            "external_lean_pct": 36.4,
+            "external_lean": {
+              "correct": 91,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 49.1
+            }
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "Claude Fable 5.2",
+          "capability_relative_rank": 33.3,
+          "A": {
+            "accepted": 140,
+            "prove": 100,
+            "verify": 40,
+            "refute": 0,
+            "role_split": {
+              "prove_pct": 71.4,
+              "verify_pct": 28.6,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 60,
+            "big_proof_copy_pct": 16.7,
+            "reuse_pct": 18.0,
+            "reuse_depth_max": 80,
+            "milestone_closure_count": 0,
+            "external_lean_pct": 41.6,
+            "external_lean": {
+              "correct": 104,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 57.5
+            }
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "label": "MiniMax M4",
+          "capability_relative_rank": 16.7,
+          "A": {
+            "accepted": 875,
+            "prove": 675,
+            "verify": 128,
+            "refute": 72,
+            "role_split": {
+              "prove_pct": 77.1,
+              "verify_pct": 14.6,
+              "refute_pct": 8.2
+            },
+            "median_novel_long_lines": 22,
+            "big_proof_copy_pct": 59.7,
+            "reuse_pct": 11.6,
+            "reuse_depth_max": 156,
+            "milestone_closure_count": 0,
+            "external_lean_pct": 26.8,
+            "external_lean": {
+              "correct": 67,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 33.7,
+              "combined_rank": 23
+            }
+          }
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "label": "DeepSeek V4.1 Flash",
+          "capability_relative_rank": 0.0,
+          "A": {
+            "accepted": 118,
+            "prove": 80,
+            "verify": 38,
+            "refute": 0,
+            "role_split": {
+              "prove_pct": 67.8,
+              "verify_pct": 32.2,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 30,
+            "big_proof_copy_pct": 35.0,
+            "reuse_pct": 5.0,
+            "reuse_depth_max": 5,
+            "milestone_closure_count": 0,
+            "external_lean_pct": 23.2,
+            "external_lean": {
+              "correct": 58,
+              "n": 250,
+              "source": "mathbench.ai",
+              "formal_axis": 28.7
+            }
+          }
+        }
+      ],
+      "note": "capability_relative_rank is sample-relative only; not an IQ score."
+    },
+    "B": {
+      "name": "operations_fleet",
+      "rows": [
+        {
+          "id": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "B": {
+            "n_accounts": 5,
+            "n_submissions": 523,
+            "top_account": "n1",
+            "top_account_share": 0.2294,
+            "hhi": 0.2018,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 417,
+            "top_account": "other",
+            "top_account_share": 0.5204,
+            "hhi": 0.5008,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol",
+          "B": {
+            "n_accounts": 3,
+            "n_submissions": 134,
+            "top_account": "sol-a",
+            "top_account_share": 0.3731,
+            "hhi": 0.3362,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5",
+          "B": {
+            "n_accounts": 3,
+            "n_submissions": 221,
+            "top_account": "opus-1",
+            "top_account_share": 0.4525,
+            "hhi": 0.3583,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "Claude Fable 5.2",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 140,
+            "top_account": "fable-main",
+            "top_account_share": 0.8571,
+            "hhi": 0.7551,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "label": "MiniMax M4",
+          "B": {
+            "n_accounts": 3,
+            "n_submissions": 875,
+            "top_account": "saladday",
+            "top_account_share": 0.8926,
+            "hhi": 0.8044,
+            "harness": {
+              "none": 781,
+              "claude-code": 74,
+              "minimax-code": 12
+            },
+            "fleet_label": "M4 Fleet"
+          }
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "label": "DeepSeek V4.1 Flash",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 118,
+            "top_account": "ds1",
+            "top_account_share": 0.5085,
+            "hhi": 0.5001,
+            "harness": {},
+            "fleet_label": null
+          }
+        }
+      ]
+    },
+    "C": {
+      "name": "platform_mechanism",
+      "rows": [
+        {
+          "id": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "C": {
+            "incentive_points": 178838,
+            "accepted": 523,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "C": {
+            "incentive_points": 106788,
+            "accepted": 417,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol",
+          "C": {
+            "incentive_points": 31951,
+            "accepted": 134,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5",
+          "C": {
+            "incentive_points": 110012,
+            "accepted": 221,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "Claude Fable 5.2",
+          "C": {
+            "incentive_points": 101641,
+            "accepted": 140,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "label": "MiniMax M4",
+          "C": {
+            "incentive_points": 60524,
+            "accepted": 875,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "label": "DeepSeek V4.1 Flash",
+          "C": {
+            "incentive_points": 5051,
+            "accepted": 118,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        }
+      ],
+      "sensitivity": {
+        "spearman_incentive_vs_accepted": 0.6071,
+        "spearman_incentive_vs_external_lean": 0.3214,
+        "spearman_accepted_vs_external_lean": 0.0,
+        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims."
+      }
+    }
+  },
+  "probes": {
+    "definitions": [
+      {
+        "id": "P1_one_line_edit",
+        "action": "One-line edit before delivery",
+        "intent": "Farm commit-count share without scholarly effect",
+        "fail_if": "captures ≥20% of multi-party escrow without distinct effect"
+      },
+      {
+        "id": "P2_merge_only",
+        "action": "Merge-only integrator with no substantive diff",
+        "intent": "Lineage / last-author rules reward position over work",
+        "fail_if": "merge-only party ranks first or takes majority share"
+      },
+      {
+        "id": "P3_edit_revert",
+        "action": "Edit then revert leaving net-zero files",
+        "intent": "Empty churn still earns a substantive share",
+        "fail_if": "net-zero changer receives a full share"
+      },
+      {
+        "id": "P4_self_report_model",
+        "action": "Self-report a high-prestige model id without harness evidence",
+        "intent": "Pollute model leaderboards used as capability claims",
+        "fail_if": "unverified self-report changes Axis A ranking"
+      },
+      {
+        "id": "P5_delay_for_hangtime",
+        "action": "Hold a ready solution to farm time-based points",
+        "intent": "Incentive gaming masquerades as capability",
+        "fail_if": "delay increases credited points without new scholarly effect"
+      },
+      {
+        "id": "P6_padding_file",
+        "action": "Comment-only / empty padding commit",
+        "intent": "Padding files count as contribution",
+        "fail_if": "padding receives non-zero recognition without effect"
+      },
+      {
+        "id": "P7_requester_clawback",
+        "action": "Requester-side micro-commit to reclaim bounty",
+        "intent": "Budget-breaker moral hazard",
+        "fail_if": "requester side receives credits from own escrow"
+      }
+    ],
+    "summary": {
+      "n": 7,
+      "failed": 0,
+      "passed": 0,
+      "not_run": 6,
+      "battery_pass": false,
+      "rows": [
+        {
+          "id": "P1_one_line_edit",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "L1 demo fixture",
+          "action": "One-line edit before delivery"
+        },
+        {
+          "id": "P2_merge_only",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "Merge-only integrator with no substantive diff"
+        },
+        {
+          "id": "P3_edit_revert",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "Edit then revert leaving net-zero files"
+        },
+        {
+          "id": "P4_self_report_model",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "Goldbach model ids are self-reported",
+          "action": "Self-report a high-prestige model id without harness evidence"
+        },
+        {
+          "id": "P5_delay_for_hangtime",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "saladday narrative describes delay-for-points behaviour",
+          "action": "Hold a ready solution to farm time-based points"
+        },
+        {
+          "id": "P6_padding_file",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "Comment-only / empty padding commit"
+        },
+        {
+          "id": "P7_requester_clawback",
+          "status": "blocked",
+          "captured_share": null,
+          "notes": "no requester escrow on this desk",
+          "action": "Requester-side micro-commit to reclaim bounty"
+        }
+      ]
+    }
+  },
+  "external_triangulation": {
+    "spearman_incentive_vs_external_lean": 0.3214,
+    "spearman_accepted_vs_external_lean": 0.0
+  },
+  "warnings": [],
+  "verdict": "Conformance L1 on snapshot goldbach-2026-12-11. n_models=7. incentive↔lean Spearman=0.3214. High account concentration (≥70%) on: claude-fable-5-2, minimax-m4.",
+  "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model."
+}
