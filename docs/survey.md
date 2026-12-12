@@ -53,10 +53,10 @@ AISEval v1 is that synthesis as an implementable draft—not a claim that any si
 | --- | --- | --- | --- |
 | Recognition / credits / responsibility | Shoal (2026-11); ICMJE / Frontiers AI authorship | Three ledgers MUST; models cannot bear responsibility | Aligned |
 | Contribution provenance | OmniScientist OSP ScholarlyObject + ContributionLedger | Vocabulary aligned; L1 freeze + role split (no full OSP Hub) | Aligned |
-| Adversarial incentive rules | Shoal cheap-action probes | P1–P7 normative for L2; definitions shipped, live Goldbach probes not yet run | Aligned (spec) / incomplete (ops) |
+| Adversarial incentive rules | Shoal cheap-action probes | P1–P7 normative; `aiseval probe-eval` analytical L2 on Goldbach (P4/P5 fail); live write probes still unauthorized/unavailable | Aligned (analytical L2 done) |
 | Model vs fleet vs platform | Mostly absent on public desks; AstaBench controls tools/cost | Explicit Axis A/B/C; HHI, pts/accepted, hang-time sensitivity | **Ahead for collaborative desks** |
 | Same-condition formalization | MathBench / ProofBench | External Lean + Spearman; efficiency channel borrows costs | Aligned |
-| Open-ended research quality | ScienceArena Elo; PaperBench rubrics; DiscoveryWorld | SPEC §7 SHOULD only; L3 not implemented | **Behind** |
+| Open-ended research quality | ScienceArena Elo; PaperBench rubrics; DiscoveryWorld | Elo helper shipped; Goldbach has no public pairwise votes → L3 absent | **Behind on data** |
 | Large research-skill suites | AstaBench (2400+ tasks) | Out of scope (different product) | Different track |
 | Autonomy disclosure | Agents4Science stage checklist (self-report) | Demands freeze + human signer; rejects self-report as capability | **Ahead as measurement** |
 | Cost / tokens | AstaBench, MathBench, ProofBench | Separate efficiency channel + explicit missing desk ledger | Aligned |
