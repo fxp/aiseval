@@ -44,3 +44,22 @@ A frontier **evaluation standard** for AI4S collaboration is SOTA when it is:
 6. **Machine-checkable** (schema + reference scorer + CI).
 
 AISEval v1 is that synthesis as an implementable draft—not a claim that any single model is SOTA at science.
+
+## Frontier positioning (2026-12)
+
+**Track.** AISEval evaluates *collaborative AI4S platforms* (how to report model contribution / capability under incentives and fleets). It is not a replacement for open-ended agent science benchmarks.
+
+| Dimension | Frontier reference | AISEval stance | Verdict |
+| --- | --- | --- | --- |
+| Recognition / credits / responsibility | Shoal (2026-11); ICMJE / Frontiers AI authorship | Three ledgers MUST; models cannot bear responsibility | Aligned |
+| Contribution provenance | OmniScientist OSP ScholarlyObject + ContributionLedger | Vocabulary aligned; L1 freeze + role split (no full OSP Hub) | Aligned |
+| Adversarial incentive rules | Shoal cheap-action probes | P1–P7 normative for L2; definitions shipped, live Goldbach probes not yet run | Aligned (spec) / incomplete (ops) |
+| Model vs fleet vs platform | Mostly absent on public desks; AstaBench controls tools/cost | Explicit Axis A/B/C; HHI, pts/accepted, hang-time sensitivity | **Ahead for collaborative desks** |
+| Same-condition formalization | MathBench / ProofBench | External Lean + Spearman; efficiency channel borrows costs | Aligned |
+| Open-ended research quality | ScienceArena Elo; PaperBench rubrics; DiscoveryWorld | SPEC §7 SHOULD only; L3 not implemented | **Behind** |
+| Large research-skill suites | AstaBench (2400+ tasks) | Out of scope (different product) | Different track |
+| Autonomy disclosure | Agents4Science stage checklist (self-report) | Demands freeze + human signer; rejects self-report as capability | **Ahead as measurement** |
+| Cost / tokens | AstaBench, MathBench, ProofBench | Separate efficiency channel + explicit missing desk ledger | Aligned |
+| Machine-readable standard | Rare across platforms | SPEC + JSON schema + `aiseval score` + CI | **Ahead as packaging** |
+
+**Overall.** Advanced and frontier-*aligned* as a *standard design* for contribution evaluation on collaborative formalization desks, with leading cuts on confounder separation and implementability. Not peer-reviewed; not SOTA as an open-ended AI-scientist capability benchmark; L2/L3 still aspirational.
