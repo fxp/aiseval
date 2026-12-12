@@ -45,6 +45,19 @@ Report **at least**:
 - Novelty / anti-copy metrics when source text is available (median novel long lines; large-proof copy rate).
 - Downstream reuse: import breadth and depth, counted once per distinct adopter effect.
 - Milestone closure share for named hard targets (may be zero).
+- Cut / rejection survival when the platform exposes cut counts (quality proxy; not volume).
+
+**Capability composite (informative, relative only).** Reference scorer v2 uses a weighted blend of Lean %, novelty, anti-copy, reuse, cut survival, milestone contact, and refute presence. It **MUST NOT** include incentive points, hang-time points, or raw accepted volume. Relative ranks from this composite are sample-relative only and **MUST NOT** be published as an IQ score.
+
+### 3.1.1 Efficiency channel (SHOULD; separate from Axis A)
+
+When available, reports **SHOULD** include a separate **efficiency channel** that is never collapsed into Axis A capability:
+
+- Desk-level token totals / USD spend per model when the platform or a named human publishes them (label confidence: `metered` | `self_report` | `estimate`).
+- External same-condition cost proxies (e.g. MathBench `cost_per_cell_usd`, output tokens per cell; ProofBench cost/tokens per test).
+- Derived ratios such as accepted per TB desk tokens, Lean-correct per USD, Lean-correct per MTok.
+
+Absence of a public desk token ledger **MUST** be stated explicitly. External bench costs **MUST NOT** be described as platform spend.
 
 ### 3.2 Axis B — Operations / fleet
 
@@ -61,6 +74,7 @@ Report **at least**:
 
 - Ranking under the published incentive rule.
 - Ranking after removing hang-time / heartbeat / other pure-participation bonuses (**sensitivity**).
+- Points-per-accepted (or equivalent) as a hang-time intensity proxy when the rule awards time-based points.
 - Stage-gate counts: ran / checked / adopted.
 - Results of the **cheap-action probe battery** (§5) against the incentive rule.
 - Explicit statement: incentive ranking is **not** Axis A.
@@ -95,6 +109,7 @@ When models appear on both a collaborative desk and a public same-condition form
 
 - Report both rankings.
 - Compute rank correlation (Spearman) across shared models.
+- Triangulate cost/token efficiency on those benches when published (informational only).
 - Treat large disagreements as evidence that incentive scores are contaminated for capability claims.
 
 Saturated olympiad Lean benches (historically MiniF2F for strong provers) **SHOULD NOT** be the sole Axis A evidence.

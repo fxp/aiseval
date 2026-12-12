@@ -14,12 +14,15 @@ uv venv && source .venv/bin/activate && uv pip install -e ".[dev]"
 ## Commands
 
 ```bash
-aiseval validate examples/goldbach_demo.json   # schema + invariant checks
-aiseval score examples/goldbach_demo.json      # multi-axis report (JSON)
-aiseval score examples/goldbach_demo.json --md # Markdown report
-aiseval probes                                 # list cheap-action probe battery
+aiseval validate examples/goldbach_demo.json          # schema + invariant checks
+aiseval score examples/goldbach_demo.json             # multi-axis report (JSON)
+aiseval score examples/goldbach_demo.json --md        # Markdown report
+aiseval score examples/goldbach_full_snapshot.json    # 12-model board + efficiency channel
+aiseval probes                                        # list cheap-action probe battery
 pytest && ruff check .
 ```
+
+Capability ranks use composite **v2** (Lean / novelty / anti-copy / reuse / cut survival / milestone / refute). Accepted volume, incentive points, and desk tokens are **excluded** from that composite; tokens/cost appear only in the efficiency channel.
 
 ## What “SOTA” means here
 

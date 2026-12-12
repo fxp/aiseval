@@ -23,9 +23,14 @@ Informative, not normative. Normative rules live in `SPEC.md`.
 | AstaBench | Control confounders (cost, tools); reproducible env; baselines; no silent tool advantage |
 | PaperBench | Hierarchical rubrics; atomic gradable leaves; judge calibration |
 | DiscoveryWorld | Separate completion / procedural / explanatory scores |
-| MathBench Lean | Same-condition formalization triangulation for Axis A |
+| MathBench Lean | Same-condition formalization triangulation for Axis A; cost_per_cell / output tokens as efficiency proxies |
+| ProofBench (Vals) | Formal-proof cost & tokens per test — efficiency channel only |
 | FormalMATH / PutnamBench | Hardness context; specialized prover settings ≠ chat-model crowns |
 | MiniF2F | Saturation warning — weak differentiator for strong systems |
+
+## Token / cost data gap (Goldbach desk)
+
+Public Goldbach APIs (`/api/overview`, `/api/models`, …) expose accepted / points / cuts by self-reported model id, but **no per-model token or USD ledger**. The only desk-level token total found in open narratives is MiniMax M4’s self-reported ~500B tokens (~7 days, saladday Zhihu). AISEval therefore keeps tokens/cost in a separate **efficiency channel**, borrowing MathBench and ProofBench unit costs where models overlap, and lists missing fields in `coverage.missing_fields`.
 
 ## What “SOTA standard” means in this package
 

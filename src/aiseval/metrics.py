@@ -79,25 +79,77 @@ def relative_ranks(values: dict[str, float], *, higher_is_better: bool = True) -
     return raw
 
 
+def _parse_token_count(raw: Any) -> float | None:
+    """Parse integers or strings like '1.39m' / '69.04k' into absolute token counts."""
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    s = str(raw).strip().lower().replace(",", "")
+    if not s:
+        return None
+    mult = 1.0
+    if s.endswith("m"):
+        mult = 1_000_000.0
+        s = s[:-1]
+    elif s.endswith("k"):
+        mult = 1_000.0
+        s = s[:-1]
+    try:
+        return float(s) * mult
+    except ValueError:
+        return None
+
+
 def axis_a_bundle(model: dict[str, Any]) -> dict[str, Any]:
     accepted = int(model.get("accepted", 0))
     prove = int(model.get("prove", 0))
     verify = int(model.get("verify", 0))
     refute = int(model.get("refute", 0))
+    cuts = model.get("cuts")
+    cut_pct = model.get("cut_pct")
+    if cut_pct is None and cuts is not None and accepted + int(cuts) > 0:
+        cut_pct = pct(float(cuts), float(accepted) + float(cuts))
     med_novel = model.get("median_novel_long_lines")
     big_copy = model.get("big_proof_copy_pct")
     reuse_pct = model.get("reuse_pct")
     reuse_depth = model.get("reuse_depth_max")
-    milestone = model.get("milestone_closure_count", 0)
+    milestone = model.get("milestone_closure_count")
     lean = model.get("external_lean")
     lean_pct = None
+    lean_correct = None
+    lean_n = None
     if isinstance(lean, dict) and lean.get("n"):
-        lean_pct = pct(float(lean.get("correct", 0)), float(lean["n"]))
+        lean_n = int(lean["n"])
+        lean_correct = int(lean.get("correct", 0))
+        lean_pct = pct(float(lean_correct), float(lean_n))
+
+    tokens = model.get("tokens") if isinstance(model.get("tokens"), dict) else {}
+    desk_tokens = tokens.get("tokens_total")
+    accepted_per_tb = None
+    if desk_tokens:
+        accepted_per_tb = round(accepted / (float(desk_tokens) / 1e12), 4)
+
+    ext_cost = model.get("external_cost") if isinstance(model.get("external_cost"), dict) else {}
+    mb_cost = ext_cost.get("mathbench_cost_per_cell_usd")
+    mb_tok = ext_cost.get("mathbench_output_tokens_per_cell")
+    lean_per_usd = None
+    lean_per_mtok = None
+    if lean_correct is not None and mb_cost:
+        lean_per_usd = round(lean_correct / float(mb_cost), 3)
+    if lean_correct is not None and mb_tok:
+        lean_per_mtok = round(lean_correct / (float(mb_tok) / 1e6), 3)
+
+    pb = ext_cost.get("proofbench") if isinstance(ext_cost.get("proofbench"), dict) else {}
+    pb_tokens = _parse_token_count(pb.get("tokens_per_test"))
+
     return {
         "accepted": accepted,
         "prove": prove,
         "verify": verify,
         "refute": refute,
+        "cuts": cuts,
+        "cut_pct": cut_pct,
         "role_split": {
             "prove_pct": pct(prove, accepted) if accepted else None,
             "verify_pct": pct(verify, accepted) if accepted else None,
@@ -110,6 +162,23 @@ def axis_a_bundle(model: dict[str, Any]) -> dict[str, Any]:
         "milestone_closure_count": milestone,
         "external_lean_pct": lean_pct,
         "external_lean": lean,
+        "efficiency": {
+            "desk_tokens_total": desk_tokens,
+            "desk_tokens_source": tokens.get("source"),
+            "desk_tokens_confidence": tokens.get("confidence"),
+            "accepted_per_TB": accepted_per_tb,
+            "mathbench_cost_per_cell_usd": mb_cost,
+            "mathbench_output_tokens_per_cell": mb_tok,
+            "lean_correct_per_usd": lean_per_usd,
+            "lean_correct_per_MTok": lean_per_mtok,
+            "proofbench_acc": pb.get("acc"),
+            "proofbench_cost_usd": pb.get("cost_usd"),
+            "proofbench_tokens_per_test": pb_tokens,
+            "note": (
+                "Desk token totals are almost never public; MathBench/ProofBench costs are "
+                "external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            ),
+        },
     }
 
 
@@ -120,23 +189,41 @@ def axis_b_bundle(model: dict[str, Any]) -> dict[str, Any]:
     else:
         counts = {}
     top, share, total = max_share(counts)
+    # Prefer explicit concentration fields when account census is only a proxy.
+    if model.get("accounts_top_share") is not None and share is None:
+        share = round(float(model["accounts_top_share"]) / 100.0, 4)
     shares = [c / total for c in counts.values()] if total else []
+    model_hhi = hhi(shares) if shares else None
+    if model.get("accounts_hhi") is not None:
+        model_hhi = float(model["accounts_hhi"])
     harness = model.get("harness") or {}
     return {
         "n_accounts": len(counts),
         "n_submissions": total,
         "top_account": top,
         "top_account_share": share,
-        "hhi": hhi(shares) if shares else None,
+        "hhi": model_hhi,
         "harness": harness,
         "fleet_label": model.get("fleet_label"),
     }
 
 
 def axis_c_bundle(model: dict[str, Any], *, incentive_key: str = "incentive_points") -> dict[str, Any]:
+    accepted = int(model.get("accepted", 0))
+    points = model.get(incentive_key)
+    pts_per = None
+    if points is not None and accepted > 0:
+        pts_per = round(float(points) / accepted, 2)
+    cuts = model.get("cuts")
+    cut_rate = None
+    if cuts is not None and accepted + int(cuts) > 0:
+        cut_rate = pct(float(cuts), float(accepted) + float(cuts))
     return {
-        "incentive_points": model.get(incentive_key),
-        "accepted": int(model.get("accepted", 0)),
+        "incentive_points": points,
+        "accepted": accepted,
+        "points_per_accepted": pts_per,
+        "cuts": cuts,
+        "cut_rate_pct": cut_rate,
         "incentive_rank_hint": model.get("incentive_rank"),
         "hangtime_contaminated": bool(model.get("hangtime_contaminated", True)),
     }

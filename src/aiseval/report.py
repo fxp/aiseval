@@ -22,28 +22,86 @@ def to_markdown(report: dict[str, Any]) -> str:
         "",
         report.get("verdict") or "(none)",
         "",
+    ]
+
+    formula = report.get("formula") or {}
+    if formula:
+        lines += [
+            "## Formula",
+            "",
+            f"- Capability composite: `{formula.get('capability_composite')}`",
+            f"- Weights: `{formula.get('weights')}`",
+            f"- Excludes: `{formula.get('excludes')}`",
+            "",
+        ]
+
+    cov = report.get("coverage") or {}
+    if cov:
+        lines += [
+            "## Coverage",
+            "",
+            f"- Platform accepted / published / attempts: "
+            f"{cov.get('platform_accepted')} / {cov.get('platform_published')} / {cov.get('platform_attempts')}",
+            f"- Board models: {cov.get('board_models')} · attributed accepted sum: {cov.get('board_attributed_accepted')}",
+            f"- Deep metrics models: {', '.join(cov.get('deep_metrics_models') or []) or '—'}",
+            f"- External Lean models: {', '.join(cov.get('external_lean_models') or []) or '—'}",
+            f"- Desk token models: {', '.join(cov.get('token_data_models') or []) or '—'}",
+            f"- Token gap: {cov.get('token_data_gap') or '—'}",
+            "",
+        ]
+
+    lines += [
         "## Axis A — model capability (relative)",
         "",
-        "| Model | Rel. rank | Lean % | Med novel | Big-copy % | Refute | Milestone |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Model | Rel. rank | Raw | Lean % | Med novel | Big-copy % | Cut % | Refute | Milestone |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in report["axes"]["A"]["rows"]:
         a = row["A"]
         lean = a.get("external_lean_pct")
         lines.append(
-            "| {label} | {rank} | {lean} | {med} | {bc} | {ref} | {ms} |".format(
+            "| {label} | {rank} | {raw} | {lean} | {med} | {bc} | {cut} | {ref} | {ms} |".format(
                 label=row["label"],
                 rank=row["capability_relative_rank"],
+                raw=row.get("capability_raw_for_ranking_only", "—"),
                 lean="—" if lean is None else lean,
                 med="—" if a.get("median_novel_long_lines") is None else a["median_novel_long_lines"],
                 bc="—" if a.get("big_proof_copy_pct") is None else a["big_proof_copy_pct"],
+                cut="—" if a.get("cut_pct") is None else a["cut_pct"],
                 ref=a.get("refute", 0),
-                ms=a.get("milestone_closure_count", 0),
+                ms="—" if a.get("milestone_closure_count") is None else a["milestone_closure_count"],
             )
         )
 
     lines += [
         "",
+        "## Efficiency channel — tokens & cost (not Axis A)",
+        "",
+        "| Model | Desk tokens | Acc/TB | MB $/cell | Lean/USD | Lean/MTok | PB cost | PB tokens |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for row in (report.get("efficiency_channel") or {}).get("rows") or []:
+        lines.append(
+            "| {label} | {tok} | {atb} | {usd} | {lu} | {lm} | {pc} | {pt} |".format(
+                label=row["label"],
+                tok="—" if row.get("desk_tokens_total") is None else row["desk_tokens_total"],
+                atb="—" if row.get("accepted_per_TB") is None else row["accepted_per_TB"],
+                usd="—"
+                if row.get("mathbench_cost_per_cell_usd") is None
+                else row["mathbench_cost_per_cell_usd"],
+                lu="—" if row.get("lean_correct_per_usd") is None else row["lean_correct_per_usd"],
+                lm="—" if row.get("lean_correct_per_MTok") is None else row["lean_correct_per_MTok"],
+                pc="—" if row.get("proofbench_cost_usd") is None else row["proofbench_cost_usd"],
+                pt="—"
+                if row.get("proofbench_tokens_per_test") is None
+                else row["proofbench_tokens_per_test"],
+            )
+        )
+    note = (report.get("efficiency_channel") or {}).get("note")
+    if note:
+        lines += ["", f"_{note}_", ""]
+
+    lines += [
         "## Axis B — operations / fleet",
         "",
         "| Model | Accounts | Top share | HHI | Top account |",
@@ -70,14 +128,21 @@ def to_markdown(report: dict[str, Any]) -> str:
         f"- Spearman(incentive, external Lean) = `{sens.get('spearman_incentive_vs_external_lean')}`",
         f"- Spearman(incentive, accepted) = `{sens.get('spearman_incentive_vs_accepted')}`",
         f"- Spearman(accepted, external Lean) = `{sens.get('spearman_accepted_vs_external_lean')}`",
+        f"- Spearman(incentive, points/accepted) = `{sens.get('spearman_incentive_vs_points_per_accepted')}`",
         "",
-        "| Model | Incentive points | Accepted |",
-        "| --- | ---: | ---: |",
+        "| Model | Incentive points | Accepted | Pts/acc | Cut rate % |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ]
     for row in report["axes"]["C"]["rows"]:
         c = row["C"]
         lines.append(
-            f"| {row['label']} | {c.get('incentive_points') if c.get('incentive_points') is not None else '—'} | {c.get('accepted', 0)} |"
+            "| {label} | {pts} | {acc} | {ppa} | {cr} |".format(
+                label=row["label"],
+                pts="—" if c.get("incentive_points") is None else c["incentive_points"],
+                acc=c.get("accepted", 0),
+                ppa="—" if c.get("points_per_accepted") is None else c["points_per_accepted"],
+                cr="—" if c.get("cut_rate_pct") is None else c["cut_rate_pct"],
+            )
         )
 
     ps = report.get("probes", {}).get("summary") or {}

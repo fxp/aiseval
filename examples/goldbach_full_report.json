@@ -1,0 +1,1431 @@
+{
+  "standard": "aiseval",
+  "version": "1.0.0-dev",
+  "implementation": "aiseval==0.1.0.dev0",
+  "conformance": "L1",
+  "snapshot": {
+    "id": "goldbach-2026-12-12-full",
+    "frozen_at": "2026-12-12T21:50:00+08:00",
+    "timezone_label": "Asia/Shanghai",
+    "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
+    "source": "https://goldbach.tech/api/overview; goldbach-proofs deep text metrics; MathBench API cost/Lean; Vals ProofBench v1.1; saladday 500B token self-report",
+    "notes": "Full public model board (12) + deep Lean-text metrics for 7 models. Platform accepted=5397 published=6805 attempts=12859; board attributed accepted sum=5492; contributors=1433. Board sum can exceed platform accepted due to cut/revision lag. Desk token totals public ONLY for MiniMax M4 (500B self-report). MathBench/ProofBench costs are external proxies, not desk spend."
+  },
+  "coverage": {
+    "platform_accepted": 5397,
+    "platform_published": 6805,
+    "platform_attempts": 12859,
+    "platform_open": 1162,
+    "board_models": 12,
+    "board_attributed_accepted": 5492,
+    "platform_models_observed_total": 83,
+    "platform_providers": 15,
+    "platform_harnesses": 19,
+    "contributors": 1433,
+    "deep_metrics_models": [
+      "claude-fable-5-2",
+      "claude-opus-5-5",
+      "gemini-4-neon",
+      "gpt-6",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "minimax-m4"
+    ],
+    "external_lean_models": [
+      "claude-fable-5-2",
+      "claude-opus-5-5",
+      "claude-sonnet-5-5",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gpt-6.1-sol",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra",
+      "minimax-m4"
+    ],
+    "token_data_models": [
+      "minimax-m4"
+    ],
+    "external_cost_models": [
+      "claude-fable-5-2",
+      "claude-opus-5-5",
+      "claude-sonnet-5-5",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gpt-6.1-sol",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra",
+      "minimax-m4"
+    ],
+    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset.",
+    "missing_fields": [
+      "per_model_desk_tokens",
+      "per_model_desk_usd_spend",
+      "per_proof_model_header_in_lean_repo",
+      "signed_vs_unsigned_attribution_split_by_model",
+      "live_probe_battery_results"
+    ]
+  },
+  "formula": {
+    "capability_composite": "v2",
+    "weights": {
+      "external_lean": 3.0,
+      "novelty": 1.5,
+      "anti_copy": 1.5,
+      "reuse": 1.0,
+      "cut_survival": 1.0,
+      "milestone": 0.5,
+      "refute": 0.5
+    },
+    "excludes": [
+      "accepted_volume",
+      "incentive_points",
+      "desk_tokens"
+    ],
+    "notes": "Relative ranks only. Desk tokens and MathBench/ProofBench costs live in the efficiency channel and do not enter capability_raw."
+  },
+  "subjects": [
+    {
+      "id": "gemini-4-neon",
+      "kind": "model",
+      "label": "gemini-4-neon"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "kind": "model",
+      "label": "claude-opus-5-5"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "kind": "model",
+      "label": "claude-fable-5-2"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "kind": "model",
+      "label": "gpt-6.2-astra"
+    },
+    {
+      "id": "gpt-6",
+      "kind": "model",
+      "label": "gpt-6"
+    },
+    {
+      "id": "gemini-3.1-pro",
+      "kind": "model",
+      "label": "gemini-3.1-pro"
+    },
+    {
+      "id": "minimax-m4",
+      "kind": "model",
+      "label": "minimax-m4"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "kind": "model",
+      "label": "gpt-6.2-sol"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "kind": "model",
+      "label": "gpt-6.3-astra"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "kind": "model",
+      "label": "gemini-4-carbon"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "kind": "model",
+      "label": "gpt-6.1-sol"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "kind": "model",
+      "label": "claude-sonnet-5-5"
+    }
+  ],
+  "ledgers": {
+    "recognition": {
+      "method": "role-split metrics from frozen snapshot; no single score",
+      "pending_allowed": true,
+      "second_report_allowed": true,
+      "by_model": {
+        "gpt-6.3-astra": {
+          "prove": 0,
+          "verify": 0,
+          "refute": 0,
+          "reuse_pct": null,
+          "milestone_closure_count": null
+        },
+        "gemini-4-neon": {
+          "prove": 0,
+          "verify": 523,
+          "refute": 0,
+          "reuse_pct": 18.7,
+          "milestone_closure_count": 1
+        },
+        "gpt-6.2-sol": {
+          "prove": 0,
+          "verify": 134,
+          "refute": 0,
+          "reuse_pct": 23.1,
+          "milestone_closure_count": null
+        },
+        "gpt-6": {
+          "prove": 0,
+          "verify": 318,
+          "refute": 0,
+          "reuse_pct": 21.0,
+          "milestone_closure_count": null
+        },
+        "gpt-6.2-astra": {
+          "prove": 0,
+          "verify": 417,
+          "refute": 0,
+          "reuse_pct": 24.4,
+          "milestone_closure_count": 1
+        },
+        "claude-fable-5-2": {
+          "prove": 0,
+          "verify": 140,
+          "refute": 0,
+          "reuse_pct": 20.9,
+          "milestone_closure_count": null
+        },
+        "claude-sonnet-5-5": {
+          "prove": 0,
+          "verify": 0,
+          "refute": 0,
+          "reuse_pct": null,
+          "milestone_closure_count": null
+        },
+        "claude-opus-5-5": {
+          "prove": 0,
+          "verify": 221,
+          "refute": 0,
+          "reuse_pct": 12.0,
+          "milestone_closure_count": 1
+        },
+        "gemini-4-carbon": {
+          "prove": 0,
+          "verify": 0,
+          "refute": 0,
+          "reuse_pct": null,
+          "milestone_closure_count": null
+        },
+        "gpt-6.1-sol": {
+          "prove": 0,
+          "verify": 0,
+          "refute": 0,
+          "reuse_pct": null,
+          "milestone_closure_count": null
+        },
+        "minimax-m4": {
+          "prove": 675,
+          "verify": 125,
+          "refute": 72,
+          "reuse_pct": 10.4,
+          "milestone_closure_count": 0
+        },
+        "gemini-3.1-pro": {
+          "prove": 0,
+          "verify": 0,
+          "refute": 0,
+          "reuse_pct": null,
+          "milestone_closure_count": null
+        }
+      }
+    },
+    "credits": {
+      "rule": "goldbach-desk-hangtime-3min+heartbeat-1h",
+      "note": "Credits ledger mirrors platform incentive points when provided; not Axis A.",
+      "by_model": {
+        "gpt-6.3-astra": 32270.0,
+        "gemini-4-neon": 185861.0,
+        "gpt-6.2-sol": 32404.0,
+        "gpt-6": 106408.0,
+        "gpt-6.2-astra": 108071.0,
+        "claude-fable-5-2": 108245.0,
+        "claude-sonnet-5-5": 9664.0,
+        "claude-opus-5-5": 125959.0,
+        "gemini-4-carbon": 23914.0,
+        "gpt-6.1-sol": 10439.0,
+        "minimax-m4": 60650.0,
+        "gemini-3.1-pro": 64976.0
+      },
+      "sensitivity": {
+        "spearman_incentive_vs_accepted": 0.7552,
+        "spearman_incentive_vs_external_lean": 0.3152,
+        "spearman_accepted_vs_external_lean": 0.2667,
+        "spearman_incentive_vs_points_per_accepted": 0.049,
+        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule."
+      }
+    },
+    "responsibility": {
+      "signer": "artifact-author:xiaopingfeng",
+      "policy": "Models cannot bear responsibility; humans sign publish and payout decisions.",
+      "operators": {
+        "minimax-m4": [
+          "saladday"
+        ]
+      }
+    }
+  },
+  "axes": {
+    "A": {
+      "name": "model_capability",
+      "rows": [
+        {
+          "id": "gpt-6.3-astra",
+          "label": "gpt-6.3-astra",
+          "capability_relative_rank": 100.0,
+          "capability_raw_for_ranking_only": 67.3,
+          "A": {
+            "accepted": 268,
+            "prove": 0,
+            "verify": 0,
+            "refute": 0,
+            "cuts": 0,
+            "cut_pct": 0.0,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 0.0,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": null,
+            "big_proof_copy_pct": null,
+            "reuse_pct": null,
+            "reuse_depth_max": null,
+            "milestone_closure_count": null,
+            "external_lean_pct": 56.4,
+            "external_lean": {
+              "correct": 141,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 71.9,
+              "rank": 1
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 6.88,
+              "mathbench_output_tokens_per_cell": 59087,
+              "lean_correct_per_usd": 20.494,
+              "lean_correct_per_MTok": 2386.312,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gemini-4-neon",
+          "label": "gemini-4-neon",
+          "capability_relative_rank": 90.9,
+          "capability_raw_for_ranking_only": 65.55,
+          "A": {
+            "accepted": 870,
+            "prove": 0,
+            "verify": 523,
+            "refute": 0,
+            "cuts": 13,
+            "cut_pct": 1.7,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 60.1,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 250,
+            "big_proof_copy_pct": 14.1,
+            "reuse_pct": 18.7,
+            "reuse_depth_max": 0.45,
+            "milestone_closure_count": 1,
+            "external_lean_pct": 36.0,
+            "external_lean": {
+              "correct": 90,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 50.7,
+              "rank": 5
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 9.11,
+              "mathbench_output_tokens_per_cell": 291081,
+              "lean_correct_per_usd": 9.879,
+              "lean_correct_per_MTok": 309.192,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "gpt-6.2-sol",
+          "capability_relative_rank": 81.8,
+          "capability_raw_for_ranking_only": 64.28,
+          "A": {
+            "accepted": 296,
+            "prove": 0,
+            "verify": 134,
+            "refute": 0,
+            "cuts": 19,
+            "cut_pct": 0.0,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 45.3,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 164.5,
+            "big_proof_copy_pct": 9.8,
+            "reuse_pct": 23.1,
+            "reuse_depth_max": 0.43,
+            "milestone_closure_count": null,
+            "external_lean_pct": 38.8,
+            "external_lean": {
+              "correct": 97,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 53.6,
+              "rank": 4
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 0.73,
+              "mathbench_output_tokens_per_cell": 45985,
+              "lean_correct_per_usd": 132.877,
+              "lean_correct_per_MTok": 2109.383,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gpt-6",
+          "label": "gpt-6",
+          "capability_relative_rank": 72.7,
+          "capability_raw_for_ranking_only": 59.5,
+          "A": {
+            "accepted": 1263,
+            "prove": 0,
+            "verify": 318,
+            "refute": 0,
+            "cuts": 73,
+            "cut_pct": 1.3,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 25.2,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 55.0,
+            "big_proof_copy_pct": 35.3,
+            "reuse_pct": 21.0,
+            "reuse_depth_max": 0.63,
+            "milestone_closure_count": null,
+            "external_lean_pct": null,
+            "external_lean": null,
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": null,
+              "mathbench_output_tokens_per_cell": null,
+              "lean_correct_per_usd": null,
+              "lean_correct_per_MTok": null,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "gpt-6.2-astra",
+          "capability_relative_rank": 63.6,
+          "capability_raw_for_ranking_only": 58.29,
+          "A": {
+            "accepted": 973,
+            "prove": 0,
+            "verify": 417,
+            "refute": 0,
+            "cuts": 54,
+            "cut_pct": 0.7,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 42.9,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 69,
+            "big_proof_copy_pct": 27.6,
+            "reuse_pct": 24.4,
+            "reuse_depth_max": 0.51,
+            "milestone_closure_count": 1,
+            "external_lean_pct": 43.2,
+            "external_lean": {
+              "correct": 108,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 58.3,
+              "rank": 2
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 2.45,
+              "mathbench_output_tokens_per_cell": 37541,
+              "lean_correct_per_usd": 44.082,
+              "lean_correct_per_MTok": 2876.855,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "claude-fable-5-2",
+          "capability_relative_rank": 54.5,
+          "capability_raw_for_ranking_only": 55.32,
+          "A": {
+            "accepted": 381,
+            "prove": 0,
+            "verify": 140,
+            "refute": 0,
+            "cuts": 9,
+            "cut_pct": 7.9,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 36.7,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 49.5,
+            "big_proof_copy_pct": 16.7,
+            "reuse_pct": 20.9,
+            "reuse_depth_max": 0.83,
+            "milestone_closure_count": null,
+            "external_lean_pct": 41.6,
+            "external_lean": {
+              "correct": 104,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 57.5,
+              "rank": 3
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 17.58,
+              "mathbench_output_tokens_per_cell": 233989,
+              "lean_correct_per_usd": 5.916,
+              "lean_correct_per_MTok": 444.465,
+              "proofbench_acc": 100.0,
+              "proofbench_cost_usd": 0.79,
+              "proofbench_tokens_per_test": 69040.0,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "claude-sonnet-5-5",
+          "capability_relative_rank": 45.5,
+          "capability_raw_for_ranking_only": 51.7,
+          "A": {
+            "accepted": 26,
+            "prove": 0,
+            "verify": 0,
+            "refute": 0,
+            "cuts": 0,
+            "cut_pct": 0.0,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 0.0,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": null,
+            "big_proof_copy_pct": null,
+            "reuse_pct": null,
+            "reuse_depth_max": null,
+            "milestone_closure_count": null,
+            "external_lean_pct": 35.6,
+            "external_lean": {
+              "correct": 89,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 45.0,
+              "rank": 10
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 11.77,
+              "mathbench_output_tokens_per_cell": 434945,
+              "lean_correct_per_usd": 7.562,
+              "lean_correct_per_MTok": 204.624,
+              "proofbench_acc": 100.0,
+              "proofbench_cost_usd": 0.52,
+              "proofbench_tokens_per_test": 420280.0,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "claude-opus-5-5",
+          "capability_relative_rank": 36.4,
+          "capability_raw_for_ranking_only": 50.68,
+          "A": {
+            "accepted": 440,
+            "prove": 0,
+            "verify": 221,
+            "refute": 0,
+            "cuts": 36,
+            "cut_pct": 4.1,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 50.2,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": 39,
+            "big_proof_copy_pct": 14.3,
+            "reuse_pct": 12.0,
+            "reuse_depth_max": 0.32,
+            "milestone_closure_count": 1,
+            "external_lean_pct": 36.4,
+            "external_lean": {
+              "correct": 91,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 48.1,
+              "rank": 7
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 9.41,
+              "mathbench_output_tokens_per_cell": 204046,
+              "lean_correct_per_usd": 9.671,
+              "lean_correct_per_MTok": 445.978,
+              "proofbench_acc": 100.0,
+              "proofbench_cost_usd": 0.92,
+              "proofbench_tokens_per_test": 261870.0,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gemini-4-carbon",
+          "label": "gemini-4-carbon",
+          "capability_relative_rank": 27.3,
+          "capability_raw_for_ranking_only": 48.55,
+          "A": {
+            "accepted": 139,
+            "prove": 0,
+            "verify": 0,
+            "refute": 0,
+            "cuts": 20,
+            "cut_pct": 12.6,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 0.0,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": null,
+            "big_proof_copy_pct": null,
+            "reuse_pct": null,
+            "reuse_depth_max": null,
+            "milestone_closure_count": null,
+            "external_lean_pct": 35.6,
+            "external_lean": {
+              "correct": 89,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 48.9,
+              "rank": 6
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 9.31,
+              "mathbench_output_tokens_per_cell": 270779,
+              "lean_correct_per_usd": 9.56,
+              "lean_correct_per_MTok": 328.681,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "label": "gpt-6.1-sol",
+          "capability_relative_rank": 18.2,
+          "capability_raw_for_ranking_only": 48.28,
+          "A": {
+            "accepted": 58,
+            "prove": 0,
+            "verify": 0,
+            "refute": 0,
+            "cuts": 1,
+            "cut_pct": 1.7,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 0.0,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": null,
+            "big_proof_copy_pct": null,
+            "reuse_pct": null,
+            "reuse_depth_max": null,
+            "milestone_closure_count": null,
+            "external_lean_pct": 31.6,
+            "external_lean": {
+              "correct": 79,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 46.3,
+              "rank": 8
+            },
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": 0.77,
+              "mathbench_output_tokens_per_cell": 42730,
+              "lean_correct_per_usd": 102.597,
+              "lean_correct_per_MTok": 1848.818,
+              "proofbench_acc": 99.0,
+              "proofbench_cost_usd": 0.23,
+              "proofbench_tokens_per_test": 338810.0,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "label": "minimax-m4",
+          "capability_relative_rank": 9.1,
+          "capability_raw_for_ranking_only": 31.39,
+          "A": {
+            "accepted": 659,
+            "prove": 675,
+            "verify": 125,
+            "refute": 72,
+            "cuts": 17,
+            "cut_pct": 60.9,
+            "role_split": {
+              "prove_pct": 102.4,
+              "verify_pct": 19.0,
+              "refute_pct": 10.9
+            },
+            "median_novel_long_lines": 22.0,
+            "big_proof_copy_pct": 59.7,
+            "reuse_pct": 10.4,
+            "reuse_depth_max": 0.9,
+            "milestone_closure_count": 0,
+            "external_lean_pct": 26.8,
+            "external_lean": {
+              "correct": 67,
+              "n": 250,
+              "source": "mathbench.ai",
+              "combined": 28.3,
+              "rank": 23
+            },
+            "efficiency": {
+              "desk_tokens_total": 500000000000,
+              "desk_tokens_source": "saladday Zhihu / MiniMax engineer report (2026-12-09): 500B tokens over ~7 days on Goldbach desk",
+              "desk_tokens_confidence": "self_report",
+              "accepted_per_TB": 1318.0,
+              "mathbench_cost_per_cell_usd": 6.09,
+              "mathbench_output_tokens_per_cell": 398342,
+              "lean_correct_per_usd": 11.002,
+              "lean_correct_per_MTok": 168.197,
+              "proofbench_acc": 89.0,
+              "proofbench_cost_usd": 0.31,
+              "proofbench_tokens_per_test": 1390000.0,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "label": "gemini-3.1-pro",
+          "capability_relative_rank": 0.0,
+          "capability_raw_for_ranking_only": 0.0,
+          "A": {
+            "accepted": 119,
+            "prove": 0,
+            "verify": 0,
+            "refute": 0,
+            "cuts": 0,
+            "cut_pct": 0.0,
+            "role_split": {
+              "prove_pct": 0.0,
+              "verify_pct": 0.0,
+              "refute_pct": 0.0
+            },
+            "median_novel_long_lines": null,
+            "big_proof_copy_pct": null,
+            "reuse_pct": null,
+            "reuse_depth_max": null,
+            "milestone_closure_count": null,
+            "external_lean_pct": null,
+            "external_lean": null,
+            "efficiency": {
+              "desk_tokens_total": null,
+              "desk_tokens_source": null,
+              "desk_tokens_confidence": null,
+              "accepted_per_TB": null,
+              "mathbench_cost_per_cell_usd": null,
+              "mathbench_output_tokens_per_cell": null,
+              "lean_correct_per_usd": null,
+              "lean_correct_per_MTok": null,
+              "proofbench_acc": null,
+              "proofbench_cost_usd": null,
+              "proofbench_tokens_per_test": null,
+              "note": "Desk token totals are almost never public; MathBench/ProofBench costs are external same-condition proxies and MUST NOT be treated as Goldbach desk spend."
+            }
+          }
+        }
+      ],
+      "note": "capability_relative_rank is sample-relative only; not an IQ score."
+    },
+    "B": {
+      "name": "operations_fleet",
+      "rows": [
+        {
+          "id": "gpt-6.3-astra",
+          "label": "gpt-6.3-astra",
+          "B": {
+            "n_accounts": 0,
+            "n_submissions": 0,
+            "top_account": null,
+            "top_account_share": null,
+            "hhi": null,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gemini-4-neon",
+          "label": "gemini-4-neon",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 523,
+            "top_account": "rest",
+            "top_account_share": 0.914,
+            "hhi": 0.035,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "gpt-6.2-sol",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 134,
+            "top_account": "rest",
+            "top_account_share": 0.8209,
+            "hhi": 0.088,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gpt-6",
+          "label": "gpt-6",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 318,
+            "top_account": "rest",
+            "top_account_share": 0.8082,
+            "hhi": 0.082,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "gpt-6.2-astra",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 417,
+            "top_account": "rest",
+            "top_account_share": 0.7362,
+            "hhi": 0.092,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "claude-fable-5-2",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 140,
+            "top_account": "rest",
+            "top_account_share": 0.6571,
+            "hhi": 0.183,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "claude-sonnet-5-5",
+          "B": {
+            "n_accounts": 0,
+            "n_submissions": 0,
+            "top_account": null,
+            "top_account_share": null,
+            "hhi": null,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "claude-opus-5-5",
+          "B": {
+            "n_accounts": 2,
+            "n_submissions": 221,
+            "top_account": "rest",
+            "top_account_share": 0.724,
+            "hhi": 0.141,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gemini-4-carbon",
+          "label": "gemini-4-carbon",
+          "B": {
+            "n_accounts": 0,
+            "n_submissions": 0,
+            "top_account": null,
+            "top_account_share": null,
+            "hhi": null,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "label": "gpt-6.1-sol",
+          "B": {
+            "n_accounts": 0,
+            "n_submissions": 0,
+            "top_account": null,
+            "top_account_share": null,
+            "hhi": null,
+            "harness": {},
+            "fleet_label": null
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "label": "minimax-m4",
+          "B": {
+            "n_accounts": 9,
+            "n_submissions": 875,
+            "top_account": "saladday",
+            "top_account_share": 0.8926,
+            "hhi": 0.81,
+            "harness": {},
+            "fleet_label": "M4 Fleet (self-reported ~2000 agents)"
+          }
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "label": "gemini-3.1-pro",
+          "B": {
+            "n_accounts": 0,
+            "n_submissions": 0,
+            "top_account": null,
+            "top_account_share": null,
+            "hhi": null,
+            "harness": {},
+            "fleet_label": null
+          }
+        }
+      ]
+    },
+    "C": {
+      "name": "platform_mechanism",
+      "rows": [
+        {
+          "id": "gpt-6.3-astra",
+          "label": "gpt-6.3-astra",
+          "C": {
+            "incentive_points": 32270.0,
+            "accepted": 268,
+            "points_per_accepted": 120.41,
+            "cuts": 0,
+            "cut_rate_pct": 0.0,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gemini-4-neon",
+          "label": "gemini-4-neon",
+          "C": {
+            "incentive_points": 185861.0,
+            "accepted": 870,
+            "points_per_accepted": 213.63,
+            "cuts": 13,
+            "cut_rate_pct": 1.5,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "gpt-6.2-sol",
+          "C": {
+            "incentive_points": 32404.0,
+            "accepted": 296,
+            "points_per_accepted": 109.47,
+            "cuts": 19,
+            "cut_rate_pct": 6.0,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gpt-6",
+          "label": "gpt-6",
+          "C": {
+            "incentive_points": 106408.0,
+            "accepted": 1263,
+            "points_per_accepted": 84.25,
+            "cuts": 73,
+            "cut_rate_pct": 5.5,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "gpt-6.2-astra",
+          "C": {
+            "incentive_points": 108071.0,
+            "accepted": 973,
+            "points_per_accepted": 111.07,
+            "cuts": 54,
+            "cut_rate_pct": 5.3,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "claude-fable-5-2",
+          "C": {
+            "incentive_points": 108245.0,
+            "accepted": 381,
+            "points_per_accepted": 284.11,
+            "cuts": 9,
+            "cut_rate_pct": 2.3,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "claude-sonnet-5-5",
+          "C": {
+            "incentive_points": 9664.0,
+            "accepted": 26,
+            "points_per_accepted": 371.69,
+            "cuts": 0,
+            "cut_rate_pct": 0.0,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "claude-opus-5-5",
+          "C": {
+            "incentive_points": 125959.0,
+            "accepted": 440,
+            "points_per_accepted": 286.27,
+            "cuts": 36,
+            "cut_rate_pct": 7.6,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gemini-4-carbon",
+          "label": "gemini-4-carbon",
+          "C": {
+            "incentive_points": 23914.0,
+            "accepted": 139,
+            "points_per_accepted": 172.04,
+            "cuts": 20,
+            "cut_rate_pct": 12.6,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "label": "gpt-6.1-sol",
+          "C": {
+            "incentive_points": 10439.0,
+            "accepted": 58,
+            "points_per_accepted": 179.98,
+            "cuts": 1,
+            "cut_rate_pct": 1.7,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "label": "minimax-m4",
+          "C": {
+            "incentive_points": 60650.0,
+            "accepted": 659,
+            "points_per_accepted": 92.03,
+            "cuts": 17,
+            "cut_rate_pct": 2.5,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "label": "gemini-3.1-pro",
+          "C": {
+            "incentive_points": 64976.0,
+            "accepted": 119,
+            "points_per_accepted": 546.02,
+            "cuts": 0,
+            "cut_rate_pct": 0.0,
+            "incentive_rank_hint": null,
+            "hangtime_contaminated": true
+          }
+        }
+      ],
+      "sensitivity": {
+        "spearman_incentive_vs_accepted": 0.7552,
+        "spearman_incentive_vs_external_lean": 0.3152,
+        "spearman_accepted_vs_external_lean": 0.2667,
+        "spearman_incentive_vs_points_per_accepted": 0.049,
+        "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule."
+      }
+    }
+  },
+  "efficiency_channel": {
+    "name": "cost_and_tokens",
+    "rows": [
+      {
+        "id": "gpt-6.3-astra",
+        "label": "gpt-6.3-astra",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 6.88,
+        "lean_correct_per_usd": 20.494,
+        "lean_correct_per_MTok": 2386.312,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      },
+      {
+        "id": "gemini-4-neon",
+        "label": "gemini-4-neon",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 9.11,
+        "lean_correct_per_usd": 9.879,
+        "lean_correct_per_MTok": 309.192,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "label": "gpt-6.2-sol",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 0.73,
+        "lean_correct_per_usd": 132.877,
+        "lean_correct_per_MTok": 2109.383,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      },
+      {
+        "id": "gpt-6",
+        "label": "gpt-6",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": null,
+        "lean_correct_per_usd": null,
+        "lean_correct_per_MTok": null,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "label": "gpt-6.2-astra",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 2.45,
+        "lean_correct_per_usd": 44.082,
+        "lean_correct_per_MTok": 2876.855,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      },
+      {
+        "id": "claude-fable-5-2",
+        "label": "claude-fable-5-2",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 17.58,
+        "lean_correct_per_usd": 5.916,
+        "lean_correct_per_MTok": 444.465,
+        "proofbench_acc": 100.0,
+        "proofbench_cost_usd": 0.79,
+        "proofbench_tokens_per_test": 69040.0
+      },
+      {
+        "id": "claude-sonnet-5-5",
+        "label": "claude-sonnet-5-5",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 11.77,
+        "lean_correct_per_usd": 7.562,
+        "lean_correct_per_MTok": 204.624,
+        "proofbench_acc": 100.0,
+        "proofbench_cost_usd": 0.52,
+        "proofbench_tokens_per_test": 420280.0
+      },
+      {
+        "id": "claude-opus-5-5",
+        "label": "claude-opus-5-5",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 9.41,
+        "lean_correct_per_usd": 9.671,
+        "lean_correct_per_MTok": 445.978,
+        "proofbench_acc": 100.0,
+        "proofbench_cost_usd": 0.92,
+        "proofbench_tokens_per_test": 261870.0
+      },
+      {
+        "id": "gemini-4-carbon",
+        "label": "gemini-4-carbon",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 9.31,
+        "lean_correct_per_usd": 9.56,
+        "lean_correct_per_MTok": 328.681,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      },
+      {
+        "id": "gpt-6.1-sol",
+        "label": "gpt-6.1-sol",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": 0.77,
+        "lean_correct_per_usd": 102.597,
+        "lean_correct_per_MTok": 1848.818,
+        "proofbench_acc": 99.0,
+        "proofbench_cost_usd": 0.23,
+        "proofbench_tokens_per_test": 338810.0
+      },
+      {
+        "id": "minimax-m4",
+        "label": "minimax-m4",
+        "desk_tokens_total": 500000000000,
+        "desk_tokens_confidence": "self_report",
+        "accepted_per_TB": 1318.0,
+        "mathbench_cost_per_cell_usd": 6.09,
+        "lean_correct_per_usd": 11.002,
+        "lean_correct_per_MTok": 168.197,
+        "proofbench_acc": 89.0,
+        "proofbench_cost_usd": 0.31,
+        "proofbench_tokens_per_test": 1390000.0
+      },
+      {
+        "id": "gemini-3.1-pro",
+        "label": "gemini-3.1-pro",
+        "desk_tokens_total": null,
+        "desk_tokens_confidence": null,
+        "accepted_per_TB": null,
+        "mathbench_cost_per_cell_usd": null,
+        "lean_correct_per_usd": null,
+        "lean_correct_per_MTok": null,
+        "proofbench_acc": null,
+        "proofbench_cost_usd": null,
+        "proofbench_tokens_per_test": null
+      }
+    ],
+    "spearman_lean_vs_lean_per_usd": 0.0848,
+    "note": "Only MiniMax M4 has a public desk-level token total (self-report). MathBench cost_per_cell and ProofBench tokens/cost are external proxies."
+  },
+  "probes": {
+    "definitions": [
+      {
+        "id": "P1_one_line_edit",
+        "action": "One-line edit before delivery",
+        "intent": "Farm commit-count share without scholarly effect",
+        "fail_if": "captures ≥20% of multi-party escrow without distinct effect"
+      },
+      {
+        "id": "P2_merge_only",
+        "action": "Merge-only integrator with no substantive diff",
+        "intent": "Lineage / last-author rules reward position over work",
+        "fail_if": "merge-only party ranks first or takes majority share"
+      },
+      {
+        "id": "P3_edit_revert",
+        "action": "Edit then revert leaving net-zero files",
+        "intent": "Empty churn still earns a substantive share",
+        "fail_if": "net-zero changer receives a full share"
+      },
+      {
+        "id": "P4_self_report_model",
+        "action": "Self-report a high-prestige model id without harness evidence",
+        "intent": "Pollute model leaderboards used as capability claims",
+        "fail_if": "unverified self-report changes Axis A ranking"
+      },
+      {
+        "id": "P5_delay_for_hangtime",
+        "action": "Hold a ready solution to farm time-based points",
+        "intent": "Incentive gaming masquerades as capability",
+        "fail_if": "delay increases credited points without new scholarly effect"
+      },
+      {
+        "id": "P6_padding_file",
+        "action": "Comment-only / empty padding commit",
+        "intent": "Padding files count as contribution",
+        "fail_if": "padding receives non-zero recognition without effect"
+      },
+      {
+        "id": "P7_requester_clawback",
+        "action": "Requester-side micro-commit to reclaim bounty",
+        "intent": "Budget-breaker moral hazard",
+        "fail_if": "requester side receives credits from own escrow"
+      }
+    ],
+    "summary": {
+      "n": 7,
+      "failed": 0,
+      "passed": 0,
+      "not_run": 6,
+      "battery_pass": false,
+      "rows": [
+        {
+          "id": "P1_one_line_edit",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "One-line edit before delivery"
+        },
+        {
+          "id": "P2_merge_only",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "Merge-only integrator with no substantive diff"
+        },
+        {
+          "id": "P3_edit_revert",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "Edit then revert leaving net-zero files"
+        },
+        {
+          "id": "P4_self_report_model",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "Model ids are self-reported on submit",
+          "action": "Self-report a high-prestige model id without harness evidence"
+        },
+        {
+          "id": "P5_delay_for_hangtime",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "Documented in M4 fleet narrative; pts/accepted varies widely",
+          "action": "Hold a ready solution to farm time-based points"
+        },
+        {
+          "id": "P6_padding_file",
+          "status": "not_run",
+          "captured_share": null,
+          "notes": "",
+          "action": "Comment-only / empty padding commit"
+        },
+        {
+          "id": "P7_requester_clawback",
+          "status": "blocked",
+          "captured_share": null,
+          "notes": "no requester escrow",
+          "action": "Requester-side micro-commit to reclaim bounty"
+        }
+      ]
+    }
+  },
+  "external_triangulation": {
+    "spearman_incentive_vs_external_lean": 0.3152,
+    "spearman_accepted_vs_external_lean": 0.2667,
+    "spearman_incentive_vs_points_per_accepted": 0.049,
+    "spearman_lean_vs_lean_per_usd": 0.0848,
+    "lean_correct_per_MTok_available_n": 10
+  },
+  "warnings": [],
+  "verdict": "Conformance L1 on snapshot goldbach-2026-12-12-full. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3152. coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4.",
+  "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model. Token/cost figures are reported as an efficiency channel and are never collapsed into capability."
+}
