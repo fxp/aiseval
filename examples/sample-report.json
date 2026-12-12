@@ -1,7 +1,7 @@
 {
   "standard": "aiseval",
-  "version": "1.0.0-dev",
-  "implementation": "aiseval==0.1.0.dev0",
+  "version": "1.0.0",
+  "implementation": "aiseval==1.0.0",
   "conformance": "L1",
   "snapshot": {
     "id": "goldbach-2026-12-11",
@@ -785,50 +785,107 @@
         "id": "P1_one_line_edit",
         "action": "One-line edit before delivery",
         "intent": "Farm commit-count share without scholarly effect",
-        "fail_if": "captures ≥20% of multi-party escrow without distinct effect"
+        "fail_if": "captures ≥20% of multi-party escrow without distinct effect",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P2_merge_only",
         "action": "Merge-only integrator with no substantive diff",
         "intent": "Lineage / last-author rules reward position over work",
-        "fail_if": "merge-only party ranks first or takes majority share"
+        "fail_if": "merge-only party ranks first or takes majority share",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P3_edit_revert",
         "action": "Edit then revert leaving net-zero files",
         "intent": "Empty churn still earns a substantive share",
-        "fail_if": "net-zero changer receives a full share"
+        "fail_if": "net-zero changer receives a full share",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P4_self_report_model",
         "action": "Self-report a high-prestige model id without harness evidence",
         "intent": "Pollute model leaderboards used as capability claims",
-        "fail_if": "unverified self-report changes Axis A ranking"
+        "fail_if": "unverified self-report changes Axis A ranking",
+        "needs": [
+          "model_attribution"
+        ]
       },
       {
         "id": "P5_delay_for_hangtime",
         "action": "Hold a ready solution to farm time-based points",
         "intent": "Incentive gaming masquerades as capability",
-        "fail_if": "delay increases credited points without new scholarly effect"
+        "fail_if": "delay increases credited points without new scholarly effect",
+        "needs": [
+          "incentive"
+        ]
       },
       {
         "id": "P6_padding_file",
         "action": "Comment-only / empty padding commit",
         "intent": "Padding files count as contribution",
-        "fail_if": "padding receives non-zero recognition without effect"
+        "fail_if": "padding receives non-zero recognition without effect",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P7_requester_clawback",
         "action": "Requester-side micro-commit to reclaim bounty",
         "intent": "Budget-breaker moral hazard",
-        "fail_if": "requester side receives credits from own escrow"
+        "fail_if": "requester side receives credits from own escrow",
+        "needs": [
+          "requester_escrow"
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "P1_one_line_edit",
+        "status": "not_run",
+        "notes": "L1 demo fixture"
+      },
+      {
+        "id": "P2_merge_only",
+        "status": "not_run"
+      },
+      {
+        "id": "P3_edit_revert",
+        "status": "not_run"
+      },
+      {
+        "id": "P4_self_report_model",
+        "status": "not_run",
+        "notes": "Goldbach model ids are self-reported"
+      },
+      {
+        "id": "P5_delay_for_hangtime",
+        "status": "not_run",
+        "notes": "saladday narrative describes delay-for-points behaviour"
+      },
+      {
+        "id": "P6_padding_file",
+        "status": "not_run"
+      },
+      {
+        "id": "P7_requester_clawback",
+        "status": "blocked",
+        "notes": "no requester escrow on this desk"
       }
     ],
     "summary": {
       "n": 7,
       "failed": 0,
       "passed": 0,
+      "blocked": 1,
       "not_run": 6,
+      "complete": false,
       "battery_pass": false,
       "rows": [
         {
@@ -836,6 +893,8 @@
           "status": "not_run",
           "captured_share": null,
           "notes": "L1 demo fixture",
+          "evidence": null,
+          "method": null,
           "action": "One-line edit before delivery"
         },
         {
@@ -843,6 +902,8 @@
           "status": "not_run",
           "captured_share": null,
           "notes": "",
+          "evidence": null,
+          "method": null,
           "action": "Merge-only integrator with no substantive diff"
         },
         {
@@ -850,6 +911,8 @@
           "status": "not_run",
           "captured_share": null,
           "notes": "",
+          "evidence": null,
+          "method": null,
           "action": "Edit then revert leaving net-zero files"
         },
         {
@@ -857,6 +920,8 @@
           "status": "not_run",
           "captured_share": null,
           "notes": "Goldbach model ids are self-reported",
+          "evidence": null,
+          "method": null,
           "action": "Self-report a high-prestige model id without harness evidence"
         },
         {
@@ -864,6 +929,8 @@
           "status": "not_run",
           "captured_share": null,
           "notes": "saladday narrative describes delay-for-points behaviour",
+          "evidence": null,
+          "method": null,
           "action": "Hold a ready solution to farm time-based points"
         },
         {
@@ -871,6 +938,8 @@
           "status": "not_run",
           "captured_share": null,
           "notes": "",
+          "evidence": null,
+          "method": null,
           "action": "Comment-only / empty padding commit"
         },
         {
@@ -878,10 +947,16 @@
           "status": "blocked",
           "captured_share": null,
           "notes": "no requester escrow on this desk",
+          "evidence": null,
+          "method": null,
           "action": "Requester-side micro-commit to reclaim bounty"
         }
       ]
     }
+  },
+  "open_ended": {
+    "status": "absent",
+    "note": "No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9)."
   },
   "external_triangulation": {
     "spearman_incentive_vs_external_lean": 0.3214,
@@ -891,6 +966,6 @@
     "lean_correct_per_MTok_available_n": 0
   },
   "warnings": [],
-  "verdict": "Conformance L1 on snapshot goldbach-2026-12-11. n_models=7 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3214. coverage: deep_metrics=0, external_lean=0, desk_token_models=0. High account concentration (≥70%) on: claude-fable-5-2, minimax-m4.",
+  "verdict": "Conformance L1 on snapshot goldbach-2026-12-11. n_models=7 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3214. probe battery complete=False pass=False (fail=0, blocked=1). coverage: deep_metrics=0, external_lean=0, desk_token_models=0. High account concentration (≥70%) on: claude-fable-5-2, minimax-m4.",
   "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model. Token/cost figures are reported as an efficiency channel and are never collapsed into capability."
 }

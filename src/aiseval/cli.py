@@ -8,7 +8,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from .probes import list_probes
+from .probes import (
+    evaluate_rule_probes,
+    list_probes,
+    list_rule_profiles,
+    observations_from_snapshot,
+)
 from .report import to_markdown
 from .score import score_snapshot
 from .validate import ValidationError, validate_snapshot
@@ -16,6 +21,14 @@ from .validate import ValidationError, validate_snapshot
 
 def _load(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _write_json(path: Path | None, payload: Any) -> None:
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    if path:
+        path.write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,12 +44,41 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("-o", "--out", type=Path, help="Write report to this path")
 
     sub.add_parser("probes", help="List the cheap-action probe battery")
+    sub.add_parser("profiles", help="List analytical rule profiles for probe-eval")
+
+    pe = sub.add_parser(
+        "probe-eval",
+        help="Analytically evaluate SPEC §5 probes for a snapshot's rules_revision (no live writes)",
+    )
+    pe.add_argument("snapshot", type=Path)
+    pe.add_argument(
+        "--in-place",
+        action="store_true",
+        help="Write probe results back into the snapshot JSON",
+    )
+    pe.add_argument("-o", "--out", type=Path, help="Write probe results JSON here")
+
+    ev = sub.add_parser(
+        "eval",
+        help="Validate + analytical probe-eval (in memory) + score a snapshot",
+    )
+    ev.add_argument("snapshot", type=Path)
+    ev.add_argument("--md", action="store_true")
+    ev.add_argument("-o", "--out", type=Path)
+    ev.add_argument(
+        "--write-probes",
+        action="store_true",
+        help="Persist analytical probe results into the snapshot before scoring",
+    )
 
     args = p.parse_args(argv)
 
     if args.cmd == "probes":
-        json.dump(list_probes(), sys.stdout, ensure_ascii=False, indent=2)
-        sys.stdout.write("\n")
+        _write_json(None, list_probes())
+        return 0
+
+    if args.cmd == "profiles":
+        _write_json(None, list_rule_profiles())
         return 0
 
     try:
@@ -59,7 +101,30 @@ def main(argv: list[str] | None = None) -> int:
             print(f"warning: {w}")
         return 0
 
-    if args.cmd == "score":
+    if args.cmd == "probe-eval":
+        rules = (data.get("snapshot") or {}).get("rules_revision") or ""
+        results = evaluate_rule_probes(rules, observations=observations_from_snapshot(data))
+        if args.in_place:
+            data["probes"] = results
+            args.snapshot.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        _write_json(args.out, results)
+        return 0
+
+    if args.cmd in ("score", "eval"):
+        if args.cmd == "eval":
+            try:
+                validate_snapshot(data)
+            except ValidationError as e:
+                print(f"invalid: {e}", file=sys.stderr)
+                return 1
+            rules = (data.get("snapshot") or {}).get("rules_revision") or ""
+            results = evaluate_rule_probes(rules, observations=observations_from_snapshot(data))
+            data = dict(data)
+            data["probes"] = results
+            if args.write_probes:
+                args.snapshot.write_text(
+                    json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
         try:
             report = score_snapshot(data)
         except ValidationError as e:
@@ -70,15 +135,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.out:
                 args.out.write_text(text, encoding="utf-8")
             else:
-                sys.stdout.write(text)
-                if not text.endswith("\n"):
-                    sys.stdout.write("\n")
+                sys.stdout.write(text if text.endswith("\n") else text + "\n")
         else:
-            payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-            if args.out:
-                args.out.write_text(payload, encoding="utf-8")
-            else:
-                sys.stdout.write(payload)
+            _write_json(args.out, report)
         return 0
 
     return 2

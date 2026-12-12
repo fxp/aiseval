@@ -150,8 +150,25 @@ def to_markdown(report: dict[str, Any]) -> str:
         "",
         "## Probe battery",
         "",
-        f"- Failed: {ps.get('failed')} · Passed: {ps.get('passed')} · Not run: {ps.get('not_run')}",
-        f"- Battery pass: `{ps.get('battery_pass')}`",
+        f"- Complete: `{ps.get('complete')}` · Battery pass (rule): `{ps.get('battery_pass')}`",
+        f"- Failed: {ps.get('failed')} · Passed: {ps.get('passed')} · Blocked: {ps.get('blocked')} · Not run: {ps.get('not_run')}",
+        "",
+        "| Probe | Status | Notes |",
+        "| --- | --- | --- |",
+    ]
+    for row in ps.get("rows") or []:
+        notes = (row.get("notes") or "").replace("\n", " ")
+        if len(notes) > 80:
+            notes = notes[:77] + "..."
+        lines.append(f"| {row.get('id')} | {row.get('status')} | {notes or '—'} |")
+
+    oe = report.get("open_ended") or {}
+    lines += [
+        "",
+        "## Open-ended track (L3)",
+        "",
+        f"- Status: `{oe.get('status')}`",
+        f"- {(oe.get('note') or '')}",
         "",
     ]
     if report.get("warnings"):

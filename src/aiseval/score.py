@@ -11,8 +11,12 @@ from .metrics import (
     relative_ranks,
     spearman,
 )
+from .openended import open_ended_track
 from .probes import battery_status, list_probes
 from .validate import validate_snapshot
+
+STANDARD_VERSION = "1.0.0"
+IMPLEMENTATION = "aiseval==1.0.0"
 
 DISCLAIMER = (
     "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, "
@@ -228,11 +232,23 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
     deep_n = len(coverage.get("deep_metrics_models") or [])
     lean_n = len(coverage.get("external_lean_models") or [])
     token_n = len(coverage.get("token_data_models") or [])
+
+    open_ended = open_ended_track(data)
+    # SPEC §9: L2 = L1 + probe results (complete battery evaluation); battery_pass is about the rule.
+    if probe_summary.get("complete") and open_ended.get("status") == "present":
+        conformance = "L3"
+    elif probe_summary.get("complete"):
+        conformance = "L2"
+    else:
+        conformance = "L1"
+
     verdict_bits = [
-        f"Conformance L1 on snapshot {snap['id']}.",
+        f"Conformance {conformance} on snapshot {snap['id']}.",
         f"n_models={len(axis_rows)} (board).",
         f"capability composite=v2 (weights {CAPABILITY_WEIGHTS}).",
         f"incentive↔lean Spearman={incentive_vs_lean}.",
+        f"probe battery complete={probe_summary.get('complete')} pass={probe_summary.get('battery_pass')} "
+        f"(fail={probe_summary.get('failed')}, blocked={probe_summary.get('blocked')}).",
         f"coverage: deep_metrics={deep_n}, external_lean={lean_n}, desk_token_models={token_n}.",
     ]
     if coverage.get("token_data_gap"):
@@ -242,12 +258,17 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         verdict_bits.append(
             "High account concentration (≥70%) on: " + ", ".join(r["id"] for r in concentrated) + "."
         )
+    if not probe_summary.get("battery_pass") and probe_summary.get("complete"):
+        failed_ids = [r["id"] for r in probe_summary.get("rows") or [] if r.get("status") == "fail"]
+        verdict_bits.append(
+            "Incentive rule FAILS probe battery on: " + ", ".join(failed_ids) + "."
+        )
 
     report = {
         "standard": "aiseval",
-        "version": "1.0.0-dev",
-        "implementation": "aiseval==0.1.0.dev0",
-        "conformance": "L2" if probe_summary["battery_pass"] else "L1",
+        "version": STANDARD_VERSION,
+        "implementation": IMPLEMENTATION,
+        "conformance": conformance,
         "snapshot": snap,
         "coverage": coverage,
         "formula": {
@@ -304,8 +325,10 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         },
         "probes": {
             "definitions": probe_defs,
+            "results": data.get("probes") or [],
             "summary": probe_summary,
         },
+        "open_ended": open_ended,
         "external_triangulation": {
             "spearman_incentive_vs_external_lean": incentive_vs_lean,
             "spearman_accepted_vs_external_lean": accepted_vs_lean,

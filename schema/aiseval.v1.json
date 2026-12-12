@@ -8,6 +8,7 @@
   "properties": {
     "standard": { "const": "aiseval" },
     "version": { "type": "string", "pattern": "^1\\." },
+    "implementation": { "type": "string" },
     "conformance": { "type": "string", "enum": ["L1", "L2", "L3"] },
     "snapshot": {
       "type": "object",
@@ -22,6 +23,8 @@
       },
       "additionalProperties": true
     },
+    "coverage": { "type": "object" },
+    "formula": { "type": "object" },
     "subjects": {
       "type": "array",
       "minItems": 1,
@@ -57,21 +60,43 @@
       },
       "additionalProperties": false
     },
+    "efficiency_channel": { "type": "object" },
     "probes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "status"],
-        "properties": {
-          "id": { "type": "string" },
-          "status": { "type": "string", "enum": ["pass", "fail", "not_run", "blocked"] },
-          "captured_share": { "type": ["number", "null"] },
-          "notes": { "type": "string" }
+      "description": "Either snapshot-side results array or report-side {definitions,results,summary}",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "status"],
+            "properties": {
+              "id": { "type": "string" },
+              "status": { "type": "string", "enum": ["pass", "fail", "not_run", "blocked"] },
+              "captured_share": { "type": ["number", "null"] },
+              "notes": { "type": "string" },
+              "method": { "type": "string" },
+              "evidence": true
+            },
+            "additionalProperties": true
+          }
         },
-        "additionalProperties": true
-      }
+        {
+          "type": "object",
+          "properties": {
+            "definitions": { "type": "array" },
+            "results": { "type": "array" },
+            "summary": { "type": "object" }
+          },
+          "additionalProperties": true
+        }
+      ]
     },
+    "open_ended": { "type": "object" },
     "external_triangulation": { "type": "object" },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
     "verdict": { "type": "string" },
     "disclaimer": { "type": "string", "minLength": 20 }
   }

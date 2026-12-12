@@ -14,15 +14,16 @@ uv venv && source .venv/bin/activate && uv pip install -e ".[dev]"
 ## Commands
 
 ```bash
-aiseval validate examples/goldbach_demo.json          # schema + invariant checks
-aiseval score examples/goldbach_demo.json             # multi-axis report (JSON)
-aiseval score examples/goldbach_demo.json --md        # Markdown report
-aiseval score examples/goldbach_full_snapshot.json    # 12-model board + efficiency channel
-aiseval probes                                        # list cheap-action probe battery
+aiseval validate examples/goldbach_demo.json
+aiseval probes
+aiseval profiles
+aiseval probe-eval examples/goldbach_full_snapshot.json --in-place   # analytical L2 probes
+aiseval eval examples/goldbach_full_snapshot.json --md               # validate + probes + score
+aiseval score examples/goldbach_full_snapshot.json
 pytest && ruff check .
 ```
 
-Capability ranks use composite **v2** (Lean / novelty / anti-copy / reuse / cut survival / milestone / refute). Accepted volume, incentive points, and desk tokens are **excluded** from that composite; tokens/cost appear only in the efficiency channel.
+**v1.0.0** ships composite **v2**, an analytical §5 probe evaluator (`probe-eval` / `eval`), efficiency channel, and open-ended Elo helpers for L3 when pairwise votes are supplied. Accepted volume, incentive points, and desk tokens stay **out** of capability raw. Goldbach public-desk evaluation reaches **L2** (rule fails P4/P5 by design); L3 needs pairwise votes the desk does not publish.
 
 ## What “SOTA” means here
 

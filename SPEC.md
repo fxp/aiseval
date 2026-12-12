@@ -1,6 +1,6 @@
 # AISEval v1 — AI-for-Science Evaluation Standard (normative)
 
-Status: **Draft v1.0.0-dev**  
+Status: **v1.0.0** (normative draft with reference implementation)  
 Scope: Collaborative AI4S platforms where humans and agents relay work (formal theorem desks, open research hubs, collective auto-research), and controlled capability probes for models used on those platforms.
 
 ## 0. Non-goals
@@ -140,11 +140,13 @@ Conformant tools **MUST** emit JSON matching `schema/aiseval.v1.json`, including
 
 | Level | Requirements |
 | --- | --- |
-| **L1 Snapshot** | Frozen facts + Axis A/B/C metrics without live probes |
-| **L2 Probed** | L1 + §5 probe results for the incentive rule |
-| **L3 Living** | L2 + pairwise Elo track and quarterly probe republication |
+| **L1 Snapshot** | Frozen facts + Axis A/B/C metrics without complete probe results |
+| **L2 Probed** | L1 + §5 probe results for every probe id (each `pass` / `fail` / `blocked`; none `not_run`). A failing battery is still L2 — `battery_pass` is about the *rule*, not the evaluation level. |
+| **L3 Living** | L2 + pairwise Elo (or equivalent open-ended) track in the snapshot, and (operationally) quarterly probe republication |
 
-The reference scorer in this package targets **L1** from offline fixtures and records probe *definitions* for L2.
+Analytical probe evaluation against a published rule profile (no live platform writes) **MAY** satisfy L2 when every probe receives a terminal status with cited evidence. Live write probes remain preferred where authorized.
+
+The reference implementation ships `aiseval probe-eval` / `aiseval eval` for analytical L2 and `open_ended` / pairwise Elo helpers for L3 when votes are supplied.
 
 ## 10. References (informative)
 

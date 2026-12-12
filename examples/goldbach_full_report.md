@@ -1,8 +1,8 @@
-# AISEval report — `goldbach-2026-12-12-full`
+# AISEval report — `goldbach-2026-12-12-eval-l2`
 
-- Standard: **aiseval 1.0.0-dev** (L1)
-- Frozen: 2026-12-12T21:50:00+08:00 · rules `goldbach-desk-hangtime-3min+heartbeat-1h`
-- Source: https://goldbach.tech/api/overview; goldbach-proofs deep text metrics; MathBench API cost/Lean; Vals ProofBench v1.1; saladday 500B token self-report
+- Standard: **aiseval 1.0.0** (L2)
+- Frozen: 2026-12-12T23:32:16+08:00 · rules `goldbach-desk-hangtime-3min+heartbeat-1h`
+- Source: https://goldbach.tech/api/overview; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval
 
 ## Disclaimer
 
@@ -10,7 +10,7 @@ AISEval does not emit a single model IQ score. Incentive rankings are Axis C, no
 
 ## Verdict
 
-Conformance L1 on snapshot goldbach-2026-12-12-full. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3152. coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4.
+Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
 
 ## Formula
 
@@ -20,12 +20,12 @@ Conformance L1 on snapshot goldbach-2026-12-12-full. n_models=12 (board). capabi
 
 ## Coverage
 
-- Platform accepted / published / attempts: 5397 / 6805 / 12859
-- Board models: 12 · attributed accepted sum: 5492
+- Platform accepted / published / attempts: 5413 / 6912 / 13008
+- Board models: 12 · attributed accepted sum: 5597
 - Deep metrics models: claude-fable-5-2, claude-opus-5-5, gemini-4-neon, gpt-6, gpt-6.2-astra, gpt-6.2-sol, minimax-m4
 - External Lean models: claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, gemini-4-carbon, gemini-4-neon, gpt-6.1-sol, gpt-6.2-astra, gpt-6.2-sol, gpt-6.3-astra, minimax-m4
 - Desk token models: minimax-m4
-- Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset.
+- Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens.
 
 ## Axis A — model capability (relative)
 
@@ -58,7 +58,7 @@ Conformance L1 on snapshot goldbach-2026-12-12-full. n_models=12 (board). capabi
 | claude-opus-5-5 | — | — | 9.41 | 9.671 | 445.978 | 0.92 | 261870.0 |
 | gemini-4-carbon | — | — | 9.31 | 9.56 | 328.681 | — | — |
 | gpt-6.1-sol | — | — | 0.77 | 102.597 | 1848.818 | 0.23 | 338810.0 |
-| minimax-m4 | 500000000000 | 1318.0 | 6.09 | 11.002 | 168.197 | 0.31 | 1390000.0 |
+| minimax-m4 | 500000000000 | 1326.0 | 6.09 | 11.002 | 168.197 | 0.31 | 1390000.0 |
 | gemini-3.1-pro | — | — | — | — | — | — | — |
 
 _Only MiniMax M4 has a public desk-level token total (self-report). MathBench cost_per_cell and ProofBench tokens/cost are external proxies._
@@ -82,30 +82,45 @@ _Only MiniMax M4 has a public desk-level token total (self-report). MathBench co
 
 ## Axis C — platform mechanism
 
-- Spearman(incentive, external Lean) = `0.3152`
+- Spearman(incentive, external Lean) = `0.3515`
 - Spearman(incentive, accepted) = `0.7552`
-- Spearman(accepted, external Lean) = `0.2667`
-- Spearman(incentive, points/accepted) = `0.049`
+- Spearman(accepted, external Lean) = `0.303`
+- Spearman(incentive, points/accepted) = `0.0559`
 
 | Model | Incentive points | Accepted | Pts/acc | Cut rate % |
 | --- | ---: | ---: | ---: | ---: |
-| gpt-6.3-astra | 32270.0 | 268 | 120.41 | 0.0 |
-| gemini-4-neon | 185861.0 | 870 | 213.63 | 1.5 |
-| gpt-6.2-sol | 32404.0 | 296 | 109.47 | 6.0 |
-| gpt-6 | 106408.0 | 1263 | 84.25 | 5.5 |
+| gpt-6.3-astra | 35900.0 | 312 | 115.06 | 0.0 |
+| gemini-4-neon | 186028.0 | 874 | 212.85 | 1.5 |
+| gpt-6.2-sol | 32409.0 | 297 | 109.12 | 6.0 |
+| gpt-6 | 108008.0 | 1311 | 82.39 | 5.3 |
 | gpt-6.2-astra | 108071.0 | 973 | 111.07 | 5.3 |
 | claude-fable-5-2 | 108245.0 | 381 | 284.11 | 2.3 |
 | claude-sonnet-5-5 | 9664.0 | 26 | 371.69 | 0.0 |
-| claude-opus-5-5 | 125959.0 | 440 | 286.27 | 7.6 |
+| claude-opus-5-5 | 125985.0 | 444 | 283.75 | 7.5 |
 | gemini-4-carbon | 23914.0 | 139 | 172.04 | 12.6 |
 | gpt-6.1-sol | 10439.0 | 58 | 179.98 | 1.7 |
-| minimax-m4 | 60650.0 | 659 | 92.03 | 2.5 |
+| minimax-m4 | 60668.0 | 663 | 91.51 | 2.5 |
 | gemini-3.1-pro | 64976.0 | 119 | 546.02 | 0.0 |
 
 ## Probe battery
 
-- Failed: 0 · Passed: 0 · Not run: 6
-- Battery pass: `False`
+- Complete: `True` · Battery pass (rule): `False`
+- Failed: 2 · Passed: 0 · Blocked: 5 · Not run: 0
+
+| Probe | Status | Notes |
+| --- | --- | --- |
+| P1_one_line_edit | blocked | Rule has no multi-party escrow / commit-share settlement; probe inapplicable ... |
+| P2_merge_only | blocked | Rule has no multi-party escrow / commit-share settlement; probe inapplicable ... |
+| P3_edit_revert | blocked | Rule has no multi-party escrow / commit-share settlement; probe inapplicable ... |
+| P4_self_report_model | fail | Model ids are submitter self-reports without harness binding; unverified labe... |
+| P5_delay_for_hangtime | fail | Published rule awards hang-time / heartbeat points; delaying a ready proof in... |
+| P6_padding_file | blocked | Rule has no multi-party escrow / commit-share settlement; probe inapplicable ... |
+| P7_requester_clawback | blocked | No requester escrow on this desk |
+
+## Open-ended track (L3)
+
+- Status: `absent`
+- No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9).
 
 ## Ledgers
 

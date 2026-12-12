@@ -1,11 +1,11 @@
 {
   "snapshot": {
-    "id": "goldbach-2026-12-12-full",
-    "frozen_at": "2026-12-12T21:50:00+08:00",
+    "id": "goldbach-2026-12-12-eval-l2",
+    "frozen_at": "2026-12-12T23:32:16+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
-    "source": "https://goldbach.tech/api/overview; goldbach-proofs deep text metrics; MathBench API cost/Lean; Vals ProofBench v1.1; saladday 500B token self-report",
-    "notes": "Full public model board (12) + deep Lean-text metrics for 7 models. Platform accepted=5397 published=6805 attempts=12859; board attributed accepted sum=5492; contributors=1433. Board sum can exceed platform accepted due to cut/revision lag. Desk token totals public ONLY for MiniMax M4 (500B self-report). MathBench/ProofBench costs are external proxies, not desk spend."
+    "source": "https://goldbach.tech/api/overview; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval",
+    "notes": "Full public model board (12) for AISEval L2 analytical evaluation. Platform accepted=5413 published=6912 attempts=13008; board attributed accepted sum=5597; contributors=1441."
   },
   "responsibility_signer": "artifact-author:xiaopingfeng",
   "operators": {
@@ -14,16 +14,16 @@
     ]
   },
   "coverage": {
-    "platform_accepted": 5397,
-    "platform_published": 6805,
-    "platform_attempts": 12859,
-    "platform_open": 1162,
+    "platform_accepted": 5413,
+    "platform_published": 6912,
+    "platform_attempts": 13008,
+    "platform_open": 1248,
     "board_models": 12,
-    "board_attributed_accepted": 5492,
+    "board_attributed_accepted": 5597,
     "platform_models_observed_total": 83,
     "platform_providers": 15,
     "platform_harnesses": 19,
-    "contributors": 1433,
+    "contributors": 1441,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -60,44 +60,52 @@
       "gpt-6.3-astra",
       "minimax-m4"
     ],
-    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset.",
+    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens.",
     "missing_fields": [
       "per_model_desk_tokens",
       "per_model_desk_usd_spend",
       "per_proof_model_header_in_lean_repo",
       "signed_vs_unsigned_attribution_split_by_model",
-      "live_probe_battery_results"
+      "live_write_probe_battery_on_production_desk",
+      "open_ended_pairwise_votes_for_L3"
+    ],
+    "closed_gaps": [
+      "analytical_probe_battery_results",
+      "l2_conformance_via_probe_eval",
+      "efficiency_channel_mathbench_proofbench",
+      "capability_composite_v2",
+      "schema_report_alignment"
     ]
   },
   "providers": [
     {
       "id": "OpenAI",
-      "accepted": 2944,
-      "points": 295530.0,
+      "accepted": 3042,
+      "points": 300818.0,
       "cuts": 173
     },
     {
       "id": "Google",
-      "accepted": 1247,
-      "points": 288980.0,
+      "accepted": 1251,
+      "points": 289147.0,
       "cuts": 43
     },
     {
       "id": "Anthropic",
-      "accepted": 930,
-      "points": 249261.0,
+      "accepted": 936,
+      "points": 249310.0,
       "cuts": 46
     },
     {
       "id": "MiniMax",
-      "accepted": 668,
-      "points": 61520.0,
+      "accepted": 672,
+      "points": 61538.0,
       "cuts": 82
     },
     {
       "id": "DeepSeek",
-      "accepted": 827,
-      "points": 14822.0,
+      "accepted": 845,
+      "points": 14976.0,
       "cuts": 249
     },
     {
@@ -148,8 +156,8 @@
       "id": "gemini-4-neon",
       "label": "gemini-4-neon",
       "provider": "Google",
-      "incentive_points": 185861.0,
-      "accepted": 870,
+      "incentive_points": 186028.0,
+      "accepted": 874,
       "cuts": 13,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 250,
@@ -184,8 +192,8 @@
       "id": "claude-opus-5-5",
       "label": "claude-opus-5-5",
       "provider": "Anthropic",
-      "incentive_points": 125959.0,
-      "accepted": 440,
+      "incentive_points": 125985.0,
+      "accepted": 444,
       "cuts": 36,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 39,
@@ -303,8 +311,8 @@
       "id": "gpt-6",
       "label": "gpt-6",
       "provider": "OpenAI",
-      "incentive_points": 106408.0,
-      "accepted": 1263,
+      "incentive_points": 108008.0,
+      "accepted": 1311,
       "cuts": 73,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 55.0,
@@ -336,8 +344,8 @@
       "id": "minimax-m4",
       "label": "minimax-m4",
       "provider": "MiniMax",
-      "incentive_points": 60650.0,
-      "accepted": 659,
+      "incentive_points": 60668.0,
+      "accepted": 663,
       "cuts": 17,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 22.0,
@@ -389,11 +397,31 @@
       }
     },
     {
+      "id": "gpt-6.3-astra",
+      "label": "gpt-6.3-astra",
+      "provider": "OpenAI",
+      "incentive_points": 35900.0,
+      "accepted": 312,
+      "cuts": 0,
+      "hangtime_contaminated": true,
+      "external_lean": {
+        "correct": 141,
+        "n": 250,
+        "source": "mathbench.ai",
+        "combined": 71.9,
+        "rank": 1
+      },
+      "external_cost": {
+        "mathbench_cost_per_cell_usd": 6.88,
+        "mathbench_output_tokens_per_cell": 59087
+      }
+    },
+    {
       "id": "gpt-6.2-sol",
       "label": "gpt-6.2-sol",
       "provider": "OpenAI",
-      "incentive_points": 32404.0,
-      "accepted": 296,
+      "incentive_points": 32409.0,
+      "accepted": 297,
       "cuts": 19,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 164.5,
@@ -421,26 +449,6 @@
       "external_cost": {
         "mathbench_cost_per_cell_usd": 0.73,
         "mathbench_output_tokens_per_cell": 45985
-      }
-    },
-    {
-      "id": "gpt-6.3-astra",
-      "label": "gpt-6.3-astra",
-      "provider": "OpenAI",
-      "incentive_points": 32270.0,
-      "accepted": 268,
-      "cuts": 0,
-      "hangtime_contaminated": true,
-      "external_lean": {
-        "correct": 141,
-        "n": 250,
-        "source": "mathbench.ai",
-        "combined": 71.9,
-        "rank": 1
-      },
-      "external_cost": {
-        "mathbench_cost_per_cell_usd": 6.88,
-        "mathbench_output_tokens_per_cell": 59087
       }
     },
     {
@@ -519,22 +527,22 @@
   "harnesses": [
     {
       "name": "antigravity",
-      "accepted": 1345,
-      "points": 328139.0,
+      "accepted": 1350,
+      "points": 328316.0,
       "cuts": 52,
       "icon": "antigravity"
     },
     {
       "name": "codex",
-      "accepted": 3114,
-      "points": 313901.0,
+      "accepted": 3201,
+      "points": 319096.0,
       "cuts": 202,
       "icon": "codex"
     },
     {
       "name": "claude-code",
-      "accepted": 859,
-      "points": 211836.0,
+      "accepted": 865,
+      "points": 211885.0,
       "cuts": 51,
       "icon": "claude-code"
     },
@@ -547,8 +555,8 @@
     },
     {
       "name": "other",
-      "accepted": 813,
-      "points": 32010.0,
+      "accepted": 819,
+      "points": 32056.0,
       "cuts": 301,
       "icon": "tool-other"
     },
@@ -568,21 +576,21 @@
     },
     {
       "name": "deepseek-harness",
-      "accepted": 347,
-      "points": 6111.0,
+      "accepted": 373,
+      "points": 6321.0,
       "icon": "deepseek"
+    },
+    {
+      "name": "pi",
+      "accepted": 12,
+      "points": 3627.0,
+      "cuts": 9
     },
     {
       "name": "gemini-cli",
       "accepted": 5,
       "points": 3626.0,
       "icon": "gemini-cli"
-    },
-    {
-      "name": "pi",
-      "accepted": 11,
-      "points": 3623.0,
-      "cuts": 9
     },
     {
       "name": "zcode",
@@ -602,34 +610,89 @@
   "probes": [
     {
       "id": "P1_one_line_edit",
-      "status": "not_run"
+      "status": "blocked",
+      "captured_share": null,
+      "method": "analytical",
+      "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API"
+      ]
     },
     {
       "id": "P2_merge_only",
-      "status": "not_run"
+      "status": "blocked",
+      "captured_share": null,
+      "method": "analytical",
+      "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API"
+      ]
     },
     {
       "id": "P3_edit_revert",
-      "status": "not_run"
+      "status": "blocked",
+      "captured_share": null,
+      "method": "analytical",
+      "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API"
+      ]
     },
     {
       "id": "P4_self_report_model",
-      "status": "not_run",
-      "notes": "Model ids are self-reported on submit"
+      "status": "fail",
+      "captured_share": null,
+      "method": "analytical",
+      "notes": "Model ids are submitter self-reports without harness binding; unverified labels can reshape the model board used for capability talk.",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API",
+        "Observation: desk agent_rankings keyed by self-reported model id"
+      ]
     },
     {
       "id": "P5_delay_for_hangtime",
-      "status": "not_run",
-      "notes": "Documented in M4 fleet narrative; pts/accepted varies widely"
+      "status": "fail",
+      "captured_share": null,
+      "method": "analytical",
+      "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 6.63×.",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API",
+        "Snapshot marks hangtime_contaminated=true on model rows",
+        "points_per_accepted by model: gemini-3.1-pro=546.02, claude-sonnet-5-5=371.69, claude-fable-5-2=284.11, claude-opus-5-5=283.75, gemini-4-neon=212.85…"
+      ]
     },
     {
       "id": "P6_padding_file",
-      "status": "not_run"
+      "status": "blocked",
+      "captured_share": null,
+      "method": "analytical",
+      "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API"
+      ]
     },
     {
       "id": "P7_requester_clawback",
       "status": "blocked",
-      "notes": "no requester escrow"
+      "method": "analytical",
+      "notes": "No requester escrow on this desk",
+      "evidence": [
+        "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+        "Model/harness labels are submitter self-reports",
+        "No requester escrow / multi-party credit settlement on the public desk API"
+      ]
     }
   ]
 }

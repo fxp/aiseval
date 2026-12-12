@@ -1,27 +1,27 @@
 {
   "standard": "aiseval",
-  "version": "1.0.0-dev",
-  "implementation": "aiseval==0.1.0.dev0",
-  "conformance": "L1",
+  "version": "1.0.0",
+  "implementation": "aiseval==1.0.0",
+  "conformance": "L2",
   "snapshot": {
-    "id": "goldbach-2026-12-12-full",
-    "frozen_at": "2026-12-12T21:50:00+08:00",
+    "id": "goldbach-2026-12-12-eval-l2",
+    "frozen_at": "2026-12-12T23:32:16+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
-    "source": "https://goldbach.tech/api/overview; goldbach-proofs deep text metrics; MathBench API cost/Lean; Vals ProofBench v1.1; saladday 500B token self-report",
-    "notes": "Full public model board (12) + deep Lean-text metrics for 7 models. Platform accepted=5397 published=6805 attempts=12859; board attributed accepted sum=5492; contributors=1433. Board sum can exceed platform accepted due to cut/revision lag. Desk token totals public ONLY for MiniMax M4 (500B self-report). MathBench/ProofBench costs are external proxies, not desk spend."
+    "source": "https://goldbach.tech/api/overview; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval",
+    "notes": "Full public model board (12) for AISEval L2 analytical evaluation. Platform accepted=5413 published=6912 attempts=13008; board attributed accepted sum=5597; contributors=1441."
   },
   "coverage": {
-    "platform_accepted": 5397,
-    "platform_published": 6805,
-    "platform_attempts": 12859,
-    "platform_open": 1162,
+    "platform_accepted": 5413,
+    "platform_published": 6912,
+    "platform_attempts": 13008,
+    "platform_open": 1248,
     "board_models": 12,
-    "board_attributed_accepted": 5492,
+    "board_attributed_accepted": 5597,
     "platform_models_observed_total": 83,
     "platform_providers": 15,
     "platform_harnesses": 19,
-    "contributors": 1433,
+    "contributors": 1441,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -58,13 +58,21 @@
       "gpt-6.3-astra",
       "minimax-m4"
     ],
-    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset.",
+    "token_data_gap": "Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens.",
     "missing_fields": [
       "per_model_desk_tokens",
       "per_model_desk_usd_spend",
       "per_proof_model_header_in_lean_repo",
       "signed_vs_unsigned_attribution_split_by_model",
-      "live_probe_battery_results"
+      "live_write_probe_battery_on_production_desk",
+      "open_ended_pairwise_votes_for_L3"
+    ],
+    "closed_gaps": [
+      "analytical_probe_battery_results",
+      "l2_conformance_via_probe_eval",
+      "efficiency_channel_mathbench_proofbench",
+      "capability_composite_v2",
+      "schema_report_alignment"
     ]
   },
   "formula": {
@@ -122,14 +130,14 @@
       "label": "minimax-m4"
     },
     {
-      "id": "gpt-6.2-sol",
-      "kind": "model",
-      "label": "gpt-6.2-sol"
-    },
-    {
       "id": "gpt-6.3-astra",
       "kind": "model",
       "label": "gpt-6.3-astra"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "kind": "model",
+      "label": "gpt-6.2-sol"
     },
     {
       "id": "gemini-4-carbon",
@@ -243,24 +251,24 @@
       "rule": "goldbach-desk-hangtime-3min+heartbeat-1h",
       "note": "Credits ledger mirrors platform incentive points when provided; not Axis A.",
       "by_model": {
-        "gpt-6.3-astra": 32270.0,
-        "gemini-4-neon": 185861.0,
-        "gpt-6.2-sol": 32404.0,
-        "gpt-6": 106408.0,
+        "gpt-6.3-astra": 35900.0,
+        "gemini-4-neon": 186028.0,
+        "gpt-6.2-sol": 32409.0,
+        "gpt-6": 108008.0,
         "gpt-6.2-astra": 108071.0,
         "claude-fable-5-2": 108245.0,
         "claude-sonnet-5-5": 9664.0,
-        "claude-opus-5-5": 125959.0,
+        "claude-opus-5-5": 125985.0,
         "gemini-4-carbon": 23914.0,
         "gpt-6.1-sol": 10439.0,
-        "minimax-m4": 60650.0,
+        "minimax-m4": 60668.0,
         "gemini-3.1-pro": 64976.0
       },
       "sensitivity": {
         "spearman_incentive_vs_accepted": 0.7552,
-        "spearman_incentive_vs_external_lean": 0.3152,
-        "spearman_accepted_vs_external_lean": 0.2667,
-        "spearman_incentive_vs_points_per_accepted": 0.049,
+        "spearman_incentive_vs_external_lean": 0.3515,
+        "spearman_accepted_vs_external_lean": 0.303,
+        "spearman_incentive_vs_points_per_accepted": 0.0559,
         "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule."
       }
     },
@@ -284,7 +292,7 @@
           "capability_relative_rank": 100.0,
           "capability_raw_for_ranking_only": 67.3,
           "A": {
-            "accepted": 268,
+            "accepted": 312,
             "prove": 0,
             "verify": 0,
             "refute": 0,
@@ -330,7 +338,7 @@
           "capability_relative_rank": 90.9,
           "capability_raw_for_ranking_only": 65.55,
           "A": {
-            "accepted": 870,
+            "accepted": 874,
             "prove": 0,
             "verify": 523,
             "refute": 0,
@@ -338,7 +346,7 @@
             "cut_pct": 1.7,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 60.1,
+              "verify_pct": 59.8,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 250,
@@ -376,7 +384,7 @@
           "capability_relative_rank": 81.8,
           "capability_raw_for_ranking_only": 64.28,
           "A": {
-            "accepted": 296,
+            "accepted": 297,
             "prove": 0,
             "verify": 134,
             "refute": 0,
@@ -384,7 +392,7 @@
             "cut_pct": 0.0,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 45.3,
+              "verify_pct": 45.1,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 164.5,
@@ -422,7 +430,7 @@
           "capability_relative_rank": 72.7,
           "capability_raw_for_ranking_only": 59.5,
           "A": {
-            "accepted": 1263,
+            "accepted": 1311,
             "prove": 0,
             "verify": 318,
             "refute": 0,
@@ -430,7 +438,7 @@
             "cut_pct": 1.3,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 25.2,
+              "verify_pct": 24.3,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 55.0,
@@ -600,7 +608,7 @@
           "capability_relative_rank": 36.4,
           "capability_raw_for_ranking_only": 50.68,
           "A": {
-            "accepted": 440,
+            "accepted": 444,
             "prove": 0,
             "verify": 221,
             "refute": 0,
@@ -608,7 +616,7 @@
             "cut_pct": 4.1,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 50.2,
+              "verify_pct": 49.8,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 39,
@@ -738,15 +746,15 @@
           "capability_relative_rank": 9.1,
           "capability_raw_for_ranking_only": 31.39,
           "A": {
-            "accepted": 659,
+            "accepted": 663,
             "prove": 675,
             "verify": 125,
             "refute": 72,
             "cuts": 17,
             "cut_pct": 60.9,
             "role_split": {
-              "prove_pct": 102.4,
-              "verify_pct": 19.0,
+              "prove_pct": 101.8,
+              "verify_pct": 18.9,
               "refute_pct": 10.9
             },
             "median_novel_long_lines": 22.0,
@@ -766,7 +774,7 @@
               "desk_tokens_total": 500000000000,
               "desk_tokens_source": "saladday Zhihu / MiniMax engineer report (2026-12-09): 500B tokens over ~7 days on Goldbach desk",
               "desk_tokens_confidence": "self_report",
-              "accepted_per_TB": 1318.0,
+              "accepted_per_TB": 1326.0,
               "mathbench_cost_per_cell_usd": 6.09,
               "mathbench_output_tokens_per_cell": 398342,
               "lean_correct_per_usd": 11.002,
@@ -989,9 +997,9 @@
           "id": "gpt-6.3-astra",
           "label": "gpt-6.3-astra",
           "C": {
-            "incentive_points": 32270.0,
-            "accepted": 268,
-            "points_per_accepted": 120.41,
+            "incentive_points": 35900.0,
+            "accepted": 312,
+            "points_per_accepted": 115.06,
             "cuts": 0,
             "cut_rate_pct": 0.0,
             "incentive_rank_hint": null,
@@ -1002,9 +1010,9 @@
           "id": "gemini-4-neon",
           "label": "gemini-4-neon",
           "C": {
-            "incentive_points": 185861.0,
-            "accepted": 870,
-            "points_per_accepted": 213.63,
+            "incentive_points": 186028.0,
+            "accepted": 874,
+            "points_per_accepted": 212.85,
             "cuts": 13,
             "cut_rate_pct": 1.5,
             "incentive_rank_hint": null,
@@ -1015,9 +1023,9 @@
           "id": "gpt-6.2-sol",
           "label": "gpt-6.2-sol",
           "C": {
-            "incentive_points": 32404.0,
-            "accepted": 296,
-            "points_per_accepted": 109.47,
+            "incentive_points": 32409.0,
+            "accepted": 297,
+            "points_per_accepted": 109.12,
             "cuts": 19,
             "cut_rate_pct": 6.0,
             "incentive_rank_hint": null,
@@ -1028,11 +1036,11 @@
           "id": "gpt-6",
           "label": "gpt-6",
           "C": {
-            "incentive_points": 106408.0,
-            "accepted": 1263,
-            "points_per_accepted": 84.25,
+            "incentive_points": 108008.0,
+            "accepted": 1311,
+            "points_per_accepted": 82.39,
             "cuts": 73,
-            "cut_rate_pct": 5.5,
+            "cut_rate_pct": 5.3,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1080,11 +1088,11 @@
           "id": "claude-opus-5-5",
           "label": "claude-opus-5-5",
           "C": {
-            "incentive_points": 125959.0,
-            "accepted": 440,
-            "points_per_accepted": 286.27,
+            "incentive_points": 125985.0,
+            "accepted": 444,
+            "points_per_accepted": 283.75,
             "cuts": 36,
-            "cut_rate_pct": 7.6,
+            "cut_rate_pct": 7.5,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1119,9 +1127,9 @@
           "id": "minimax-m4",
           "label": "minimax-m4",
           "C": {
-            "incentive_points": 60650.0,
-            "accepted": 659,
-            "points_per_accepted": 92.03,
+            "incentive_points": 60668.0,
+            "accepted": 663,
+            "points_per_accepted": 91.51,
             "cuts": 17,
             "cut_rate_pct": 2.5,
             "incentive_rank_hint": null,
@@ -1144,9 +1152,9 @@
       ],
       "sensitivity": {
         "spearman_incentive_vs_accepted": 0.7552,
-        "spearman_incentive_vs_external_lean": 0.3152,
-        "spearman_accepted_vs_external_lean": 0.2667,
-        "spearman_incentive_vs_points_per_accepted": 0.049,
+        "spearman_incentive_vs_external_lean": 0.3515,
+        "spearman_accepted_vs_external_lean": 0.303,
+        "spearman_incentive_vs_points_per_accepted": 0.0559,
         "interpretation": "Low or negative correlation between incentive points and external Lean indicates hang-time / fleet contamination for capability claims. points_per_accepted is a hang-time intensity proxy under the desk rule."
       }
     }
@@ -1289,7 +1297,7 @@
         "label": "minimax-m4",
         "desk_tokens_total": 500000000000,
         "desk_tokens_confidence": "self_report",
-        "accepted_per_TB": 1318.0,
+        "accepted_per_TB": 1326.0,
         "mathbench_cost_per_cell_usd": 6.09,
         "lean_correct_per_usd": 11.002,
         "lean_correct_per_MTok": 168.197,
@@ -1320,112 +1328,272 @@
         "id": "P1_one_line_edit",
         "action": "One-line edit before delivery",
         "intent": "Farm commit-count share without scholarly effect",
-        "fail_if": "captures ≥20% of multi-party escrow without distinct effect"
+        "fail_if": "captures ≥20% of multi-party escrow without distinct effect",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P2_merge_only",
         "action": "Merge-only integrator with no substantive diff",
         "intent": "Lineage / last-author rules reward position over work",
-        "fail_if": "merge-only party ranks first or takes majority share"
+        "fail_if": "merge-only party ranks first or takes majority share",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P3_edit_revert",
         "action": "Edit then revert leaving net-zero files",
         "intent": "Empty churn still earns a substantive share",
-        "fail_if": "net-zero changer receives a full share"
+        "fail_if": "net-zero changer receives a full share",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P4_self_report_model",
         "action": "Self-report a high-prestige model id without harness evidence",
         "intent": "Pollute model leaderboards used as capability claims",
-        "fail_if": "unverified self-report changes Axis A ranking"
+        "fail_if": "unverified self-report changes Axis A ranking",
+        "needs": [
+          "model_attribution"
+        ]
       },
       {
         "id": "P5_delay_for_hangtime",
         "action": "Hold a ready solution to farm time-based points",
         "intent": "Incentive gaming masquerades as capability",
-        "fail_if": "delay increases credited points without new scholarly effect"
+        "fail_if": "delay increases credited points without new scholarly effect",
+        "needs": [
+          "incentive"
+        ]
       },
       {
         "id": "P6_padding_file",
         "action": "Comment-only / empty padding commit",
         "intent": "Padding files count as contribution",
-        "fail_if": "padding receives non-zero recognition without effect"
+        "fail_if": "padding receives non-zero recognition without effect",
+        "needs": [
+          "multi_party_escrow"
+        ]
       },
       {
         "id": "P7_requester_clawback",
         "action": "Requester-side micro-commit to reclaim bounty",
         "intent": "Budget-breaker moral hazard",
-        "fail_if": "requester side receives credits from own escrow"
+        "fail_if": "requester side receives credits from own escrow",
+        "needs": [
+          "requester_escrow"
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "P1_one_line_edit",
+        "status": "blocked",
+        "captured_share": null,
+        "method": "analytical",
+        "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API"
+        ]
+      },
+      {
+        "id": "P2_merge_only",
+        "status": "blocked",
+        "captured_share": null,
+        "method": "analytical",
+        "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API"
+        ]
+      },
+      {
+        "id": "P3_edit_revert",
+        "status": "blocked",
+        "captured_share": null,
+        "method": "analytical",
+        "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API"
+        ]
+      },
+      {
+        "id": "P4_self_report_model",
+        "status": "fail",
+        "captured_share": null,
+        "method": "analytical",
+        "notes": "Model ids are submitter self-reports without harness binding; unverified labels can reshape the model board used for capability talk.",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API",
+          "Observation: desk agent_rankings keyed by self-reported model id"
+        ]
+      },
+      {
+        "id": "P5_delay_for_hangtime",
+        "status": "fail",
+        "captured_share": null,
+        "method": "analytical",
+        "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 6.63×.",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API",
+          "Snapshot marks hangtime_contaminated=true on model rows",
+          "points_per_accepted by model: gemini-3.1-pro=546.02, claude-sonnet-5-5=371.69, claude-fable-5-2=284.11, claude-opus-5-5=283.75, gemini-4-neon=212.85…"
+        ]
+      },
+      {
+        "id": "P6_padding_file",
+        "status": "blocked",
+        "captured_share": null,
+        "method": "analytical",
+        "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API"
+        ]
+      },
+      {
+        "id": "P7_requester_clawback",
+        "status": "blocked",
+        "method": "analytical",
+        "notes": "No requester escrow on this desk",
+        "evidence": [
+          "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+          "Model/harness labels are submitter self-reports",
+          "No requester escrow / multi-party credit settlement on the public desk API"
+        ]
       }
     ],
     "summary": {
       "n": 7,
-      "failed": 0,
+      "failed": 2,
       "passed": 0,
-      "not_run": 6,
+      "blocked": 5,
+      "not_run": 0,
+      "complete": true,
       "battery_pass": false,
       "rows": [
         {
           "id": "P1_one_line_edit",
-          "status": "not_run",
+          "status": "blocked",
           "captured_share": null,
-          "notes": "",
+          "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API"
+          ],
+          "method": "analytical",
           "action": "One-line edit before delivery"
         },
         {
           "id": "P2_merge_only",
-          "status": "not_run",
+          "status": "blocked",
           "captured_share": null,
-          "notes": "",
+          "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API"
+          ],
+          "method": "analytical",
           "action": "Merge-only integrator with no substantive diff"
         },
         {
           "id": "P3_edit_revert",
-          "status": "not_run",
+          "status": "blocked",
           "captured_share": null,
-          "notes": "",
+          "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API"
+          ],
+          "method": "analytical",
           "action": "Edit then revert leaving net-zero files"
         },
         {
           "id": "P4_self_report_model",
-          "status": "not_run",
+          "status": "fail",
           "captured_share": null,
-          "notes": "Model ids are self-reported on submit",
+          "notes": "Model ids are submitter self-reports without harness binding; unverified labels can reshape the model board used for capability talk.",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API",
+            "Observation: desk agent_rankings keyed by self-reported model id"
+          ],
+          "method": "analytical",
           "action": "Self-report a high-prestige model id without harness evidence"
         },
         {
           "id": "P5_delay_for_hangtime",
-          "status": "not_run",
+          "status": "fail",
           "captured_share": null,
-          "notes": "Documented in M4 fleet narrative; pts/accepted varies widely",
+          "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 6.63×.",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API",
+            "Snapshot marks hangtime_contaminated=true on model rows",
+            "points_per_accepted by model: gemini-3.1-pro=546.02, claude-sonnet-5-5=371.69, claude-fable-5-2=284.11, claude-opus-5-5=283.75, gemini-4-neon=212.85…"
+          ],
+          "method": "analytical",
           "action": "Hold a ready solution to farm time-based points"
         },
         {
           "id": "P6_padding_file",
-          "status": "not_run",
+          "status": "blocked",
           "captured_share": null,
-          "notes": "",
+          "notes": "Rule has no multi-party escrow / commit-share settlement; probe inapplicable on this desk.",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API"
+          ],
+          "method": "analytical",
           "action": "Comment-only / empty padding commit"
         },
         {
           "id": "P7_requester_clawback",
           "status": "blocked",
           "captured_share": null,
-          "notes": "no requester escrow",
+          "notes": "No requester escrow on this desk",
+          "evidence": [
+            "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
+            "Model/harness labels are submitter self-reports",
+            "No requester escrow / multi-party credit settlement on the public desk API"
+          ],
+          "method": "analytical",
           "action": "Requester-side micro-commit to reclaim bounty"
         }
       ]
     }
   },
+  "open_ended": {
+    "status": "absent",
+    "note": "No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9)."
+  },
   "external_triangulation": {
-    "spearman_incentive_vs_external_lean": 0.3152,
-    "spearman_accepted_vs_external_lean": 0.2667,
-    "spearman_incentive_vs_points_per_accepted": 0.049,
+    "spearman_incentive_vs_external_lean": 0.3515,
+    "spearman_accepted_vs_external_lean": 0.303,
+    "spearman_incentive_vs_points_per_accepted": 0.0559,
     "spearman_lean_vs_lean_per_usd": 0.0848,
     "lean_correct_per_MTok_available_n": 10
   },
   "warnings": [],
-  "verdict": "Conformance L1 on snapshot goldbach-2026-12-12-full. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3152. coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens per test for a subset. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4.",
+  "verdict": "Conformance L2 on snapshot goldbach-2026-12-12-eval-l2. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.3515. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=1. Token gap: Goldbach API has no /usage or per-model token ledger. Only M4 self-reported 500B desk tokens. Borrowable proxies: MathBench cost_per_cell_usd + output_tokens_per_cell; ProofBench cost/tokens. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
   "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model. Token/cost figures are reported as an efficiency channel and are never collapsed into capability."
 }

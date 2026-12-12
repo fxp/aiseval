@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aiseval"
-version = "0.1.0.dev0"
+version = "1.0.0"
 description = "AISEval: a reference implementation of an AI-for-Science contribution and capability evaluation standard."
 readme = "README.md"
 requires-python = ">=3.10"
