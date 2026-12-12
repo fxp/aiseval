@@ -62,4 +62,4 @@ AISEval v1 is that synthesis as an implementable draft—not a claim that any si
 | Cost / tokens | AstaBench, MathBench, ProofBench | Separate efficiency channel + explicit missing desk ledger | Aligned |
 | Machine-readable standard | Rare across platforms | SPEC + JSON schema + `aiseval score` + CI | **Ahead as packaging** |
 
-**Overall.** Advanced and frontier-*aligned* as a *standard design* for contribution evaluation on collaborative formalization desks, with leading cuts on confounder separation and implementability. Not peer-reviewed; not SOTA as an open-ended AI-scientist capability benchmark; L2/L3 still aspirational.
+**Overall.** Advanced and frontier-*aligned* as a *standard design* for contribution evaluation on collaborative formalization desks, with leading cuts on confounder separation and implementability. Not peer-reviewed; not SOTA as an open-ended AI-scientist capability benchmark. Analytical **L2** is shipped and demonstrated on the public Goldbach desk; **L3** remains data-blocked (no public pairwise votes) and live write probes remain unauthorized.
