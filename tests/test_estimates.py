@@ -37,6 +37,12 @@ def test_proxy_pairwise_not_l3():
     proxy = proxy_pairwise_from_capability(ranks, top_n=3)
     assert proxy["status"] == "proxy_only"
     assert proxy["n_votes"] == 3
+    assert proxy["elo"]["ranking"][0] == "a"
     report = score_snapshot(json.loads(FULL.read_text(encoding="utf-8")))
     assert report["conformance"] == "L2"
     assert report["open_ended"]["proxy"]["n_votes"] > 0
+    assert report["open_ended"]["proxy"]["elo"]["ranking"]
+    # Models without bench intensity should not default to scale=1.0 when peers exist.
+    gpt6 = next(r for r in report["efficiency_channel"]["rows"] if r["id"] == "gpt-6")
+    assert gpt6["desk_tokens_method"] == "median_known_bench_scale_vs_m4"
+    assert gpt6["desk_usd_est"] is not None

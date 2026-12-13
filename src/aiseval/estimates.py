@@ -26,8 +26,13 @@ def _m4_anchor(models: list[dict[str, Any]]) -> dict[str, float] | None:
     return None
 
 
-def _scale_vs_m4(model: dict[str, Any], m4: dict[str, Any]) -> tuple[float, str]:
-    """Relative tokens-per-accepted scale vs M4 from ProofBench, else MathBench."""
+def _scale_vs_m4(
+    model: dict[str, Any],
+    m4: dict[str, Any],
+    *,
+    median_known_scale: float | None = None,
+) -> tuple[float, str]:
+    """Relative tokens-per-accepted scale vs M4 from ProofBench, else MathBench, else median."""
     m4_pb = ((m4.get("external_cost") or {}).get("proofbench") or {})
     m_pb = ((model.get("external_cost") or {}).get("proofbench") or {})
     m4_pb_t = _parse_token_count(m4_pb.get("tokens_per_test"))
@@ -40,7 +45,20 @@ def _scale_vs_m4(model: dict[str, Any], m4: dict[str, Any]) -> tuple[float, str]
     if m4_mb and m_mb and float(m4_mb) > 0:
         return float(m_mb) / float(m4_mb), "mathbench_output_tokens_vs_m4"
 
+    if median_known_scale is not None:
+        return float(median_known_scale), "median_known_bench_scale_vs_m4"
     return 1.0, "m4_tokens_per_accepted_prior"
+
+
+def _implied_usd_per_mtok(models: list[dict[str, Any]]) -> list[float]:
+    out: list[float] = []
+    for m in models:
+        ext = m.get("external_cost") or {}
+        mb_cost = ext.get("mathbench_cost_per_cell_usd")
+        mb_tok = ext.get("mathbench_output_tokens_per_cell")
+        if mb_cost and mb_tok and float(mb_tok) > 0:
+            out.append(float(mb_cost) / (float(mb_tok) / 1e6))
+    return out
 
 
 def estimate_desk_tokens_and_usd(models: list[dict[str, Any]]) -> dict[str, Any]:
@@ -50,11 +68,23 @@ def estimate_desk_tokens_and_usd(models: list[dict[str, Any]]) -> dict[str, Any]
         return {"rows": [], "note": "No M4 token anchor; cannot estimate desk tokens."}
 
     m4_row = next(m for m in models if m.get("id") == "minimax-m4")
+    known_scales: list[float] = []
+    for m in models:
+        if m.get("id") == "minimax-m4":
+            continue
+        scale, method = _scale_vs_m4(m, m4_row, median_known_scale=None)
+        if method != "m4_tokens_per_accepted_prior":
+            known_scales.append(scale)
+    known_scales.sort()
+    median_scale = known_scales[len(known_scales) // 2] if known_scales else None
+    usd_rates = sorted(_implied_usd_per_mtok(models))
+    median_usd_per_mtok = usd_rates[len(usd_rates) // 2] if usd_rates else None
+
     rows: list[dict[str, Any]] = []
     for m in models:
         mid = m["id"]
         acc = int(m.get("accepted") or 0)
-        scale, method = _scale_vs_m4(m, m4_row)
+        scale, method = _scale_vs_m4(m, m4_row, median_known_scale=median_scale)
         if mid == "minimax-m4":
             tokens = anchor["tokens_total"]
             conf = "self_report"
@@ -79,6 +109,9 @@ def estimate_desk_tokens_and_usd(models: list[dict[str, Any]]) -> dict[str, Any]
         if usd is None and pb.get("cost_usd") is not None and acc > 0:
             usd = acc * float(pb["cost_usd"])
             usd_method = "accepted_x_proofbench_cost_usd"
+        if usd is None and median_usd_per_mtok is not None:
+            usd = tokens / 1e6 * median_usd_per_mtok
+            usd_method = "median_board_mathbench_usd_per_MTok_x_est_tokens"
 
         rows.append(
             {
@@ -102,11 +135,14 @@ def estimate_desk_tokens_and_usd(models: list[dict[str, Any]]) -> dict[str, Any]
             "tokens_per_accepted": round(anchor["tokens_per_accepted"]),
             "source": "saladday Zhihu 2026-12-09 (500B / ~7 days)",
         },
+        "median_known_scale_vs_m4": None if median_scale is None else round(median_scale, 4),
+        "median_usd_per_mtok": None if median_usd_per_mtok is None else round(median_usd_per_mtok, 4),
         "rows": rows,
         "note": (
             "Desk token totals other than M4 are extrapolated: "
-            "accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4). "
-            "USD uses MathBench implied $/MTok × estimated tokens when available. "
+            "accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4; "
+            "else median known scale). "
+            "USD uses MathBench implied $/MTok × estimated tokens when available, else board median $/MTok. "
             "These are public-data proxies, not platform /usage ledgers."
         ),
     }
@@ -142,6 +178,8 @@ def proxy_pairwise_from_capability(
     top_n: int = 8,
 ) -> dict[str, Any]:
     """Deterministic pairwise preferences from capability relative ranks (NOT L3 votes)."""
+    from .openended import elo_from_pairwise
+
     ranked = sorted(capability_ranks.items(), key=lambda kv: (-kv[1], kv[0]))[:top_n]
     votes: list[dict[str, Any]] = []
     for i, (a, ra) in enumerate(ranked):
@@ -157,10 +195,12 @@ def proxy_pairwise_from_capability(
                     "source": "proxy_from_capability_relative_rank",
                 }
             )
+    elo = elo_from_pairwise(votes) if votes else None
     return {
         "status": "proxy_only",
         "n_votes": len(votes),
         "pairwise_votes": votes,
+        "elo": elo,
         "note": (
             "Synthetic pairwise preferences derived from Axis A relative ranks. "
             "This is a reproducibility aid, NOT ScienceArena-style human/blind votes, "

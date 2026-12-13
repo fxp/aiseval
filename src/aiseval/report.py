@@ -240,6 +240,17 @@ def to_markdown(report: dict[str, Any]) -> str:
         f"- {(oe.get('note') or '')}",
         "",
     ]
+    proxy = oe.get("proxy") or {}
+    if proxy:
+        elo = proxy.get("elo") or {}
+        lines += [
+            "### Capability pairwise proxy (not L3)",
+            "",
+            f"- Votes: `{proxy.get('n_votes')}` · status `{proxy.get('status')}`",
+            f"- Proxy Elo ranking: {', '.join((elo.get('ranking') or [])[:8]) or '—'}",
+            f"- _{proxy.get('note')}_",
+            "",
+        ]
     if report.get("warnings"):
         lines += ["## Warnings", ""]
         for w in report["warnings"]:
