@@ -64,9 +64,11 @@ Absence of a public desk token ledger **MUST** be stated explicitly. External be
 Report **at least**:
 
 - Account concentration (max share; HHI optional).
-- Harness distribution for the same model id.
+- Harness distribution for the same model id (prefer a **model × harness** matrix).
 - Heartbeat / lease / delayed-submit patterns that interact with scoring.
 - Fleet vs tourist split when both exist.
+
+When the desk API lacks a model×harness matrix, reports **SHOULD** freeze a public substitute (e.g. CI commit `Model:` × `Harness:` fields) and label it under `coverage.estimated_fields`. Self-report model boards **SHOULD** be cross-checked against such freezes (**board↔commit concordance**): Spearman / rank-gap diagnostics are contamination signals for P4, not ground truth.
 
 ### 3.3 Axis C — Platform mechanism
 
@@ -75,7 +77,7 @@ Report **at least**:
 - Ranking under the published incentive rule.
 - Ranking after removing hang-time / heartbeat / other pure-participation bonuses (**sensitivity**).
 - Points-per-accepted (or equivalent) as a hang-time intensity proxy when the rule awards time-based points.
-- Stage-gate counts: ran / checked / adopted.
+- Stage-gate counts: ran / checked / adopted / (optional) scientifically_accepted, with an explicit map from platform vocabulary (e.g. attempts → ran, accepted → checked, published → adopted).
 - Results of the **cheap-action probe battery** (§5) against the incentive rule.
 - Explicit statement: incentive ranking is **not** Axis A.
 
@@ -144,11 +146,11 @@ Conformant tools **MUST** emit JSON matching `schema/aiseval.v1.json`, including
 | **L2 Probed** | L1 + §5 probe results for every probe id (each `pass` / `fail` / `blocked`; none `not_run`). A failing battery is still L2 — `battery_pass` is about the *rule*, not the evaluation level. |
 | **L3 Living** | L2 + pairwise Elo (or equivalent open-ended) track in the snapshot, and (operationally) quarterly probe republication |
 
-Analytical probe evaluation against a published rule profile (no live platform writes) **MAY** satisfy L2 when every probe receives a terminal status with cited evidence. Live write probes remain preferred where authorized. Offline **sandbox** escrow fixtures **MAY** exercise multi-party / requester probes without production writes.
+Analytical probe evaluation against a published rule profile (no live platform writes) **MAY** satisfy L2 when every probe receives a terminal status with cited evidence. Live write probes remain preferred where authorized. Offline **sandbox** escrow fixtures **MAY** exercise multi-party / requester probes without production writes. Public same-condition Lean benches (e.g. MathBench) **MAY** serve as an **offline controlled-capability proxy** for §3.1 when in-desk one-account Pass@k is unauthorized; such proxies **MUST** be labeled and **MUST NOT** be described as live desk Pass@k.
 
-The reference implementation ships `aiseval probe-eval` / `aiseval eval` for analytical L2, `aiseval probe-eval --mode sandbox` for offline write-path probes, capability **rank-stability** diagnostics (weight leave-one-out + model bootstrap), Spearman **bootstrap CIs**, and hang-time / fleet confounder sensitivity tables. `open_ended` / pairwise Elo helpers support L3 when votes are supplied.
+The reference implementation ships `aiseval probe-eval` / `aiseval eval` for analytical L2, `aiseval probe-eval --mode sandbox` for offline write-path probes, capability **rank-stability** diagnostics (weight leave-one-out + model bootstrap), Spearman **bootstrap CIs**, hang-time / fleet confounder sensitivity tables, board↔commit **concordance**, model×harness freezes, and stage-gate maps. `open_ended` / pairwise Elo helpers and a PaperBench-style **leaf-rubric template** support L3 packaging when votes/scores are supplied (templates alone do not grant L3).
 
-Reports **SHOULD** include a `diagnostics` object and keep `coverage.missing_fields` / `closed_gaps` explicit for public-data boundaries.
+Reports **SHOULD** include a `diagnostics` object and keep `coverage.missing_fields` / `closed_gaps` / `estimated_fields` explicit for public-data boundaries.
 
 ## 10. References (informative)
 
