@@ -1,3 +1,5 @@
+> **迁出中：** 规范实现将发布为独立公开仓库 [`fxp/aiseval`](https://github.com/fxp/aiseval)。本目录暂为 monorepo 镜像；合并 PR 后以公开仓为准。
+
 # aiseval — AISEval 参考实现
 
 **AISEval** 是面向 AI4S 协作平台（形式化题桌、开放科研中继、集体自动科研）的**规范性评测标准** + 离线参考打分器。

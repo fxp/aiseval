@@ -1,3 +1,5 @@
+> **Moving out:** the canonical implementation is becoming the standalone public repo [`fxp/aiseval`](https://github.com/fxp/aiseval). This directory remains a monorepo mirror until that push lands.
+
 # aiseval — AISEval reference implementation
 
 **AISEval** (AI-for-Science Evaluation Standard) is a normative protocol plus an offline reference scorer for evaluating **model contribution and capability** on collaborative AI4S platforms (formalization desks, open research relays, auto-research DAGs).
