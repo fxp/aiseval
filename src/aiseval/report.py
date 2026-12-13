@@ -206,9 +206,8 @@ def to_markdown(report: dict[str, Any]) -> str:
         ]
         for m in estimated:
             lines.append(f"- `{m}`")
-        attr = ((report.get("diagnostics") or {}).get("public_estimates") or {}).get(
-            "lean_attribution_sample"
-        ) or {}
+        pe = (report.get("diagnostics") or {}).get("public_estimates") or {}
+        attr = pe.get("lean_attribution_sample") or {}
         if attr:
             lines += [
                 "",
@@ -219,6 +218,19 @@ def to_markdown(report: dict[str, Any]) -> str:
                     f"`{attr.get('by_model_file_counts')}`"
                 ),
                 f"- _{attr.get('note')}_",
+            ]
+        commit = pe.get("commit_model_sample") or {}
+        if commit:
+            top = list((commit.get("by_model_commit_counts") or {}).items())[:8]
+            lines += [
+                "",
+                (
+                    f"- Commit Model: sample `{commit.get('sample_id')}`: "
+                    f"tagged={commit.get('n_commits_with_model')}/"
+                    f"{commit.get('n_commits_scanned')} "
+                    f"(share `{commit.get('model_tag_share')}`); top `{top}`"
+                ),
+                f"- _{commit.get('note')}_",
             ]
         lines.append("")
     missing = cov2.get("missing_fields") or []

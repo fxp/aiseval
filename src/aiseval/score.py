@@ -8,6 +8,7 @@ from typing import Any
 
 from .estimates import (
     estimate_attribution_from_sample,
+    estimate_commit_model_from_sample,
     estimate_desk_tokens_and_usd,
     proxy_pairwise_from_capability,
 )
@@ -261,6 +262,14 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
     attribution_est = (
         estimate_attribution_from_sample(attr_sample) if isinstance(attr_sample, dict) else None
     )
+    commit_sample = data.get("public_commit_model_sample")
+    if commit_sample is None:
+        commit_path = Path(__file__).resolve().parents[2] / "examples" / "public_commit_model_sample.json"
+        if commit_path.is_file():
+            commit_sample = json.loads(commit_path.read_text(encoding="utf-8"))
+    commit_model_est = (
+        estimate_commit_model_from_sample(commit_sample) if isinstance(commit_sample, dict) else None
+    )
     pairwise_proxy = proxy_pairwise_from_capability(cap_ranks)
 
     efficiency_rows = []
@@ -299,6 +308,7 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
     hard_missing = [
         "live_write_probe_battery_on_production_desk",
         "open_ended_pairwise_votes_for_L3",
+        # Lean *file* headers remain sparse; commit Model: is a separate estimated proxy.
         "per_proof_model_header_in_lean_repo",
     ]
     estimated_fields = [
@@ -306,6 +316,7 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         "per_model_desk_usd_spend",
         "signed_vs_unsigned_attribution_split_by_model",
         "open_ended_pairwise_proxy_from_capability",
+        "per_proof_model_from_public_commit_messages",
     ]
     coverage["estimated_fields"] = sorted(set(coverage.get("estimated_fields") or []) | set(estimated_fields))
     coverage["missing_fields"] = [
@@ -321,6 +332,7 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         [
             "public_estimate_desk_tokens_usd",
             "public_lean_attribution_sample",
+            "public_commit_model_sample",
             "capability_pairwise_proxy_not_l3",
         ]
     )
@@ -474,6 +486,7 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "public_estimates": {
                 "desk_tokens_usd": token_usd_est,
                 "lean_attribution_sample": attribution_est,
+                "commit_model_sample": commit_model_est,
                 "pairwise_proxy": {
                     "n_votes": pairwise_proxy.get("n_votes"),
                     "status": pairwise_proxy.get("status"),

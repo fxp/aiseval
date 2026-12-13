@@ -32,6 +32,8 @@ Informative, not normative. Normative rules live in `SPEC.md`.
 
 Public Goldbach APIs (`/api/overview`, `/api/models`, …) expose accepted / points / cuts by self-reported model id, but **no per-model token or USD ledger**. The only desk-level token total found in open narratives is MiniMax M4’s self-reported ~500B tokens (~7 days, saladday Zhihu). AISEval therefore keeps tokens/cost in a separate **efficiency channel**, borrowing MathBench and ProofBench unit costs where models overlap, and lists missing fields in `coverage.missing_fields`.
 
+**Per-proof Model headers.** Lean files in public mirrors still rarely carry `Model:` lines. From ~2026-12-06 the public `goldbach-proofs` git log does emit CI fields (`Model:` / `Kind:` / `Contributor:`). AISEval freezes that tally as `examples/public_commit_model_sample.json` (~28% of commits tagged in the 2026-12-13 scan) and reports it under `diagnostics.public_estimates.commit_model_sample` — a commit-message proxy, not a Lean-header close of the gap.
+
 ## What “SOTA standard” means in this package
 
 A frontier **evaluation standard** for AI4S collaboration is SOTA when it is:

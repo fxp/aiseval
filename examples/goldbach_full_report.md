@@ -139,10 +139,14 @@ _Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accept
 - `open_ended_pairwise_proxy_from_capability`
 - `per_model_desk_tokens`
 - `per_model_desk_usd_spend`
+- `per_proof_model_from_public_commit_messages`
 - `signed_vs_unsigned_attribution_split_by_model`
 
 - Lean attribution sample `public-lean-attribution-2026-12-12`: signed=1026 unsigned=170 (signed share `0.8579`); by-model files `{'codex_harness_or_gpt_family': 1022, 'gpt-6.2-sol': 170, 'other_or_unlabeled': 4}`
 - _Desk goldbach-proofs tree is not fully public with per-proof Model: headers. This sample is a public-mirror proxy only._
+
+- Commit Model: sample `public-commit-model-2026-12-13`: tagged=4141/14762 (share `0.2805`); top `[('gpt-6', 732), ('gemini-4-neon', 639), ('gpt-6.3-astra', 479), ('gpt-6.2-astra', 452), ('unknown', 356), ('claude-opus-5-5', 244), ('gpt-6.2-sol', 208), ('deepseek-v4.1-flash', 197)]`
+- _Proxy for per-proof model attribution from public git commit messages after the desk started emitting Model: headers (~2026-12-06). This is NOT a Lean-file Model: header scan; pre-window commits (~72%) remain unlabeled. unknown and harness aliases stay as labeled._
 
 ## Still missing (no public substitute)
 

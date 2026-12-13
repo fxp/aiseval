@@ -172,6 +172,31 @@ def estimate_attribution_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def estimate_commit_model_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a frozen public git-log Model: tally (desk proofs repo)."""
+    by_model = dict(sample.get("by_model_commit_counts") or {})
+    scanned = int(sample.get("n_commits_scanned") or 0)
+    tagged = int(sample.get("n_commits_with_model") or 0)
+    share = sample.get("model_tag_share")
+    if share is None and scanned > 0:
+        share = round(tagged / scanned, 4)
+    return {
+        "sample_id": sample.get("id"),
+        "source": sample.get("source") or {},
+        "n_commits_scanned": scanned,
+        "n_commits_with_model": tagged,
+        "model_tag_share": share,
+        "by_model_commit_counts": by_model,
+        "by_kind_commit_counts": dict(sample.get("by_kind_commit_counts") or {}),
+        "contributor_hhi_by_model": dict(sample.get("contributor_hhi_by_model") or {}),
+        "note": sample.get("note")
+        or (
+            "Public git commit Model: fields are a partial per-proof attribution proxy; "
+            "Lean-file headers remain sparse."
+        ),
+    }
+
+
 def proxy_pairwise_from_capability(
     capability_ranks: dict[str, float],
     *,
