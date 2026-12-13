@@ -37,4 +37,4 @@ Not a leaderboard crown. SOTA for this problem means the standard:
 5. Triangulates with **external same-condition** formalization benchmarks when available.
 6. Ships a **machine-readable schema** and a **tested reference scorer**.
 
-See `SPEC.md` for the normative text and `docs/survey.md` for the literature map.
+See `SPEC.md` for the normative text, `docs/survey.md` for the literature map, and `docs/sota_audit.md` for the desk-eval frontier claim checklist (in-scope vs out-of-scope).
