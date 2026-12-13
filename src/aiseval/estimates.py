@@ -201,6 +201,23 @@ def estimate_commit_model_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def estimate_harness_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a frozen public Model×Harness commit matrix for Axis B."""
+    by_model = dict(sample.get("by_model") or {})
+    return {
+        "sample_id": sample.get("id"),
+        "source": sample.get("source") or {},
+        "n_models": len(by_model),
+        "by_model": by_model,
+        "platform_harness_board": sample.get("platform_harness_board") or [],
+        "note": sample.get("note")
+        or (
+            "Public git Harness: fields co-occurring with Model: are the Axis B proxy; "
+            "desk API lacks a published model×harness matrix."
+        ),
+    }
+
+
 def board_commit_model_concordance(
     models: list[dict[str, Any]],
     commit_counts: dict[str, int],

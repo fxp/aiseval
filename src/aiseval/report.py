@@ -261,6 +261,30 @@ def to_markdown(report: dict[str, Any]) -> str:
                     f"scientifically_accepted→`{stage.get('scientifically_accepted')}`"
                 ),
             ]
+        harness = pe.get("model_harness_sample") or {}
+        if harness.get("n_models"):
+            tops = []
+            for mid, row in list((harness.get("by_model") or {}).items())[:6]:
+                tops.append(f"{mid}:{row.get('top')}")
+            lines += [
+                "",
+                (
+                    f"- Model×Harness sample `{harness.get('sample_id')}`: "
+                    f"n_models={harness.get('n_models')}; tops `{tops}`"
+                ),
+                f"- _{harness.get('note')}_",
+            ]
+        ctrl = pe.get("controlled_capability_proxy") or cov2.get("controlled_capability_proxy") or {}
+        if ctrl:
+            lines += [
+                "",
+                (
+                    f"- Controlled-capability proxy: `{ctrl.get('instrument')}` "
+                    f"({len(ctrl.get('models_with_lean') or [])} models); "
+                    f"maps to `{ctrl.get('maps_to_spec')}`"
+                ),
+                f"- _{ctrl.get('note')}_",
+            ]
         lines.append("")
     missing = cov2.get("missing_fields") or []
     if missing:

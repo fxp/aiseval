@@ -6,14 +6,17 @@ from aiseval.estimates import (
     estimate_attribution_from_sample,
     estimate_commit_model_from_sample,
     estimate_desk_tokens_and_usd,
+    estimate_harness_from_sample,
     proxy_pairwise_from_capability,
 )
+from aiseval.openended import open_ended_rubric_template
 from aiseval.score import score_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 FULL = ROOT / "examples" / "goldbach_full_snapshot.json"
 ATTR = ROOT / "examples" / "public_attribution_sample.json"
 COMMIT = ROOT / "examples" / "public_commit_model_sample.json"
+HARNESS = ROOT / "examples" / "public_model_harness_sample.json"
 
 
 def test_token_usd_estimates_cover_board():
@@ -58,6 +61,16 @@ def test_board_commit_concordance():
     assert any(abs(r["rank_gap"]) >= 2 for r in out["rows"])
 
 
+def test_harness_sample_and_rubric_template():
+    sample = json.loads(HARNESS.read_text(encoding="utf-8"))
+    out = estimate_harness_from_sample(sample)
+    assert out["n_models"] >= 12
+    assert out["by_model"]["gpt-6"]["top"] == "codex"
+    rub = open_ended_rubric_template()
+    assert rub["status"] == "template_only"
+    assert "human_signer_named" in rub["leaves"]
+
+
 def test_proxy_pairwise_not_l3():
     ranks = {"a": 100.0, "b": 50.0, "c": 0.0}
     proxy = proxy_pairwise_from_capability(ranks, top_n=3)
@@ -82,3 +95,6 @@ def test_proxy_pairwise_not_l3():
     assert conc["n_overlap"] >= 3
     assert conc["spearman"]["rho"] is not None
     assert report["coverage"].get("stage_gate_mapping", {}).get("ran")
+    assert report["diagnostics"]["public_estimates"]["model_harness_sample"]["n_models"] >= 12
+    assert report["open_ended"].get("rubric_template", {}).get("status") == "template_only"
+    assert report["coverage"].get("controlled_capability_proxy", {}).get("instrument")

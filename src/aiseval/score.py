@@ -11,6 +11,7 @@ from .estimates import (
     estimate_attribution_from_sample,
     estimate_commit_model_from_sample,
     estimate_desk_tokens_and_usd,
+    estimate_harness_from_sample,
     proxy_pairwise_from_capability,
 )
 from .metrics import (
@@ -276,6 +277,16 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         concordance = board_commit_model_concordance(
             models, commit_model_est["by_model_commit_counts"]
         )
+    harness_sample = data.get("public_model_harness_sample")
+    if harness_sample is None:
+        harness_path = (
+            Path(__file__).resolve().parents[2] / "examples" / "public_model_harness_sample.json"
+        )
+        if harness_path.is_file():
+            harness_sample = json.loads(harness_path.read_text(encoding="utf-8"))
+    harness_est = (
+        estimate_harness_from_sample(harness_sample) if isinstance(harness_sample, dict) else None
+    )
     pairwise_proxy = proxy_pairwise_from_capability(cap_ranks)
 
     efficiency_rows = []
@@ -324,6 +335,8 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         "open_ended_pairwise_proxy_from_capability",
         "per_proof_model_from_public_commit_messages",
         "board_vs_commit_model_concordance",
+        "model_harness_matrix_from_public_commits",
+        "controlled_capability_mathbench_proxy",
     ]
     if coverage.get("stage_gate_mapping") is None:
         coverage["stage_gate_mapping"] = {
@@ -353,6 +366,8 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "public_commit_model_sample",
             "board_vs_commit_model_concordance",
             "stage_gate_vocabulary_mapping",
+            "public_model_harness_sample",
+            "controlled_capability_mathbench_proxy",
             "capability_pairwise_proxy_not_l3",
         ]
     )
@@ -508,6 +523,8 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
                 "lean_attribution_sample": attribution_est,
                 "commit_model_sample": commit_model_est,
                 "board_commit_concordance": concordance,
+                "model_harness_sample": harness_est,
+                "controlled_capability_proxy": coverage.get("controlled_capability_proxy"),
                 "pairwise_proxy": {
                     "n_votes": pairwise_proxy.get("n_votes"),
                     "status": pairwise_proxy.get("status"),

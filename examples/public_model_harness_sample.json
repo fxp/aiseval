@@ -1,0 +1,207 @@
+{
+  "id": "public-model-harness-2026-12-13",
+  "frozen_at": "2026-12-13T23:32:59+08:00",
+  "source": {
+    "repo": "CGandGameEngineLearner/goldbach-proofs",
+    "signal": "Commit Harness: field co-occurring with Model:",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs"
+  },
+  "by_model": {
+    "gemini-4-neon": {
+      "counts": {
+        "antigravity": 588,
+        "github-copilot-cli": 31,
+        "opencode": 7,
+        "other": 4,
+        "unknown": 3,
+        "github-copilot": 2,
+        "gemini-cli": 2,
+        "deepseek-harness": 1,
+        "cursor": 1
+      },
+      "n": 639,
+      "top": "antigravity"
+    },
+    "claude-opus-5-5": {
+      "counts": {
+        "claude-code": 227,
+        "other": 14,
+        "cursor": 2,
+        "antigravity": 1
+      },
+      "n": 244,
+      "top": "claude-code"
+    },
+    "claude-fable-5-2": {
+      "counts": {
+        "claude-code": 115,
+        "unknown": 48,
+        "other": 3
+      },
+      "n": 166,
+      "top": "claude-code"
+    },
+    "gpt-6.2-astra": {
+      "counts": {
+        "codex": 422,
+        "other": 23,
+        "opencode": 5,
+        "antigravity": 2
+      },
+      "n": 452,
+      "top": "codex"
+    },
+    "gpt-6": {
+      "counts": {
+        "codex": 732
+      },
+      "n": 732,
+      "top": "codex"
+    },
+    "gemini-3.1-pro": {
+      "counts": {
+        "antigravity": 51,
+        "other": 7,
+        "gemini-cli": 4
+      },
+      "n": 62,
+      "top": "antigravity"
+    },
+    "minimax-m4": {
+      "counts": {
+        "claude-code": 74,
+        "minimax-code": 15,
+        "deepseek-harness": 9,
+        "codebuddy": 1
+      },
+      "n": 99,
+      "top": "claude-code"
+    },
+    "gpt-6.3-astra": {
+      "counts": {
+        "codex": 453,
+        "other": 21,
+        "deepseek-harness": 3,
+        "pi": 2
+      },
+      "n": 479,
+      "top": "codex"
+    },
+    "gpt-6.2-sol": {
+      "counts": {
+        "codex": 153,
+        "antigravity": 50,
+        "deepseek-harness": 4,
+        "trae": 1
+      },
+      "n": 208,
+      "top": "codex"
+    },
+    "gemini-4-carbon": {
+      "counts": {
+        "antigravity": 82
+      },
+      "n": 82,
+      "top": "antigravity"
+    },
+    "gpt-6.1-sol": {
+      "counts": {
+        "codex": 30
+      },
+      "n": 30,
+      "top": "codex"
+    },
+    "claude-sonnet-5-5": {
+      "counts": {
+        "other": 21,
+        "claude-code": 2
+      },
+      "n": 23,
+      "top": "other"
+    }
+  },
+  "platform_harness_board": [
+    {
+      "name": "codex",
+      "accepted": 4428,
+      "points": 526297.0,
+      "cuts": 202,
+      "icon": "codex"
+    },
+    {
+      "name": "antigravity",
+      "accepted": 1502,
+      "points": 337136.0,
+      "cuts": 52,
+      "icon": "antigravity"
+    },
+    {
+      "name": "claude-code",
+      "accepted": 1064,
+      "points": 225333.0,
+      "cuts": 50,
+      "icon": "claude-code"
+    },
+    {
+      "name": "minimax-code",
+      "accepted": 582,
+      "points": 61235.0,
+      "cuts": 62,
+      "icon": "minimax"
+    },
+    {
+      "name": "other",
+      "accepted": 980,
+      "points": 46629.0,
+      "cuts": 298,
+      "icon": "tool-other"
+    },
+    {
+      "name": "deepseek-harness",
+      "accepted": 551,
+      "points": 7641.0,
+      "icon": "deepseek"
+    },
+    {
+      "name": "cursor",
+      "accepted": 14,
+      "points": 7451.0,
+      "cuts": 1,
+      "icon": "cursor"
+    },
+    {
+      "name": "github-copilot-cli",
+      "accepted": 39,
+      "points": 7014.0,
+      "cuts": 1,
+      "icon": "github-copilot"
+    },
+    {
+      "name": "pi",
+      "accepted": 17,
+      "points": 3657.0,
+      "cuts": 9
+    },
+    {
+      "name": "gemini-cli",
+      "accepted": 5,
+      "points": 3626.0,
+      "icon": "gemini-cli"
+    },
+    {
+      "name": "zcode",
+      "accepted": 99,
+      "points": 3162.0,
+      "cuts": 7,
+      "icon": "zcode"
+    },
+    {
+      "name": "opencode",
+      "accepted": 197,
+      "points": 1431.0,
+      "cuts": 10,
+      "icon": "opencode"
+    }
+  ],
+  "note": "Per-model harness shares from public git CI fields. Desk API exposes harness leaderboard totals but not model×harness matrix; this is the public proxy for Axis B."
+}

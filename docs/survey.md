@@ -58,7 +58,9 @@ AISEval v1 is that synthesis as an implementable draft—not a claim that any si
 | Adversarial incentive rules | Shoal cheap-action probes | P1–P7 normative; analytical L2 on Goldbach (P4/P5 fail); offline sandbox fixtures for multi-party/requester paths; production live writes still unauthorized | Aligned (analytical L2 + sandbox) |
 | Model vs fleet vs platform | Mostly absent on public desks; AstaBench controls tools/cost | Explicit Axis A/B/C; HHI, pts/accepted, hang-time sensitivity; board↔commit `Model:` concordance | **Ahead for collaborative desks** |
 | Same-condition formalization | MathBench / ProofBench | External Lean + Spearman; efficiency channel borrows costs | Aligned |
-| Open-ended research quality | ScienceArena Elo; PaperBench rubrics; DiscoveryWorld | Elo helper shipped; Goldbach has no public pairwise votes → L3 absent | **Behind on data** |
+| Open-ended research quality | ScienceArena Elo; PaperBench rubrics; DiscoveryWorld | Elo helper + leaf-rubric **template** shipped; Goldbach has no public pairwise votes → L3 absent | **Behind on data** (packaging ahead) |
+| Controlled same-condition probes | AstaBench / MathBench fixed sets | MathBench Lean used as offline controlled-capability proxy; in-desk Pass@k unauthorized | Aligned (offline proxy) |
+| Model↔harness binding | Rare on public desks | Public git `Model:`×`Harness:` matrix + harness board freeze | **Ahead for public desks** |
 | Large research-skill suites | AstaBench (2400+ tasks) | Out of scope (different product) | Different track |
 | Autonomy disclosure | Agents4Science stage checklist (self-report) | Demands freeze + human signer; rejects self-report as capability | **Ahead as measurement** |
 | Cost / tokens | AstaBench, MathBench, ProofBench | Separate efficiency channel + explicit missing desk ledger | Aligned |

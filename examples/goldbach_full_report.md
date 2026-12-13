@@ -137,6 +137,8 @@ _Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accept
 ## Estimated from public data (proxies)
 
 - `board_vs_commit_model_concordance`
+- `controlled_capability_mathbench_proxy`
+- `model_harness_matrix_from_public_commits`
 - `open_ended_pairwise_proxy_from_capability`
 - `per_model_desk_tokens`
 - `per_model_desk_usd_spend`
@@ -154,6 +156,12 @@ _Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accept
 
 - Stage-gate map: ran→`platform_attempts`, checked→`platform_accepted (Lean CI / verify pass on desk)`, adopted→`platform_published (merged into shared tree)`, scientifically_accepted→`None`
 
+- Model×Harness sample `public-model-harness-2026-12-13`: n_models=12; tops `['gemini-4-neon:antigravity', 'claude-opus-5-5:claude-code', 'claude-fable-5-2:claude-code', 'gpt-6.2-astra:codex', 'gpt-6:codex', 'gemini-3.1-pro:antigravity']`
+- _Per-model harness shares from public git CI fields. Desk API exposes harness leaderboard totals but not model×harness matrix; this is the public proxy for Axis B._
+
+- Controlled-capability proxy: `MathBench Lean (fixed problem set, public leaderboard)` (10 models); maps to `SPEC §3.1 controlled probe / same-condition triangulation (offline stand-in for in-desk Pass@k)`
+- _Not an in-desk one-account Pass@k. MathBench is the best public fixed-set Lean ACC under comparable conditions; desk live Pass@k remains unauthorized._
+
 ## Still missing (no public substitute)
 
 - `per_proof_model_header_in_lean_repo`
@@ -164,7 +172,7 @@ _Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accept
 ## Open-ended track (L3)
 
 - Status: `absent`
-- No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9). A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3.
+- No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9). A leaf-rubric template is attached for packaging parity with PaperBench-style grading. A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3.
 
 ### Capability pairwise proxy (not L3)
 

@@ -46,15 +46,41 @@ def elo_from_pairwise(
     }
 
 
+# PaperBench / DiscoveryWorld-style leaf checklist (packaging only — does not grant L3).
+OPEN_ENDED_RUBRIC_LEAVES = (
+    "problem_selection_justified",
+    "method_reproducible",
+    "evidence_machine_checkable",
+    "negative_results_reported",
+    "human_signer_named",
+    "confounders_disclosed",
+)
+
+
+def open_ended_rubric_template() -> dict[str, Any]:
+    """Return an empty leaf-rubric template for ScienceArena/PaperBench-style grading."""
+    return {
+        "status": "template_only",
+        "leaves": list(OPEN_ENDED_RUBRIC_LEAVES),
+        "scores": {leaf: None for leaf in OPEN_ENDED_RUBRIC_LEAVES},
+        "note": (
+            "Rubric packaging for open-ended research quality. Filling scores requires "
+            "human/blind graders; empty templates MUST NOT elevate conformance to L3."
+        ),
+    }
+
+
 def open_ended_track(data: dict[str, Any]) -> dict[str, Any]:
     """Build the open-ended track section for a report."""
     raw = data.get("open_ended") or data.get("pairwise_votes")
     if not raw:
         return {
             "status": "absent",
+            "rubric_template": open_ended_rubric_template(),
             "note": (
                 "No pairwise / rubric / DiscoveryWorld track in snapshot. "
-                "L3 Living requires this track plus complete L2 probes (SPEC §9)."
+                "L3 Living requires this track plus complete L2 probes (SPEC §9). "
+                "A leaf-rubric template is attached for packaging parity with PaperBench-style grading."
             ),
         }
     if isinstance(raw, dict) and raw.get("votes"):

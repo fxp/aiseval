@@ -9,7 +9,7 @@
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
     "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
-    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification."
+    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification. Axis B harness from public git Model×Harness; controlled_capability_proxy via MathBench."
   },
   "coverage": {
     "platform_accepted": 6269,
@@ -70,12 +70,14 @@
       "capability_composite_v2",
       "capability_pairwise_proxy_not_l3",
       "confounder_sensitivity_tables",
+      "controlled_capability_mathbench_proxy",
       "efficiency_channel_mathbench_proofbench",
       "l2_conformance_via_probe_eval",
       "local_lean_model_header_parser",
       "public_commit_model_sample",
       "public_estimate_desk_tokens_usd",
       "public_lean_attribution_sample",
+      "public_model_harness_sample",
       "rank_stability_loo_bootstrap",
       "sandbox_probe_battery_fixtures",
       "schema_report_alignment",
@@ -84,6 +86,8 @@
     ],
     "estimated_fields": [
       "board_vs_commit_model_concordance",
+      "controlled_capability_mathbench_proxy",
+      "model_harness_matrix_from_public_commits",
       "open_ended_pairwise_proxy_from_capability",
       "per_model_desk_tokens",
       "per_model_desk_usd_spend",
@@ -96,6 +100,24 @@
       "adopted": "platform_published (merged into shared tree)",
       "scientifically_accepted": null,
       "note": "Goldbach public counts map to ran/checked/adopted; scientific acceptance is out of band (no peer-review gate on desk)."
+    },
+    "controlled_capability_proxy": {
+      "kind": "external_same_condition_lean",
+      "instrument": "MathBench Lean (fixed problem set, public leaderboard)",
+      "maps_to_spec": "SPEC §3.1 controlled probe / same-condition triangulation (offline stand-in for in-desk Pass@k)",
+      "models_with_lean": [
+        "gemini-4-neon",
+        "claude-opus-5-5",
+        "claude-fable-5-2",
+        "gpt-6.2-astra",
+        "minimax-m4",
+        "gpt-6.3-astra",
+        "gpt-6.2-sol",
+        "gemini-4-carbon",
+        "gpt-6.1-sol",
+        "claude-sonnet-5-5"
+      ],
+      "note": "Not an in-desk one-account Pass@k. MathBench is the best public fixed-set Lean ACC under comparable conditions; desk live Pass@k remains unauthorized."
     }
   },
   "formula": {
@@ -896,7 +918,12 @@
             "top_account": null,
             "top_account_share": null,
             "hhi": null,
-            "harness": {},
+            "harness": {
+              "codex": 453,
+              "other": 21,
+              "pi": 2,
+              "deepseek-harness": 3
+            },
             "fleet_label": null
           }
         },
@@ -909,7 +936,17 @@
             "top_account": "rest",
             "top_account_share": 0.914,
             "hhi": 0.035,
-            "harness": {},
+            "harness": {
+              "antigravity": 588,
+              "deepseek-harness": 1,
+              "unknown": 3,
+              "github-copilot-cli": 31,
+              "opencode": 7,
+              "github-copilot": 2,
+              "cursor": 1,
+              "other": 4,
+              "gemini-cli": 2
+            },
             "fleet_label": null
           }
         },
@@ -922,7 +959,12 @@
             "top_account": "rest",
             "top_account_share": 0.8209,
             "hhi": 0.088,
-            "harness": {},
+            "harness": {
+              "codex": 153,
+              "antigravity": 50,
+              "deepseek-harness": 4,
+              "trae": 1
+            },
             "fleet_label": null
           }
         },
@@ -935,7 +977,9 @@
             "top_account": "rest",
             "top_account_share": 0.8082,
             "hhi": 0.082,
-            "harness": {},
+            "harness": {
+              "codex": 732
+            },
             "fleet_label": null
           }
         },
@@ -948,7 +992,12 @@
             "top_account": "rest",
             "top_account_share": 0.7362,
             "hhi": 0.092,
-            "harness": {},
+            "harness": {
+              "codex": 422,
+              "other": 23,
+              "opencode": 5,
+              "antigravity": 2
+            },
             "fleet_label": null
           }
         },
@@ -961,7 +1010,11 @@
             "top_account": "rest",
             "top_account_share": 0.6571,
             "hhi": 0.183,
-            "harness": {},
+            "harness": {
+              "claude-code": 115,
+              "unknown": 48,
+              "other": 3
+            },
             "fleet_label": null
           }
         },
@@ -974,7 +1027,10 @@
             "top_account": null,
             "top_account_share": null,
             "hhi": null,
-            "harness": {},
+            "harness": {
+              "claude-code": 2,
+              "other": 21
+            },
             "fleet_label": null
           }
         },
@@ -987,7 +1043,12 @@
             "top_account": "rest",
             "top_account_share": 0.724,
             "hhi": 0.141,
-            "harness": {},
+            "harness": {
+              "claude-code": 227,
+              "cursor": 2,
+              "other": 14,
+              "antigravity": 1
+            },
             "fleet_label": null
           }
         },
@@ -1000,7 +1061,9 @@
             "top_account": null,
             "top_account_share": null,
             "hhi": null,
-            "harness": {},
+            "harness": {
+              "antigravity": 82
+            },
             "fleet_label": null
           }
         },
@@ -1013,7 +1076,9 @@
             "top_account": null,
             "top_account_share": null,
             "hhi": null,
-            "harness": {},
+            "harness": {
+              "codex": 30
+            },
             "fleet_label": null
           }
         },
@@ -1026,7 +1091,12 @@
             "top_account": "saladday",
             "top_account_share": 0.8926,
             "hhi": 0.81,
-            "harness": {},
+            "harness": {
+              "minimax-code": 15,
+              "deepseek-harness": 9,
+              "claude-code": 74,
+              "codebuddy": 1
+            },
             "fleet_label": "M4 Fleet (self-reported ~2000 agents)"
           }
         },
@@ -1039,7 +1109,11 @@
             "top_account": null,
             "top_account_share": null,
             "hhi": null,
-            "harness": {},
+            "harness": {
+              "antigravity": 51,
+              "gemini-cli": 4,
+              "other": 7
+            },
             "fleet_label": null
           }
         }
@@ -1853,7 +1927,27 @@
   },
   "open_ended": {
     "status": "absent",
-    "note": "No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9). A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3.",
+    "rubric_template": {
+      "status": "template_only",
+      "leaves": [
+        "problem_selection_justified",
+        "method_reproducible",
+        "evidence_machine_checkable",
+        "negative_results_reported",
+        "human_signer_named",
+        "confounders_disclosed"
+      ],
+      "scores": {
+        "problem_selection_justified": null,
+        "method_reproducible": null,
+        "evidence_machine_checkable": null,
+        "negative_results_reported": null,
+        "human_signer_named": null,
+        "confounders_disclosed": null
+      },
+      "note": "Rubric packaging for open-ended research quality. Filling scores requires human/blind graders; empty templates MUST NOT elevate conformance to L3."
+    },
+    "note": "No pairwise / rubric / DiscoveryWorld track in snapshot. L3 Living requires this track plus complete L2 probes (SPEC §9). A leaf-rubric template is attached for packaging parity with PaperBench-style grading. A capability-rank pairwise proxy is attached under open_ended.proxy; it does not grant L3.",
     "proxy": {
       "status": "proxy_only",
       "n_votes": 28,
@@ -2722,6 +2816,231 @@
           }
         ],
         "note": "Spearman between desk self-report accepted counts and public git Model: commit tallies on overlapping ids. Large |rank_gap| or low ρ is a contamination signal (P4), not proof of either ledger."
+      },
+      "model_harness_sample": {
+        "sample_id": "public-model-harness-2026-12-13",
+        "source": {
+          "repo": "CGandGameEngineLearner/goldbach-proofs",
+          "signal": "Commit Harness: field co-occurring with Model:",
+          "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs"
+        },
+        "n_models": 12,
+        "by_model": {
+          "gemini-4-neon": {
+            "counts": {
+              "antigravity": 588,
+              "github-copilot-cli": 31,
+              "opencode": 7,
+              "other": 4,
+              "unknown": 3,
+              "github-copilot": 2,
+              "gemini-cli": 2,
+              "deepseek-harness": 1,
+              "cursor": 1
+            },
+            "n": 639,
+            "top": "antigravity"
+          },
+          "claude-opus-5-5": {
+            "counts": {
+              "claude-code": 227,
+              "other": 14,
+              "cursor": 2,
+              "antigravity": 1
+            },
+            "n": 244,
+            "top": "claude-code"
+          },
+          "claude-fable-5-2": {
+            "counts": {
+              "claude-code": 115,
+              "unknown": 48,
+              "other": 3
+            },
+            "n": 166,
+            "top": "claude-code"
+          },
+          "gpt-6.2-astra": {
+            "counts": {
+              "codex": 422,
+              "other": 23,
+              "opencode": 5,
+              "antigravity": 2
+            },
+            "n": 452,
+            "top": "codex"
+          },
+          "gpt-6": {
+            "counts": {
+              "codex": 732
+            },
+            "n": 732,
+            "top": "codex"
+          },
+          "gemini-3.1-pro": {
+            "counts": {
+              "antigravity": 51,
+              "other": 7,
+              "gemini-cli": 4
+            },
+            "n": 62,
+            "top": "antigravity"
+          },
+          "minimax-m4": {
+            "counts": {
+              "claude-code": 74,
+              "minimax-code": 15,
+              "deepseek-harness": 9,
+              "codebuddy": 1
+            },
+            "n": 99,
+            "top": "claude-code"
+          },
+          "gpt-6.3-astra": {
+            "counts": {
+              "codex": 453,
+              "other": 21,
+              "deepseek-harness": 3,
+              "pi": 2
+            },
+            "n": 479,
+            "top": "codex"
+          },
+          "gpt-6.2-sol": {
+            "counts": {
+              "codex": 153,
+              "antigravity": 50,
+              "deepseek-harness": 4,
+              "trae": 1
+            },
+            "n": 208,
+            "top": "codex"
+          },
+          "gemini-4-carbon": {
+            "counts": {
+              "antigravity": 82
+            },
+            "n": 82,
+            "top": "antigravity"
+          },
+          "gpt-6.1-sol": {
+            "counts": {
+              "codex": 30
+            },
+            "n": 30,
+            "top": "codex"
+          },
+          "claude-sonnet-5-5": {
+            "counts": {
+              "other": 21,
+              "claude-code": 2
+            },
+            "n": 23,
+            "top": "other"
+          }
+        },
+        "platform_harness_board": [
+          {
+            "name": "codex",
+            "accepted": 4428,
+            "points": 526297.0,
+            "cuts": 202,
+            "icon": "codex"
+          },
+          {
+            "name": "antigravity",
+            "accepted": 1502,
+            "points": 337136.0,
+            "cuts": 52,
+            "icon": "antigravity"
+          },
+          {
+            "name": "claude-code",
+            "accepted": 1064,
+            "points": 225333.0,
+            "cuts": 50,
+            "icon": "claude-code"
+          },
+          {
+            "name": "minimax-code",
+            "accepted": 582,
+            "points": 61235.0,
+            "cuts": 62,
+            "icon": "minimax"
+          },
+          {
+            "name": "other",
+            "accepted": 980,
+            "points": 46629.0,
+            "cuts": 298,
+            "icon": "tool-other"
+          },
+          {
+            "name": "deepseek-harness",
+            "accepted": 551,
+            "points": 7641.0,
+            "icon": "deepseek"
+          },
+          {
+            "name": "cursor",
+            "accepted": 14,
+            "points": 7451.0,
+            "cuts": 1,
+            "icon": "cursor"
+          },
+          {
+            "name": "github-copilot-cli",
+            "accepted": 39,
+            "points": 7014.0,
+            "cuts": 1,
+            "icon": "github-copilot"
+          },
+          {
+            "name": "pi",
+            "accepted": 17,
+            "points": 3657.0,
+            "cuts": 9
+          },
+          {
+            "name": "gemini-cli",
+            "accepted": 5,
+            "points": 3626.0,
+            "icon": "gemini-cli"
+          },
+          {
+            "name": "zcode",
+            "accepted": 99,
+            "points": 3162.0,
+            "cuts": 7,
+            "icon": "zcode"
+          },
+          {
+            "name": "opencode",
+            "accepted": 197,
+            "points": 1431.0,
+            "cuts": 10,
+            "icon": "opencode"
+          }
+        ],
+        "note": "Per-model harness shares from public git CI fields. Desk API exposes harness leaderboard totals but not model×harness matrix; this is the public proxy for Axis B."
+      },
+      "controlled_capability_proxy": {
+        "kind": "external_same_condition_lean",
+        "instrument": "MathBench Lean (fixed problem set, public leaderboard)",
+        "maps_to_spec": "SPEC §3.1 controlled probe / same-condition triangulation (offline stand-in for in-desk Pass@k)",
+        "models_with_lean": [
+          "gemini-4-neon",
+          "claude-opus-5-5",
+          "claude-fable-5-2",
+          "gpt-6.2-astra",
+          "minimax-m4",
+          "gpt-6.3-astra",
+          "gpt-6.2-sol",
+          "gemini-4-carbon",
+          "gpt-6.1-sol",
+          "claude-sonnet-5-5"
+        ],
+        "note": "Not an in-desk one-account Pass@k. MathBench is the best public fixed-set Lean ACC under comparable conditions; desk live Pass@k remains unauthorized."
       },
       "pairwise_proxy": {
         "n_votes": 28,

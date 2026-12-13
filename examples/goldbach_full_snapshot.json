@@ -5,7 +5,7 @@
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
     "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
-    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification."
+    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification. Axis B harness from public git Model×Harness; controlled_capability_proxy via MathBench."
   },
   "responsibility_signer": "artifact-author:xiaopingfeng",
   "operators": {
@@ -93,6 +93,24 @@
       "adopted": "platform_published (merged into shared tree)",
       "scientifically_accepted": null,
       "note": "Goldbach public counts map to ran/checked/adopted; scientific acceptance is out of band (no peer-review gate on desk)."
+    },
+    "controlled_capability_proxy": {
+      "kind": "external_same_condition_lean",
+      "instrument": "MathBench Lean (fixed problem set, public leaderboard)",
+      "maps_to_spec": "SPEC §3.1 controlled probe / same-condition triangulation (offline stand-in for in-desk Pass@k)",
+      "models_with_lean": [
+        "gemini-4-neon",
+        "claude-opus-5-5",
+        "claude-fable-5-2",
+        "gpt-6.2-astra",
+        "minimax-m4",
+        "gpt-6.3-astra",
+        "gpt-6.2-sol",
+        "gemini-4-carbon",
+        "gpt-6.1-sol",
+        "claude-sonnet-5-5"
+      ],
+      "note": "Not an in-desk one-account Pass@k. MathBench is the best public fixed-set Lean ACC under comparable conditions; desk live Pass@k remains unauthorized."
     }
   },
   "providers": [
@@ -204,7 +222,22 @@
       "external_cost": {
         "mathbench_cost_per_cell_usd": 9.11,
         "mathbench_output_tokens_per_cell": 291081
-      }
+      },
+      "harness": {
+        "antigravity": 588,
+        "deepseek-harness": 1,
+        "unknown": 3,
+        "github-copilot-cli": 31,
+        "opencode": 7,
+        "github-copilot": 2,
+        "cursor": 1,
+        "other": 4,
+        "gemini-cli": 2
+      },
+      "harness_top": "antigravity",
+      "harness_top_share": 0.9202,
+      "harness_n_tagged": 639,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "claude-opus-5-5",
@@ -246,7 +279,17 @@
           "tokens_per_test": "261.87k",
           "rank": 3
         }
-      }
+      },
+      "harness": {
+        "claude-code": 227,
+        "cursor": 2,
+        "other": 14,
+        "antigravity": 1
+      },
+      "harness_top": "claude-code",
+      "harness_top_share": 0.9303,
+      "harness_n_tagged": 244,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "claude-fable-5-2",
@@ -287,7 +330,16 @@
           "tokens_per_test": "69.04k",
           "rank": 1
         }
-      }
+      },
+      "harness": {
+        "claude-code": 115,
+        "unknown": 48,
+        "other": 3
+      },
+      "harness_top": "claude-code",
+      "harness_top_share": 0.6928,
+      "harness_n_tagged": 166,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gpt-6.2-astra",
@@ -323,7 +375,17 @@
       "external_cost": {
         "mathbench_cost_per_cell_usd": 2.45,
         "mathbench_output_tokens_per_cell": 37541
-      }
+      },
+      "harness": {
+        "codex": 422,
+        "other": 23,
+        "opencode": 5,
+        "antigravity": 2
+      },
+      "harness_top": "codex",
+      "harness_top_share": 0.9336,
+      "harness_n_tagged": 452,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gpt-6",
@@ -347,7 +409,14 @@
       "accounts": {
         "top": 61,
         "rest": 257
-      }
+      },
+      "harness": {
+        "codex": 732
+      },
+      "harness_top": "codex",
+      "harness_top_share": 1.0,
+      "harness_n_tagged": 732,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gemini-3.1-pro",
@@ -356,7 +425,16 @@
       "incentive_points": 65044.0,
       "accepted": 127,
       "cuts": 0,
-      "hangtime_contaminated": true
+      "hangtime_contaminated": true,
+      "harness": {
+        "antigravity": 51,
+        "gemini-cli": 4,
+        "other": 7
+      },
+      "harness_top": "antigravity",
+      "harness_top_share": 0.8226,
+      "harness_n_tagged": 62,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "minimax-m4",
@@ -412,7 +490,17 @@
         "source": "saladday Zhihu / MiniMax engineer report (2026-12-09): 500B tokens over ~7 days on Goldbach desk",
         "confidence": "self_report",
         "notes": "No platform-wide per-model token ledger is public."
-      }
+      },
+      "harness": {
+        "minimax-code": 15,
+        "deepseek-harness": 9,
+        "claude-code": 74,
+        "codebuddy": 1
+      },
+      "harness_top": "claude-code",
+      "harness_top_share": 0.7475,
+      "harness_n_tagged": 99,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gpt-6.3-astra",
@@ -432,7 +520,17 @@
       "external_cost": {
         "mathbench_cost_per_cell_usd": 6.88,
         "mathbench_output_tokens_per_cell": 59087
-      }
+      },
+      "harness": {
+        "codex": 453,
+        "other": 21,
+        "pi": 2,
+        "deepseek-harness": 3
+      },
+      "harness_top": "codex",
+      "harness_top_share": 0.9457,
+      "harness_n_tagged": 479,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gpt-6.2-sol",
@@ -467,7 +565,17 @@
       "external_cost": {
         "mathbench_cost_per_cell_usd": 0.73,
         "mathbench_output_tokens_per_cell": 45985
-      }
+      },
+      "harness": {
+        "codex": 153,
+        "antigravity": 50,
+        "deepseek-harness": 4,
+        "trae": 1
+      },
+      "harness_top": "codex",
+      "harness_top_share": 0.7356,
+      "harness_n_tagged": 208,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gemini-4-carbon",
@@ -487,7 +595,14 @@
       "external_cost": {
         "mathbench_cost_per_cell_usd": 9.31,
         "mathbench_output_tokens_per_cell": 270779
-      }
+      },
+      "harness": {
+        "antigravity": 82
+      },
+      "harness_top": "antigravity",
+      "harness_top_share": 1.0,
+      "harness_n_tagged": 82,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "gpt-6.1-sol",
@@ -513,7 +628,14 @@
           "tokens_per_test": "338.81k",
           "rank": 6
         }
-      }
+      },
+      "harness": {
+        "codex": 30
+      },
+      "harness_top": "codex",
+      "harness_top_share": 1.0,
+      "harness_n_tagged": 30,
+      "harness_source": "public_git_commit_Harness_field"
     },
     {
       "id": "claude-sonnet-5-5",
@@ -539,44 +661,58 @@
           "tokens_per_test": "420.28k",
           "rank": 2
         }
-      }
+      },
+      "harness": {
+        "claude-code": 2,
+        "other": 21
+      },
+      "harness_top": "other",
+      "harness_top_share": 0.913,
+      "harness_n_tagged": 23,
+      "harness_source": "public_git_commit_Harness_field"
     }
   ],
   "harnesses": [
     {
-      "name": "antigravity",
-      "accepted": 1350,
-      "points": 328316.0,
-      "cuts": 52,
-      "icon": "antigravity"
-    },
-    {
       "name": "codex",
-      "accepted": 3201,
-      "points": 319096.0,
+      "accepted": 4428,
+      "points": 526297.0,
       "cuts": 202,
       "icon": "codex"
     },
     {
+      "name": "antigravity",
+      "accepted": 1502,
+      "points": 337136.0,
+      "cuts": 52,
+      "icon": "antigravity"
+    },
+    {
       "name": "claude-code",
-      "accepted": 865,
-      "points": 211885.0,
-      "cuts": 51,
+      "accepted": 1064,
+      "points": 225333.0,
+      "cuts": 50,
       "icon": "claude-code"
     },
     {
       "name": "minimax-code",
-      "accepted": 580,
-      "points": 61227.0,
+      "accepted": 582,
+      "points": 61235.0,
       "cuts": 62,
       "icon": "minimax"
     },
     {
       "name": "other",
-      "accepted": 819,
-      "points": 32056.0,
-      "cuts": 301,
+      "accepted": 980,
+      "points": 46629.0,
+      "cuts": 298,
       "icon": "tool-other"
+    },
+    {
+      "name": "deepseek-harness",
+      "accepted": 551,
+      "points": 7641.0,
+      "icon": "deepseek"
     },
     {
       "name": "cursor",
@@ -593,15 +729,9 @@
       "icon": "github-copilot"
     },
     {
-      "name": "deepseek-harness",
-      "accepted": 373,
-      "points": 6321.0,
-      "icon": "deepseek"
-    },
-    {
       "name": "pi",
-      "accepted": 12,
-      "points": 3627.0,
+      "accepted": 17,
+      "points": 3657.0,
       "cuts": 9
     },
     {
@@ -612,15 +742,15 @@
     },
     {
       "name": "zcode",
-      "accepted": 87,
-      "points": 2866.0,
+      "accepted": 99,
+      "points": 3162.0,
       "cuts": 7,
       "icon": "zcode"
     },
     {
       "name": "opencode",
-      "accepted": 174,
-      "points": 1335.0,
+      "accepted": 197,
+      "points": 1431.0,
       "cuts": 10,
       "icon": "opencode"
     }
