@@ -180,12 +180,16 @@ def estimate_commit_model_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
     share = sample.get("model_tag_share")
     if share is None and scanned > 0:
         share = round(tagged / scanned, 4)
+    in_window = sample.get("n_commits_in_window")
+    window_share = sample.get("model_tag_share_in_window")
     return {
         "sample_id": sample.get("id"),
         "source": sample.get("source") or {},
         "n_commits_scanned": scanned,
+        "n_commits_in_window": in_window,
         "n_commits_with_model": tagged,
         "model_tag_share": share,
+        "model_tag_share_in_window": window_share,
         "by_model_commit_counts": by_model,
         "by_kind_commit_counts": dict(sample.get("by_kind_commit_counts") or {}),
         "contributor_hhi_by_model": dict(sample.get("contributor_hhi_by_model") or {}),
@@ -193,6 +197,62 @@ def estimate_commit_model_from_sample(sample: dict[str, Any]) -> dict[str, Any]:
         or (
             "Public git commit Model: fields are a partial per-proof attribution proxy; "
             "Lean-file headers remain sparse."
+        ),
+    }
+
+
+def board_commit_model_concordance(
+    models: list[dict[str, Any]],
+    commit_counts: dict[str, int],
+) -> dict[str, Any]:
+    """Compare desk self-report accepted ranks vs public git Model: commit tallies.
+
+    A low Spearman or large rank gaps flag self-report contamination (P4 risk), without
+    claiming either source is ground truth.
+    """
+    from .metrics import rank_map, spearman_detail
+
+    board = {str(m["id"]): int(m.get("accepted") or 0) for m in models if m.get("id")}
+    # Drop non-board / unknown labels from commit side for pairwise overlap.
+    commits = {k: int(v) for k, v in commit_counts.items() if k in board and k != "unknown"}
+    overlap = sorted(set(board) & set(commits))
+    if len(overlap) < 3:
+        return {
+            "n_overlap": len(overlap),
+            "spearman": None,
+            "rows": [],
+            "note": "Insufficient overlapping model ids for board↔commit concordance.",
+        }
+
+    board_vals = {k: float(board[k]) for k in overlap}
+    commit_vals = {k: float(commits[k]) for k in overlap}
+    board_ranks = rank_map(board_vals, higher_is_better=True)
+    commit_ranks = rank_map(commit_vals, higher_is_better=True)
+    detail = spearman_detail(board_vals, commit_vals)
+    rows = []
+    for mid in overlap:
+        br = board_ranks[mid]
+        cr = commit_ranks[mid]
+        rows.append(
+            {
+                "id": mid,
+                "board_accepted": board[mid],
+                "commit_model_count": commits[mid],
+                "board_rank": br,
+                "commit_rank": cr,
+                "rank_gap": br - cr,
+            }
+        )
+    rows.sort(key=lambda r: (abs(r["rank_gap"]), r["id"]), reverse=True)
+    return {
+        "n_overlap": len(overlap),
+        "spearman": detail,
+        "largest_rank_gaps": rows[:8],
+        "rows": rows,
+        "note": (
+            "Spearman between desk self-report accepted counts and public git Model: "
+            "commit tallies on overlapping ids. Large |rank_gap| or low ρ is a contamination "
+            "signal (P4), not proof of either ledger."
         ),
     }
 

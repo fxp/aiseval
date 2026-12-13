@@ -222,15 +222,44 @@ def to_markdown(report: dict[str, Any]) -> str:
         commit = pe.get("commit_model_sample") or {}
         if commit:
             top = list((commit.get("by_model_commit_counts") or {}).items())[:8]
+            win = commit.get("model_tag_share_in_window")
+            win_bit = f"; window share `{win}`" if win is not None else ""
             lines += [
                 "",
                 (
                     f"- Commit Model: sample `{commit.get('sample_id')}`: "
                     f"tagged={commit.get('n_commits_with_model')}/"
                     f"{commit.get('n_commits_scanned')} "
-                    f"(share `{commit.get('model_tag_share')}`); top `{top}`"
+                    f"(life share `{commit.get('model_tag_share')}`{win_bit}); top `{top}`"
                 ),
                 f"- _{commit.get('note')}_",
+            ]
+        conc = pe.get("board_commit_concordance") or {}
+        if conc.get("spearman"):
+            sp = conc["spearman"]
+            gaps = conc.get("largest_rank_gaps") or []
+            gap_s = ", ".join(
+                f"{g.get('id')} Δrank={g.get('rank_gap')}" for g in gaps[:5]
+            )
+            lines += [
+                "",
+                (
+                    f"- Board↔commit Model concordance: Spearman ρ=`{sp.get('rho')}` "
+                    f"(n={sp.get('n')}, CI95=[{sp.get('ci_low')}, {sp.get('ci_high')}]); "
+                    f"largest gaps: {gap_s}"
+                ),
+                f"- _{conc.get('note')}_",
+            ]
+        stage = cov2.get("stage_gate_mapping") or {}
+        if stage:
+            lines += [
+                "",
+                (
+                    f"- Stage-gate map: ran→`{stage.get('ran')}`, "
+                    f"checked→`{stage.get('checked')}`, "
+                    f"adopted→`{stage.get('adopted')}`, "
+                    f"scientifically_accepted→`{stage.get('scientifically_accepted')}`"
+                ),
             ]
         lines.append("")
     missing = cov2.get("missing_fields") or []

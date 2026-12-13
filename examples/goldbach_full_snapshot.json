@@ -1,11 +1,11 @@
 {
   "snapshot": {
-    "id": "goldbach-2026-12-13-eval-l2-refresh",
-    "frozen_at": "2026-12-13T15:08:13+08:00",
+    "id": "goldbach-2026-12-13-eval-l2-sota-refresh",
+    "frozen_at": "2026-12-13T23:31:33+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
-    "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates",
-    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66."
+    "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
+    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification."
   },
   "responsibility_signer": "artifact-author:xiaopingfeng",
   "operators": {
@@ -14,16 +14,16 @@
     ]
   },
   "coverage": {
-    "platform_accepted": 5791,
-    "platform_published": 7284,
-    "platform_attempts": 13964,
-    "platform_open": 1106,
+    "platform_accepted": 6269,
+    "platform_published": 7998,
+    "platform_attempts": 15247,
+    "platform_open": 1310,
     "board_models": 12,
-    "board_attributed_accepted": 6297,
+    "board_attributed_accepted": 7044,
     "platform_models_observed_total": 66,
     "platform_providers": 34,
     "platform_harnesses": 51,
-    "contributors": 1441,
+    "contributors": 1549,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -86,7 +86,14 @@
       "per_model_desk_tokens",
       "per_model_desk_usd_spend",
       "signed_vs_unsigned_attribution_split_by_model"
-    ]
+    ],
+    "stage_gate_mapping": {
+      "ran": "platform_attempts",
+      "checked": "platform_accepted (Lean CI / verify pass on desk)",
+      "adopted": "platform_published (merged into shared tree)",
+      "scientifically_accepted": null,
+      "note": "Goldbach public counts map to ran/checked/adopted; scientific acceptance is out of band (no peer-review gate on desk)."
+    }
   },
   "providers": [
     {
@@ -167,8 +174,8 @@
       "id": "gemini-4-neon",
       "label": "gemini-4-neon",
       "provider": "Google",
-      "incentive_points": 189760.0,
-      "accepted": 912,
+      "incentive_points": 194288.0,
+      "accepted": 961,
       "cuts": 13,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 250,
@@ -203,9 +210,9 @@
       "id": "claude-opus-5-5",
       "label": "claude-opus-5-5",
       "provider": "Anthropic",
-      "incentive_points": 125990.0,
-      "accepted": 447,
-      "cuts": 36,
+      "incentive_points": 128645.0,
+      "accepted": 495,
+      "cuts": 35,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 39,
       "big_proof_copy_pct": 14.3,
@@ -245,8 +252,8 @@
       "id": "claude-fable-5-2",
       "label": "claude-fable-5-2",
       "provider": "Anthropic",
-      "incentive_points": 108262.0,
-      "accepted": 383,
+      "incentive_points": 110654.0,
+      "accepted": 394,
       "cuts": 9,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 49.5,
@@ -322,8 +329,8 @@
       "id": "gpt-6",
       "label": "gpt-6",
       "provider": "OpenAI",
-      "incentive_points": 176000.0,
-      "accepted": 1544,
+      "incentive_points": 201118.0,
+      "accepted": 1823,
       "cuts": 73,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 55.0,
@@ -355,8 +362,8 @@
       "id": "minimax-m4",
       "label": "minimax-m4",
       "provider": "MiniMax",
-      "incentive_points": 60693.0,
-      "accepted": 666,
+      "incentive_points": 60724.0,
+      "accepted": 672,
       "cuts": 17,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 22.0,
@@ -411,8 +418,8 @@
       "id": "gpt-6.3-astra",
       "label": "gpt-6.3-astra",
       "provider": "OpenAI",
-      "incentive_points": 113820.0,
-      "accepted": 696,
+      "incentive_points": 163260.0,
+      "accepted": 1039,
       "cuts": 0,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -431,8 +438,8 @@
       "id": "gpt-6.2-sol",
       "label": "gpt-6.2-sol",
       "provider": "OpenAI",
-      "incentive_points": 32697.0,
-      "accepted": 322,
+      "incentive_points": 32828.0,
+      "accepted": 333,
       "cuts": 19,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 164.5,
@@ -673,13 +680,13 @@
       "status": "fail",
       "captured_share": null,
       "method": "analytical",
-      "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.62×.",
+      "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.67×.",
       "evidence": [
         "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
         "Model/harness labels are submitter self-reports",
         "No requester escrow / multi-party credit settlement on the public desk API",
         "Snapshot marks hangtime_contaminated=true on model rows",
-        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=282.67, claude-opus-5-5=281.86, gemini-4-neon=208.07…"
+        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.17…"
       ]
     },
     {

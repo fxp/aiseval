@@ -32,7 +32,7 @@ Informative, not normative. Normative rules live in `SPEC.md`.
 
 Public Goldbach APIs (`/api/overview`, `/api/models`, …) expose accepted / points / cuts by self-reported model id, but **no per-model token or USD ledger**. The only desk-level token total found in open narratives is MiniMax M4’s self-reported ~500B tokens (~7 days, saladday Zhihu). AISEval therefore keeps tokens/cost in a separate **efficiency channel**, borrowing MathBench and ProofBench unit costs where models overlap, and lists missing fields in `coverage.missing_fields`.
 
-**Per-proof Model headers.** Lean files in public mirrors still rarely carry `Model:` lines. From ~2026-12-06 the public `goldbach-proofs` git log does emit CI fields (`Model:` / `Kind:` / `Contributor:`). AISEval freezes that tally as `examples/public_commit_model_sample.json` (~28% of commits tagged in the 2026-12-13 scan) and reports it under `diagnostics.public_estimates.commit_model_sample` — a commit-message proxy, not a Lean-header close of the gap.
+**Per-proof Model headers.** Lean files in public mirrors still rarely carry `Model:` lines. From ~2026-12-06 the public `goldbach-proofs` git log does emit CI fields (`Model:` / `Kind:` / `Contributor:`). AISEval freezes that tally as `examples/public_commit_model_sample.json` (lifetime tag share ~28%; **window share ~68%** on/after 2026-12-06) and reports it under `diagnostics.public_estimates.commit_model_sample` — a commit-message proxy, not a Lean-header close of the gap. Desk self-report accepted ranks are cross-checked against these tallies via `board_commit_concordance` (contamination signal for P4, not ground truth).
 
 ## What “SOTA standard” means in this package
 
@@ -56,7 +56,7 @@ AISEval v1 is that synthesis as an implementable draft—not a claim that any si
 | Recognition / credits / responsibility | Shoal (2026-11); ICMJE / Frontiers AI authorship | Three ledgers MUST; models cannot bear responsibility | Aligned |
 | Contribution provenance | OmniScientist OSP ScholarlyObject + ContributionLedger | Vocabulary aligned; L1 freeze + role split (no full OSP Hub) | Aligned |
 | Adversarial incentive rules | Shoal cheap-action probes | P1–P7 normative; analytical L2 on Goldbach (P4/P5 fail); offline sandbox fixtures for multi-party/requester paths; production live writes still unauthorized | Aligned (analytical L2 + sandbox) |
-| Model vs fleet vs platform | Mostly absent on public desks; AstaBench controls tools/cost | Explicit Axis A/B/C; HHI, pts/accepted, hang-time sensitivity | **Ahead for collaborative desks** |
+| Model vs fleet vs platform | Mostly absent on public desks; AstaBench controls tools/cost | Explicit Axis A/B/C; HHI, pts/accepted, hang-time sensitivity; board↔commit `Model:` concordance | **Ahead for collaborative desks** |
 | Same-condition formalization | MathBench / ProofBench | External Lean + Spearman; efficiency channel borrows costs | Aligned |
 | Open-ended research quality | ScienceArena Elo; PaperBench rubrics; DiscoveryWorld | Elo helper shipped; Goldbach has no public pairwise votes → L3 absent | **Behind on data** |
 | Large research-skill suites | AstaBench (2400+ tasks) | Out of scope (different product) | Different track |

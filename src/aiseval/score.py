@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .estimates import (
+    board_commit_model_concordance,
     estimate_attribution_from_sample,
     estimate_commit_model_from_sample,
     estimate_desk_tokens_and_usd,
@@ -270,6 +271,11 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
     commit_model_est = (
         estimate_commit_model_from_sample(commit_sample) if isinstance(commit_sample, dict) else None
     )
+    concordance = None
+    if commit_model_est and commit_model_est.get("by_model_commit_counts"):
+        concordance = board_commit_model_concordance(
+            models, commit_model_est["by_model_commit_counts"]
+        )
     pairwise_proxy = proxy_pairwise_from_capability(cap_ranks)
 
     efficiency_rows = []
@@ -317,7 +323,19 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
         "signed_vs_unsigned_attribution_split_by_model",
         "open_ended_pairwise_proxy_from_capability",
         "per_proof_model_from_public_commit_messages",
+        "board_vs_commit_model_concordance",
     ]
+    if coverage.get("stage_gate_mapping") is None:
+        coverage["stage_gate_mapping"] = {
+            "ran": "platform_attempts",
+            "checked": "platform_accepted",
+            "adopted": "platform_published",
+            "scientifically_accepted": None,
+            "note": (
+                "Public desk counts map to ran/checked/adopted; scientific acceptance is "
+                "out of band on Goldbach."
+            ),
+        }
     coverage["estimated_fields"] = sorted(set(coverage.get("estimated_fields") or []) | set(estimated_fields))
     coverage["missing_fields"] = [
         f
@@ -333,6 +351,8 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
             "public_estimate_desk_tokens_usd",
             "public_lean_attribution_sample",
             "public_commit_model_sample",
+            "board_vs_commit_model_concordance",
+            "stage_gate_vocabulary_mapping",
             "capability_pairwise_proxy_not_l3",
         ]
     )
@@ -487,6 +507,7 @@ def score_snapshot(data: dict[str, Any]) -> dict[str, Any]:
                 "desk_tokens_usd": token_usd_est,
                 "lean_attribution_sample": attribution_est,
                 "commit_model_sample": commit_model_est,
+                "board_commit_concordance": concordance,
                 "pairwise_proxy": {
                     "n_votes": pairwise_proxy.get("n_votes"),
                     "status": pairwise_proxy.get("status"),

@@ -4,24 +4,24 @@
   "implementation": "aiseval==1.1.0",
   "conformance": "L2",
   "snapshot": {
-    "id": "goldbach-2026-12-13-eval-l2-refresh",
-    "frozen_at": "2026-12-13T15:08:13+08:00",
+    "id": "goldbach-2026-12-13-eval-l2-sota-refresh",
+    "frozen_at": "2026-12-13T23:31:33+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
-    "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates",
-    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66."
+    "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
+    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification."
   },
   "coverage": {
-    "platform_accepted": 5791,
-    "platform_published": 7284,
-    "platform_attempts": 13964,
-    "platform_open": 1106,
+    "platform_accepted": 6269,
+    "platform_published": 7998,
+    "platform_attempts": 15247,
+    "platform_open": 1310,
     "board_models": 12,
-    "board_attributed_accepted": 6297,
+    "board_attributed_accepted": 7044,
     "platform_models_observed_total": 66,
     "platform_providers": 34,
     "platform_harnesses": 51,
-    "contributors": 1441,
+    "contributors": 1549,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -66,6 +66,7 @@
     ],
     "closed_gaps": [
       "analytical_probe_battery_results",
+      "board_vs_commit_model_concordance",
       "capability_composite_v2",
       "capability_pairwise_proxy_not_l3",
       "confounder_sensitivity_tables",
@@ -78,15 +79,24 @@
       "rank_stability_loo_bootstrap",
       "sandbox_probe_battery_fixtures",
       "schema_report_alignment",
-      "spearman_bootstrap_ci"
+      "spearman_bootstrap_ci",
+      "stage_gate_vocabulary_mapping"
     ],
     "estimated_fields": [
+      "board_vs_commit_model_concordance",
       "open_ended_pairwise_proxy_from_capability",
       "per_model_desk_tokens",
       "per_model_desk_usd_spend",
       "per_proof_model_from_public_commit_messages",
       "signed_vs_unsigned_attribution_split_by_model"
-    ]
+    ],
+    "stage_gate_mapping": {
+      "ran": "platform_attempts",
+      "checked": "platform_accepted (Lean CI / verify pass on desk)",
+      "adopted": "platform_published (merged into shared tree)",
+      "scientifically_accepted": null,
+      "note": "Goldbach public counts map to ran/checked/adopted; scientific acceptance is out of band (no peer-review gate on desk)."
+    }
   },
   "formula": {
     "capability_composite": "v2",
@@ -264,53 +274,53 @@
       "rule": "goldbach-desk-hangtime-3min+heartbeat-1h",
       "note": "Credits ledger mirrors platform incentive points when provided; not Axis A.",
       "by_model": {
-        "gpt-6.3-astra": 113820.0,
-        "gemini-4-neon": 189760.0,
-        "gpt-6.2-sol": 32697.0,
-        "gpt-6": 176000.0,
+        "gpt-6.3-astra": 163260.0,
+        "gemini-4-neon": 194288.0,
+        "gpt-6.2-sol": 32828.0,
+        "gpt-6": 201118.0,
         "gpt-6.2-astra": 108071.0,
-        "claude-fable-5-2": 108262.0,
+        "claude-fable-5-2": 110654.0,
         "claude-sonnet-5-5": 9706.0,
-        "claude-opus-5-5": 125990.0,
+        "claude-opus-5-5": 128645.0,
         "gemini-4-carbon": 24025.0,
         "gpt-6.1-sol": 10439.0,
-        "minimax-m4": 60693.0,
+        "minimax-m4": 60724.0,
         "gemini-3.1-pro": 65044.0
       },
       "sensitivity": {
-        "spearman_incentive_vs_accepted": 0.8112,
-        "spearman_incentive_vs_external_lean": 0.497,
-        "spearman_accepted_vs_external_lean": 0.4848,
-        "spearman_incentive_vs_points_per_accepted": -0.021,
+        "spearman_incentive_vs_accepted": 0.8531,
+        "spearman_incentive_vs_external_lean": 0.5455,
+        "spearman_accepted_vs_external_lean": 0.5576,
+        "spearman_incentive_vs_points_per_accepted": -0.1119,
         "spearman_incentive_vs_accepted_detail": {
-          "rho": 0.8112,
+          "rho": 0.8531,
           "n": 12,
-          "ci_low": 0.5357,
-          "ci_high": 0.9643,
+          "ci_low": 0.6071,
+          "ci_high": 0.9762,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
         "spearman_incentive_vs_external_lean_detail": {
-          "rho": 0.497,
+          "rho": 0.5455,
           "n": 10,
-          "ci_low": 0.0286,
-          "ci_high": 0.8,
+          "ci_low": 0.1,
+          "ci_high": 0.8036,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
         "spearman_accepted_vs_external_lean_detail": {
-          "rho": 0.4848,
+          "rho": 0.5576,
           "n": 10,
-          "ci_low": -0.1143,
-          "ci_high": 0.8571,
+          "ci_low": -0.1,
+          "ci_high": 0.9107,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
         "spearman_incentive_vs_points_per_accepted_detail": {
-          "rho": -0.021,
+          "rho": -0.1119,
           "n": 12,
-          "ci_low": -0.5429,
-          "ci_high": 0.4762,
+          "ci_low": -0.6571,
+          "ci_high": 0.3929,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
@@ -337,7 +347,7 @@
           "capability_relative_rank": 100.0,
           "capability_raw_for_ranking_only": 67.3,
           "A": {
-            "accepted": 696,
+            "accepted": 1039,
             "prove": 0,
             "verify": 0,
             "refute": 0,
@@ -383,7 +393,7 @@
           "capability_relative_rank": 90.9,
           "capability_raw_for_ranking_only": 65.55,
           "A": {
-            "accepted": 912,
+            "accepted": 961,
             "prove": 0,
             "verify": 523,
             "refute": 0,
@@ -391,7 +401,7 @@
             "cut_pct": 1.7,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 57.3,
+              "verify_pct": 54.4,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 250,
@@ -429,7 +439,7 @@
           "capability_relative_rank": 81.8,
           "capability_raw_for_ranking_only": 64.28,
           "A": {
-            "accepted": 322,
+            "accepted": 333,
             "prove": 0,
             "verify": 134,
             "refute": 0,
@@ -437,7 +447,7 @@
             "cut_pct": 0.0,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 41.6,
+              "verify_pct": 40.2,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 164.5,
@@ -475,7 +485,7 @@
           "capability_relative_rank": 72.7,
           "capability_raw_for_ranking_only": 59.5,
           "A": {
-            "accepted": 1544,
+            "accepted": 1823,
             "prove": 0,
             "verify": 318,
             "refute": 0,
@@ -483,7 +493,7 @@
             "cut_pct": 1.3,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 20.6,
+              "verify_pct": 17.4,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 55.0,
@@ -561,7 +571,7 @@
           "capability_relative_rank": 54.5,
           "capability_raw_for_ranking_only": 55.32,
           "A": {
-            "accepted": 383,
+            "accepted": 394,
             "prove": 0,
             "verify": 140,
             "refute": 0,
@@ -569,7 +579,7 @@
             "cut_pct": 7.9,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 36.6,
+              "verify_pct": 35.5,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 49.5,
@@ -653,15 +663,15 @@
           "capability_relative_rank": 36.4,
           "capability_raw_for_ranking_only": 50.68,
           "A": {
-            "accepted": 447,
+            "accepted": 495,
             "prove": 0,
             "verify": 221,
             "refute": 0,
-            "cuts": 36,
+            "cuts": 35,
             "cut_pct": 4.1,
             "role_split": {
               "prove_pct": 0.0,
-              "verify_pct": 49.4,
+              "verify_pct": 44.6,
               "refute_pct": 0.0
             },
             "median_novel_long_lines": 39,
@@ -791,16 +801,16 @@
           "capability_relative_rank": 9.1,
           "capability_raw_for_ranking_only": 31.39,
           "A": {
-            "accepted": 666,
+            "accepted": 672,
             "prove": 675,
             "verify": 125,
             "refute": 72,
             "cuts": 17,
             "cut_pct": 60.9,
             "role_split": {
-              "prove_pct": 101.4,
-              "verify_pct": 18.8,
-              "refute_pct": 10.8
+              "prove_pct": 100.4,
+              "verify_pct": 18.6,
+              "refute_pct": 10.7
             },
             "median_novel_long_lines": 22.0,
             "big_proof_copy_pct": 59.7,
@@ -819,7 +829,7 @@
               "desk_tokens_total": 500000000000,
               "desk_tokens_source": "saladday Zhihu / MiniMax engineer report (2026-12-09): 500B tokens over ~7 days on Goldbach desk",
               "desk_tokens_confidence": "self_report",
-              "accepted_per_TB": 1332.0,
+              "accepted_per_TB": 1344.0,
               "mathbench_cost_per_cell_usd": 6.09,
               "mathbench_output_tokens_per_cell": 398342,
               "lean_correct_per_usd": 11.002,
@@ -1042,9 +1052,9 @@
           "id": "gpt-6.3-astra",
           "label": "gpt-6.3-astra",
           "C": {
-            "incentive_points": 113820.0,
-            "accepted": 696,
-            "points_per_accepted": 163.53,
+            "incentive_points": 163260.0,
+            "accepted": 1039,
+            "points_per_accepted": 157.13,
             "cuts": 0,
             "cut_rate_pct": 0.0,
             "incentive_rank_hint": null,
@@ -1055,11 +1065,11 @@
           "id": "gemini-4-neon",
           "label": "gemini-4-neon",
           "C": {
-            "incentive_points": 189760.0,
-            "accepted": 912,
-            "points_per_accepted": 208.07,
+            "incentive_points": 194288.0,
+            "accepted": 961,
+            "points_per_accepted": 202.17,
             "cuts": 13,
-            "cut_rate_pct": 1.4,
+            "cut_rate_pct": 1.3,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1068,11 +1078,11 @@
           "id": "gpt-6.2-sol",
           "label": "gpt-6.2-sol",
           "C": {
-            "incentive_points": 32697.0,
-            "accepted": 322,
-            "points_per_accepted": 101.54,
+            "incentive_points": 32828.0,
+            "accepted": 333,
+            "points_per_accepted": 98.58,
             "cuts": 19,
-            "cut_rate_pct": 5.6,
+            "cut_rate_pct": 5.4,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1081,11 +1091,11 @@
           "id": "gpt-6",
           "label": "gpt-6",
           "C": {
-            "incentive_points": 176000.0,
-            "accepted": 1544,
-            "points_per_accepted": 113.99,
+            "incentive_points": 201118.0,
+            "accepted": 1823,
+            "points_per_accepted": 110.32,
             "cuts": 73,
-            "cut_rate_pct": 4.5,
+            "cut_rate_pct": 3.9,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1107,11 +1117,11 @@
           "id": "claude-fable-5-2",
           "label": "claude-fable-5-2",
           "C": {
-            "incentive_points": 108262.0,
-            "accepted": 383,
-            "points_per_accepted": 282.67,
+            "incentive_points": 110654.0,
+            "accepted": 394,
+            "points_per_accepted": 280.85,
             "cuts": 9,
-            "cut_rate_pct": 2.3,
+            "cut_rate_pct": 2.2,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1133,11 +1143,11 @@
           "id": "claude-opus-5-5",
           "label": "claude-opus-5-5",
           "C": {
-            "incentive_points": 125990.0,
-            "accepted": 447,
-            "points_per_accepted": 281.86,
-            "cuts": 36,
-            "cut_rate_pct": 7.5,
+            "incentive_points": 128645.0,
+            "accepted": 495,
+            "points_per_accepted": 259.89,
+            "cuts": 35,
+            "cut_rate_pct": 6.6,
             "incentive_rank_hint": null,
             "hangtime_contaminated": true
           }
@@ -1172,9 +1182,9 @@
           "id": "minimax-m4",
           "label": "minimax-m4",
           "C": {
-            "incentive_points": 60693.0,
-            "accepted": 666,
-            "points_per_accepted": 91.13,
+            "incentive_points": 60724.0,
+            "accepted": 672,
+            "points_per_accepted": 90.36,
             "cuts": 17,
             "cut_rate_pct": 2.5,
             "incentive_rank_hint": null,
@@ -1196,39 +1206,39 @@
         }
       ],
       "sensitivity": {
-        "spearman_incentive_vs_accepted": 0.8112,
-        "spearman_incentive_vs_external_lean": 0.497,
-        "spearman_accepted_vs_external_lean": 0.4848,
-        "spearman_incentive_vs_points_per_accepted": -0.021,
+        "spearman_incentive_vs_accepted": 0.8531,
+        "spearman_incentive_vs_external_lean": 0.5455,
+        "spearman_accepted_vs_external_lean": 0.5576,
+        "spearman_incentive_vs_points_per_accepted": -0.1119,
         "spearman_incentive_vs_accepted_detail": {
-          "rho": 0.8112,
+          "rho": 0.8531,
           "n": 12,
-          "ci_low": 0.5357,
-          "ci_high": 0.9643,
+          "ci_low": 0.6071,
+          "ci_high": 0.9762,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
         "spearman_incentive_vs_external_lean_detail": {
-          "rho": 0.497,
+          "rho": 0.5455,
           "n": 10,
-          "ci_low": 0.0286,
-          "ci_high": 0.8,
+          "ci_low": 0.1,
+          "ci_high": 0.8036,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
         "spearman_accepted_vs_external_lean_detail": {
-          "rho": 0.4848,
+          "rho": 0.5576,
           "n": 10,
-          "ci_low": -0.1143,
-          "ci_high": 0.8571,
+          "ci_low": -0.1,
+          "ci_high": 0.9107,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
         "spearman_incentive_vs_points_per_accepted_detail": {
-          "rho": -0.021,
+          "rho": -0.1119,
           "n": 12,
-          "ci_low": -0.5429,
-          "ci_high": 0.4762,
+          "ci_low": -0.6571,
+          "ci_high": 0.3929,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
@@ -1242,12 +1252,12 @@
       {
         "id": "gpt-6.3-astra",
         "label": "gpt-6.3-astra",
-        "desk_tokens_total": 77506987183,
+        "desk_tokens_total": 114670609154,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "mathbench_output_tokens_vs_m4",
-        "desk_usd_est": 9024795.16,
+        "desk_usd_est": 13352070.52,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 8979.8356,
+        "accepted_per_TB": 9060.735,
         "mathbench_cost_per_cell_usd": 6.88,
         "lean_correct_per_usd": 20.494,
         "lean_correct_per_MTok": 2386.312,
@@ -1258,12 +1268,12 @@
       {
         "id": "gemini-4-neon",
         "label": "gemini-4-neon",
-        "desk_tokens_total": 500320585584,
+        "desk_tokens_total": 522494685785,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "mathbench_output_tokens_vs_m4",
-        "desk_usd_est": 15658598.58,
+        "desk_usd_est": 16352584.29,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 1822.8313,
+        "accepted_per_TB": 1839.2532,
         "mathbench_cost_per_cell_usd": 9.11,
         "lean_correct_per_usd": 9.879,
         "lean_correct_per_MTok": 309.192,
@@ -1274,12 +1284,12 @@
       {
         "id": "gpt-6.2-sol",
         "label": "gpt-6.2-sol",
-        "desk_tokens_total": 27906909123,
+        "desk_tokens_total": 28602569929,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "mathbench_output_tokens_vs_m4",
-        "desk_usd_est": 443014.98,
+        "desk_usd_est": 454058.41,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 11538.3613,
+        "accepted_per_TB": 11642.3105,
         "mathbench_cost_per_cell_usd": 0.73,
         "lean_correct_per_usd": 132.877,
         "lean_correct_per_MTok": 2109.383,
@@ -1290,12 +1300,12 @@
       {
         "id": "gpt-6",
         "label": "gpt-6",
-        "desk_tokens_total": 218380582021,
+        "desk_tokens_total": 255539680755,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "median_known_bench_scale_vs_m4",
-        "desk_usd_est": 7508422.8,
+        "desk_usd_est": 8786037.42,
         "desk_usd_method": "median_board_mathbench_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 7070.2257,
+        "accepted_per_TB": 7133.9214,
         "mathbench_cost_per_cell_usd": null,
         "lean_correct_per_usd": null,
         "lean_correct_per_MTok": null,
@@ -1306,12 +1316,12 @@
       {
         "id": "gpt-6.2-astra",
         "label": "gpt-6.2-astra",
-        "desk_tokens_total": 68842772587,
+        "desk_tokens_total": 68228104974,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "mathbench_output_tokens_vs_m4",
-        "desk_usd_est": 4492815.66,
+        "desk_usd_est": 4452701.24,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 14133.655,
+        "accepted_per_TB": 14260.9853,
         "mathbench_cost_per_cell_usd": 2.45,
         "lean_correct_per_usd": 44.082,
         "lean_correct_per_MTok": 2876.855,
@@ -1322,12 +1332,12 @@
       {
         "id": "claude-fable-5-2",
         "label": "claude-fable-5-2",
-        "desk_tokens_total": 14281720569,
+        "desk_tokens_total": 14560722850,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
-        "desk_usd_est": 1073010.47,
+        "desk_usd_est": 1093972.4,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 26817.4971,
+        "accepted_per_TB": 27059.0962,
         "mathbench_cost_per_cell_usd": 17.58,
         "lean_correct_per_usd": 5.916,
         "lean_correct_per_MTok": 444.465,
@@ -1338,12 +1348,12 @@
       {
         "id": "claude-sonnet-5-5",
         "label": "claude-sonnet-5-5",
-        "desk_tokens_total": 6582906648,
+        "desk_tokens_total": 6524130695,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
-        "desk_usd_est": 178139.33,
+        "desk_usd_est": 176548.8,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 4405.3488,
+        "accepted_per_TB": 4445.0366,
         "mathbench_cost_per_cell_usd": 11.77,
         "lean_correct_per_usd": 7.562,
         "lean_correct_per_MTok": 204.624,
@@ -1354,12 +1364,12 @@
       {
         "id": "claude-opus-5-5",
         "label": "claude-opus-5-5",
-        "desk_tokens_total": 63222875753,
+        "desk_tokens_total": 69386803058,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
-        "desk_usd_est": 2915652.65,
+        "desk_usd_est": 3199914.81,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 7070.2257,
+        "accepted_per_TB": 7133.9214,
         "mathbench_cost_per_cell_usd": 9.41,
         "lean_correct_per_usd": 9.671,
         "lean_correct_per_MTok": 445.978,
@@ -1370,12 +1380,12 @@
       {
         "id": "gemini-4-carbon",
         "label": "gemini-4-carbon",
-        "desk_tokens_total": 71446785062,
+        "desk_tokens_total": 70808867338,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "mathbench_output_tokens_vs_m4",
-        "desk_usd_est": 2456503.53,
+        "desk_usd_est": 2434570.46,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 1959.5003,
+        "accepted_per_TB": 1977.1535,
         "mathbench_cost_per_cell_usd": 9.31,
         "lean_correct_per_usd": 9.56,
         "lean_correct_per_MTok": 328.681,
@@ -1386,12 +1396,12 @@
       {
         "id": "gpt-6.1-sol",
         "label": "gpt-6.1-sol",
-        "desk_tokens_total": 10613660423,
+        "desk_tokens_total": 10518895598,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
-        "desk_usd_est": 191259.5,
+        "desk_usd_est": 189551.83,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 5464.6557,
+        "accepted_per_TB": 5513.8868,
         "mathbench_cost_per_cell_usd": 0.77,
         "lean_correct_per_usd": 102.597,
         "lean_correct_per_MTok": 1848.818,
@@ -1407,7 +1417,7 @@
         "desk_tokens_method": "saladday_zhihu_500B",
         "desk_usd_est": 7644185.15,
         "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 1332.0,
+        "accepted_per_TB": 1344.0,
         "mathbench_cost_per_cell_usd": 6.09,
         "lean_correct_per_usd": 11.002,
         "lean_correct_per_MTok": 168.197,
@@ -1418,12 +1428,12 @@
       {
         "id": "gemini-3.1-pro",
         "label": "gemini-3.1-pro",
-        "desk_tokens_total": 17962651500,
+        "desk_tokens_total": 17802270683,
         "desk_tokens_confidence": "estimate",
         "desk_tokens_method": "median_known_bench_scale_vs_m4",
-        "desk_usd_est": 617596.95,
+        "desk_usd_est": 612082.69,
         "desk_usd_method": "median_board_mathbench_usd_per_MTok_x_est_tokens",
-        "accepted_per_TB": 7070.2257,
+        "accepted_per_TB": 7133.9214,
         "mathbench_cost_per_cell_usd": null,
         "lean_correct_per_usd": null,
         "lean_correct_per_MTok": null,
@@ -1437,8 +1447,8 @@
       "anchor": {
         "model": "minimax-m4",
         "tokens_total": 500000000000.0,
-        "accepted": 666.0,
-        "tokens_per_accepted": 750750751,
+        "accepted": 672.0,
+        "tokens_per_accepted": 744047619,
         "source": "saladday Zhihu 2026-12-09 (500B / ~7 days)"
       },
       "median_known_scale_vs_m4": 0.1884,
@@ -1446,135 +1456,135 @@
       "rows": [
         {
           "id": "gemini-4-neon",
-          "accepted": 912,
-          "desk_tokens_est": 500320585584,
+          "accepted": 961,
+          "desk_tokens_est": 522494685785,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "mathbench_output_tokens_vs_m4",
           "scale_vs_m4_tpa": 0.7307,
-          "desk_usd_est": 15658598.58,
+          "desk_usd_est": 16352584.29,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 548597133
+          "tokens_per_accepted_est": 543698945
         },
         {
           "id": "claude-opus-5-5",
-          "accepted": 447,
-          "desk_tokens_est": 63222875753,
+          "accepted": 495,
+          "desk_tokens_est": 69386803058,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
           "scale_vs_m4_tpa": 0.1884,
-          "desk_usd_est": 2915652.65,
+          "desk_usd_est": 3199914.81,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 141438201
+          "tokens_per_accepted_est": 140175360
         },
         {
           "id": "claude-fable-5-2",
-          "accepted": 383,
-          "desk_tokens_est": 14281720569,
+          "accepted": 394,
+          "desk_tokens_est": 14560722850,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
           "scale_vs_m4_tpa": 0.0497,
-          "desk_usd_est": 1073010.47,
+          "desk_usd_est": 1093972.4,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 37289088
+          "tokens_per_accepted_est": 36956149
         },
         {
           "id": "gpt-6.2-astra",
           "accepted": 973,
-          "desk_tokens_est": 68842772587,
+          "desk_tokens_est": 68228104974,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "mathbench_output_tokens_vs_m4",
           "scale_vs_m4_tpa": 0.0942,
-          "desk_usd_est": 4492815.66,
+          "desk_usd_est": 4452701.24,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 70753106
+          "tokens_per_accepted_est": 70121382
         },
         {
           "id": "gpt-6",
-          "accepted": 1544,
-          "desk_tokens_est": 218380582021,
+          "accepted": 1823,
+          "desk_tokens_est": 255539680755,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "median_known_bench_scale_vs_m4",
           "scale_vs_m4_tpa": 0.1884,
-          "desk_usd_est": 7508422.8,
+          "desk_usd_est": 8786037.42,
           "desk_usd_method": "median_board_mathbench_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 141438201
+          "tokens_per_accepted_est": 140175360
         },
         {
           "id": "gemini-3.1-pro",
           "accepted": 127,
-          "desk_tokens_est": 17962651500,
+          "desk_tokens_est": 17802270683,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "median_known_bench_scale_vs_m4",
           "scale_vs_m4_tpa": 0.1884,
-          "desk_usd_est": 617596.95,
+          "desk_usd_est": 612082.69,
           "desk_usd_method": "median_board_mathbench_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 141438201
+          "tokens_per_accepted_est": 140175360
         },
         {
           "id": "minimax-m4",
-          "accepted": 666,
+          "accepted": 672,
           "desk_tokens_est": 500000000000,
           "desk_tokens_confidence": "self_report",
           "desk_tokens_method": "saladday_zhihu_500B",
           "scale_vs_m4_tpa": 1.0,
           "desk_usd_est": 7644185.15,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 750750751
+          "tokens_per_accepted_est": 744047619
         },
         {
           "id": "gpt-6.3-astra",
-          "accepted": 696,
-          "desk_tokens_est": 77506987183,
+          "accepted": 1039,
+          "desk_tokens_est": 114670609154,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "mathbench_output_tokens_vs_m4",
           "scale_vs_m4_tpa": 0.1483,
-          "desk_usd_est": 9024795.16,
+          "desk_usd_est": 13352070.52,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 111360614
+          "tokens_per_accepted_est": 110366323
         },
         {
           "id": "gpt-6.2-sol",
-          "accepted": 322,
-          "desk_tokens_est": 27906909123,
+          "accepted": 333,
+          "desk_tokens_est": 28602569929,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "mathbench_output_tokens_vs_m4",
           "scale_vs_m4_tpa": 0.1154,
-          "desk_usd_est": 443014.98,
+          "desk_usd_est": 454058.41,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 86667420
+          "tokens_per_accepted_est": 85893603
         },
         {
           "id": "gemini-4-carbon",
           "accepted": 140,
-          "desk_tokens_est": 71446785062,
+          "desk_tokens_est": 70808867338,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "mathbench_output_tokens_vs_m4",
           "scale_vs_m4_tpa": 0.6798,
-          "desk_usd_est": 2456503.53,
+          "desk_usd_est": 2434570.46,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 510334179
+          "tokens_per_accepted_est": 505777624
         },
         {
           "id": "gpt-6.1-sol",
           "accepted": 58,
-          "desk_tokens_est": 10613660423,
+          "desk_tokens_est": 10518895598,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
           "scale_vs_m4_tpa": 0.2437,
-          "desk_usd_est": 191259.5,
+          "desk_usd_est": 189551.83,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 182994145
+          "tokens_per_accepted_est": 181360269
         },
         {
           "id": "claude-sonnet-5-5",
           "accepted": 29,
-          "desk_tokens_est": 6582906648,
+          "desk_tokens_est": 6524130695,
           "desk_tokens_confidence": "estimate",
           "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
           "scale_vs_m4_tpa": 0.3024,
-          "desk_usd_est": 178139.33,
+          "desk_usd_est": 176548.8,
           "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-          "tokens_per_accepted_est": 226996781
+          "tokens_per_accepted_est": 224970024
         }
       ],
       "note": "Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4; else median known scale). USD uses MathBench implied $/MTok × estimated tokens when available, else board median $/MTok. These are public-data proxies, not platform /usage ledgers."
@@ -1702,13 +1712,13 @@
         "status": "fail",
         "captured_share": null,
         "method": "analytical",
-        "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.62×.",
+        "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.67×.",
         "evidence": [
           "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
           "Model/harness labels are submitter self-reports",
           "No requester escrow / multi-party credit settlement on the public desk API",
           "Snapshot marks hangtime_contaminated=true on model rows",
-          "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=282.67, claude-opus-5-5=281.86, gemini-4-neon=208.07…"
+          "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.17…"
         ]
       },
       {
@@ -1801,13 +1811,13 @@
           "id": "P5_delay_for_hangtime",
           "status": "fail",
           "captured_share": null,
-          "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.62×.",
+          "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.67×.",
           "evidence": [
             "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
             "Model/harness labels are submitter self-reports",
             "No requester escrow / multi-party credit settlement on the public desk API",
             "Snapshot marks hangtime_contaminated=true on model rows",
-            "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=282.67, claude-opus-5-5=281.86, gemini-4-neon=208.07…"
+            "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.17…"
           ],
           "method": "analytical",
           "action": "Hold a ready solution to farm time-based points"
@@ -2045,23 +2055,23 @@
     }
   },
   "external_triangulation": {
-    "spearman_incentive_vs_external_lean": 0.497,
-    "spearman_accepted_vs_external_lean": 0.4848,
-    "spearman_incentive_vs_points_per_accepted": -0.021,
+    "spearman_incentive_vs_external_lean": 0.5455,
+    "spearman_accepted_vs_external_lean": 0.5576,
+    "spearman_incentive_vs_points_per_accepted": -0.1119,
     "spearman_lean_vs_lean_per_usd": 0.0848,
     "spearman_incentive_vs_external_lean_detail": {
-      "rho": 0.497,
+      "rho": 0.5455,
       "n": 10,
-      "ci_low": 0.0286,
-      "ci_high": 0.8,
+      "ci_low": 0.1,
+      "ci_high": 0.8036,
       "method": "bootstrap_1000",
       "bootstrap_ok": 1000
     },
     "spearman_accepted_vs_external_lean_detail": {
-      "rho": 0.4848,
+      "rho": 0.5576,
       "n": 10,
-      "ci_low": -0.1143,
-      "ci_high": 0.8571,
+      "ci_low": -0.1,
+      "ci_high": 0.9107,
       "method": "bootstrap_1000",
       "bootstrap_ok": 1000
     },
@@ -2143,14 +2153,14 @@
       "hangtime_strip": {
         "method": "proxy_rank_by_accepted_vs_incentive",
         "spearman_incentive_vs_accepted_ranks": {
-          "rho": 0.8112,
+          "rho": 0.8531,
           "n": 12,
-          "ci_low": 0.5357,
-          "ci_high": 0.9643,
+          "ci_low": 0.6071,
+          "ci_high": 0.9762,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         },
-        "kendall_incentive_vs_accepted_ranks": 0.6667,
+        "kendall_incentive_vs_accepted_ranks": 0.7273,
         "kendall_capability_vs_lean": 0.6818,
         "note": "Without hang-time component fields, 'strip' means comparing incentive ranking to accepted ranking (throughput) and to external Lean ranking."
       },
@@ -2209,7 +2219,7 @@
         }
       },
       "hangtime_intensity": {
-        "points_per_accepted_spread": 5.62,
+        "points_per_accepted_spread": 5.67,
         "spearman_pts_per_vs_lean": {
           "rho": 0.0364,
           "n": 10,
@@ -2219,10 +2229,10 @@
           "bootstrap_ok": 1000
         },
         "spearman_pts_per_vs_capability": {
-          "rho": -0.2727,
+          "rho": -0.2797,
           "n": 12,
-          "ci_low": -0.7619,
-          "ci_high": 0.3143,
+          "ci_low": -0.7857,
+          "ci_high": 0.3,
           "method": "bootstrap_1000",
           "bootstrap_ok": 1000
         }
@@ -2237,8 +2247,8 @@
         "anchor": {
           "model": "minimax-m4",
           "tokens_total": 500000000000.0,
-          "accepted": 666.0,
-          "tokens_per_accepted": 750750751,
+          "accepted": 672.0,
+          "tokens_per_accepted": 744047619,
           "source": "saladday Zhihu 2026-12-09 (500B / ~7 days)"
         },
         "median_known_scale_vs_m4": 0.1884,
@@ -2246,135 +2256,135 @@
         "rows": [
           {
             "id": "gemini-4-neon",
-            "accepted": 912,
-            "desk_tokens_est": 500320585584,
+            "accepted": 961,
+            "desk_tokens_est": 522494685785,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "mathbench_output_tokens_vs_m4",
             "scale_vs_m4_tpa": 0.7307,
-            "desk_usd_est": 15658598.58,
+            "desk_usd_est": 16352584.29,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 548597133
+            "tokens_per_accepted_est": 543698945
           },
           {
             "id": "claude-opus-5-5",
-            "accepted": 447,
-            "desk_tokens_est": 63222875753,
+            "accepted": 495,
+            "desk_tokens_est": 69386803058,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
             "scale_vs_m4_tpa": 0.1884,
-            "desk_usd_est": 2915652.65,
+            "desk_usd_est": 3199914.81,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 141438201
+            "tokens_per_accepted_est": 140175360
           },
           {
             "id": "claude-fable-5-2",
-            "accepted": 383,
-            "desk_tokens_est": 14281720569,
+            "accepted": 394,
+            "desk_tokens_est": 14560722850,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
             "scale_vs_m4_tpa": 0.0497,
-            "desk_usd_est": 1073010.47,
+            "desk_usd_est": 1093972.4,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 37289088
+            "tokens_per_accepted_est": 36956149
           },
           {
             "id": "gpt-6.2-astra",
             "accepted": 973,
-            "desk_tokens_est": 68842772587,
+            "desk_tokens_est": 68228104974,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "mathbench_output_tokens_vs_m4",
             "scale_vs_m4_tpa": 0.0942,
-            "desk_usd_est": 4492815.66,
+            "desk_usd_est": 4452701.24,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 70753106
+            "tokens_per_accepted_est": 70121382
           },
           {
             "id": "gpt-6",
-            "accepted": 1544,
-            "desk_tokens_est": 218380582021,
+            "accepted": 1823,
+            "desk_tokens_est": 255539680755,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "median_known_bench_scale_vs_m4",
             "scale_vs_m4_tpa": 0.1884,
-            "desk_usd_est": 7508422.8,
+            "desk_usd_est": 8786037.42,
             "desk_usd_method": "median_board_mathbench_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 141438201
+            "tokens_per_accepted_est": 140175360
           },
           {
             "id": "gemini-3.1-pro",
             "accepted": 127,
-            "desk_tokens_est": 17962651500,
+            "desk_tokens_est": 17802270683,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "median_known_bench_scale_vs_m4",
             "scale_vs_m4_tpa": 0.1884,
-            "desk_usd_est": 617596.95,
+            "desk_usd_est": 612082.69,
             "desk_usd_method": "median_board_mathbench_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 141438201
+            "tokens_per_accepted_est": 140175360
           },
           {
             "id": "minimax-m4",
-            "accepted": 666,
+            "accepted": 672,
             "desk_tokens_est": 500000000000,
             "desk_tokens_confidence": "self_report",
             "desk_tokens_method": "saladday_zhihu_500B",
             "scale_vs_m4_tpa": 1.0,
             "desk_usd_est": 7644185.15,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 750750751
+            "tokens_per_accepted_est": 744047619
           },
           {
             "id": "gpt-6.3-astra",
-            "accepted": 696,
-            "desk_tokens_est": 77506987183,
+            "accepted": 1039,
+            "desk_tokens_est": 114670609154,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "mathbench_output_tokens_vs_m4",
             "scale_vs_m4_tpa": 0.1483,
-            "desk_usd_est": 9024795.16,
+            "desk_usd_est": 13352070.52,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 111360614
+            "tokens_per_accepted_est": 110366323
           },
           {
             "id": "gpt-6.2-sol",
-            "accepted": 322,
-            "desk_tokens_est": 27906909123,
+            "accepted": 333,
+            "desk_tokens_est": 28602569929,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "mathbench_output_tokens_vs_m4",
             "scale_vs_m4_tpa": 0.1154,
-            "desk_usd_est": 443014.98,
+            "desk_usd_est": 454058.41,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 86667420
+            "tokens_per_accepted_est": 85893603
           },
           {
             "id": "gemini-4-carbon",
             "accepted": 140,
-            "desk_tokens_est": 71446785062,
+            "desk_tokens_est": 70808867338,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "mathbench_output_tokens_vs_m4",
             "scale_vs_m4_tpa": 0.6798,
-            "desk_usd_est": 2456503.53,
+            "desk_usd_est": 2434570.46,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 510334179
+            "tokens_per_accepted_est": 505777624
           },
           {
             "id": "gpt-6.1-sol",
             "accepted": 58,
-            "desk_tokens_est": 10613660423,
+            "desk_tokens_est": 10518895598,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
             "scale_vs_m4_tpa": 0.2437,
-            "desk_usd_est": 191259.5,
+            "desk_usd_est": 189551.83,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 182994145
+            "tokens_per_accepted_est": 181360269
           },
           {
             "id": "claude-sonnet-5-5",
             "accepted": 29,
-            "desk_tokens_est": 6582906648,
+            "desk_tokens_est": 6524130695,
             "desk_tokens_confidence": "estimate",
             "desk_tokens_method": "proofbench_tokens_per_test_vs_m4",
             "scale_vs_m4_tpa": 0.3024,
-            "desk_usd_est": 178139.33,
+            "desk_usd_est": 176548.8,
             "desk_usd_method": "mathbench_implied_usd_per_MTok_x_est_tokens",
-            "tokens_per_accepted_est": 226996781
+            "tokens_per_accepted_est": 224970024
           }
         ],
         "note": "Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accepted) × (ProofBench or MathBench token intensity vs M4; else median known scale). USD uses MathBench implied $/MTok × estimated tokens when available, else board median $/MTok. These are public-data proxies, not platform /usage ledgers."
@@ -2414,19 +2424,22 @@
         "note": "Desk goldbach-proofs tree is not fully public with per-proof Model: headers. This sample is a public-mirror proxy only."
       },
       "commit_model_sample": {
-        "sample_id": "public-commit-model-2026-12-13",
+        "sample_id": "public-commit-model-2026-12-13-window",
         "source": {
           "repo": "CGandGameEngineLearner/goldbach-proofs",
           "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs",
           "signal": "Commit message fields Model: / Kind: / Contributor: / Harness: (platform CI template)",
           "window": {
-            "first": "2026-12-06T11:13:37+08:00",
+            "first": "2026-12-06T00:31:23+08:00",
             "last": "2026-12-13T15:08:35+08:00"
-          }
+          },
+          "window_filter": "commits with date >= 2026-12-06 (Model: header era)"
         },
         "n_commits_scanned": 14762,
+        "n_commits_in_window": 6062,
         "n_commits_with_model": 4141,
         "model_tag_share": 0.2805,
+        "model_tag_share_in_window": 0.6831,
         "by_model_commit_counts": {
           "gpt-6": 732,
           "gemini-4-neon": 639,
@@ -2502,9 +2515,213 @@
           "anontokyo-4-sakiko": 1.0,
           "minimax-m3-pro": 1.0,
           "e2e-multifile": 1.0,
-          "e2e-grh-route": 1.0
+          "e2e-grh-route": 1.0,
+          "e2e-std-cache": 1.0,
+          "doubao-agent": 1.0,
+          "xiaomi/mimo-v2.6-pro": 1.0,
+          "clawsgo-1.5-lithium": 1.0,
+          "deepseek-v4-flash": 1.0,
+          "hy4flash": 1.0,
+          "claude-sonnet-5-5": 0.8412,
+          "gemini-3-pro": 0.8347,
+          "gpt-5": 0.68,
+          "minimax-m4": 0.5737,
+          "gemini-4": 0.5,
+          "openai/gpt-6": 0.5,
+          "gpt-6-astra": 0.4306,
+          "gpt-6.1-sol": 0.4067,
+          "glm-5.4": 0.3203,
+          "gemini-4-carbon": 0.2278,
+          "gemini-4-hydrogen": 0.2,
+          "gemini-3.1-pro": 0.1665,
+          "claude-fable-5-2": 0.162,
+          "deepseek-v4.1-flash": 0.1613,
+          "gpt-6.2-sol": 0.1581,
+          "claude-opus-5-5": 0.1372,
+          "gpt-6.2-astra": 0.0827,
+          "deepseek-flash": 0.0799,
+          "gpt-6.3-astra": 0.0716,
+          "unknown": 0.0433,
+          "gpt-6": 0.0329,
+          "gemini-4-neon": 0.0293
         },
-        "note": "Proxy for per-proof model attribution from public git commit messages after the desk started emitting Model: headers (~2026-12-06). This is NOT a Lean-file Model: header scan; pre-window commits (~72%) remain unlabeled. unknown and harness aliases stay as labeled."
+        "note": "Window-filtered proxy: among commits on/after 2026-12-06, Model: tag share is dense; lifetime share remains diluted by pre-window unlabeled history. Not a Lean-file header scan."
+      },
+      "board_commit_concordance": {
+        "n_overlap": 12,
+        "spearman": {
+          "rho": 0.9301,
+          "n": 12,
+          "ci_low": 0.7619,
+          "ci_high": 1.0,
+          "method": "bootstrap_1000",
+          "bootstrap_ok": 1000
+        },
+        "largest_rank_gaps": [
+          {
+            "id": "minimax-m4",
+            "board_accepted": 672,
+            "commit_model_count": 99,
+            "board_rank": 5,
+            "commit_rank": 8,
+            "rank_gap": -3
+          },
+          {
+            "id": "gpt-6.2-sol",
+            "board_accepted": 333,
+            "commit_model_count": 208,
+            "board_rank": 8,
+            "commit_rank": 6,
+            "rank_gap": 2
+          },
+          {
+            "id": "gemini-4-neon",
+            "board_accepted": 961,
+            "commit_model_count": 639,
+            "board_rank": 4,
+            "commit_rank": 2,
+            "rank_gap": 2
+          },
+          {
+            "id": "gpt-6.3-astra",
+            "board_accepted": 1039,
+            "commit_model_count": 479,
+            "board_rank": 2,
+            "commit_rank": 3,
+            "rank_gap": -1
+          },
+          {
+            "id": "gpt-6.2-astra",
+            "board_accepted": 973,
+            "commit_model_count": 452,
+            "board_rank": 3,
+            "commit_rank": 4,
+            "rank_gap": -1
+          },
+          {
+            "id": "claude-opus-5-5",
+            "board_accepted": 495,
+            "commit_model_count": 244,
+            "board_rank": 6,
+            "commit_rank": 5,
+            "rank_gap": 1
+          },
+          {
+            "id": "gpt-6.1-sol",
+            "board_accepted": 58,
+            "commit_model_count": 30,
+            "board_rank": 11,
+            "commit_rank": 11,
+            "rank_gap": 0
+          },
+          {
+            "id": "gpt-6",
+            "board_accepted": 1823,
+            "commit_model_count": 732,
+            "board_rank": 1,
+            "commit_rank": 1,
+            "rank_gap": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": "minimax-m4",
+            "board_accepted": 672,
+            "commit_model_count": 99,
+            "board_rank": 5,
+            "commit_rank": 8,
+            "rank_gap": -3
+          },
+          {
+            "id": "gpt-6.2-sol",
+            "board_accepted": 333,
+            "commit_model_count": 208,
+            "board_rank": 8,
+            "commit_rank": 6,
+            "rank_gap": 2
+          },
+          {
+            "id": "gemini-4-neon",
+            "board_accepted": 961,
+            "commit_model_count": 639,
+            "board_rank": 4,
+            "commit_rank": 2,
+            "rank_gap": 2
+          },
+          {
+            "id": "gpt-6.3-astra",
+            "board_accepted": 1039,
+            "commit_model_count": 479,
+            "board_rank": 2,
+            "commit_rank": 3,
+            "rank_gap": -1
+          },
+          {
+            "id": "gpt-6.2-astra",
+            "board_accepted": 973,
+            "commit_model_count": 452,
+            "board_rank": 3,
+            "commit_rank": 4,
+            "rank_gap": -1
+          },
+          {
+            "id": "claude-opus-5-5",
+            "board_accepted": 495,
+            "commit_model_count": 244,
+            "board_rank": 6,
+            "commit_rank": 5,
+            "rank_gap": 1
+          },
+          {
+            "id": "gpt-6.1-sol",
+            "board_accepted": 58,
+            "commit_model_count": 30,
+            "board_rank": 11,
+            "commit_rank": 11,
+            "rank_gap": 0
+          },
+          {
+            "id": "gpt-6",
+            "board_accepted": 1823,
+            "commit_model_count": 732,
+            "board_rank": 1,
+            "commit_rank": 1,
+            "rank_gap": 0
+          },
+          {
+            "id": "gemini-4-carbon",
+            "board_accepted": 140,
+            "commit_model_count": 82,
+            "board_rank": 9,
+            "commit_rank": 9,
+            "rank_gap": 0
+          },
+          {
+            "id": "gemini-3.1-pro",
+            "board_accepted": 127,
+            "commit_model_count": 62,
+            "board_rank": 10,
+            "commit_rank": 10,
+            "rank_gap": 0
+          },
+          {
+            "id": "claude-sonnet-5-5",
+            "board_accepted": 29,
+            "commit_model_count": 23,
+            "board_rank": 12,
+            "commit_rank": 12,
+            "rank_gap": 0
+          },
+          {
+            "id": "claude-fable-5-2",
+            "board_accepted": 394,
+            "commit_model_count": 166,
+            "board_rank": 7,
+            "commit_rank": 7,
+            "rank_gap": 0
+          }
+        ],
+        "note": "Spearman between desk self-report accepted counts and public git Model: commit tallies on overlapping ids. Large |rank_gap| or low ρ is a contamination signal (P4), not proof of either ledger."
       },
       "pairwise_proxy": {
         "n_votes": 28,
@@ -2513,14 +2730,14 @@
       }
     },
     "freeze_protocol": {
-      "snapshot_id": "goldbach-2026-12-13-eval-l2-refresh",
-      "frozen_at": "2026-12-13T15:08:13+08:00",
+      "snapshot_id": "goldbach-2026-12-13-eval-l2-sota-refresh",
+      "frozen_at": "2026-12-13T23:31:33+08:00",
       "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
       "timezone_label": "Asia/Shanghai",
       "note": "Reports are reproducible for a fixed snapshot id; re-fetching live desk APIs yields a new freeze and must bump snapshot.id."
     }
   },
   "warnings": [],
-  "verdict": "Conformance L2 on snapshot goldbach-2026-12-13-eval-l2-refresh. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.497 CI[0.0286,0.8]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=12. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
+  "verdict": "Conformance L2 on snapshot goldbach-2026-12-13-eval-l2-sota-refresh. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.5455 CI[0.1,0.8036]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=12. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.",
   "disclaimer": "AISEval does not emit a single model IQ score. Incentive rankings are Axis C, not Axis A. Recognition, credits, and responsibility remain separate ledgers. Responsibility rests with named humans, never with a model. Token/cost figures are reported as an efficiency channel and are never collapsed into capability."
 }

@@ -1,18 +1,21 @@
 {
-  "id": "public-commit-model-2026-12-13",
-  "frozen_at": "2026-12-13T15:10:00+08:00",
+  "id": "public-commit-model-2026-12-13-window",
+  "frozen_at": "2026-12-13T23:31:33+08:00",
   "source": {
     "repo": "CGandGameEngineLearner/goldbach-proofs",
     "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs",
     "signal": "Commit message fields Model: / Kind: / Contributor: / Harness: (platform CI template)",
     "window": {
-      "first": "2026-12-06T11:13:37+08:00",
+      "first": "2026-12-06T00:31:23+08:00",
       "last": "2026-12-13T15:08:35+08:00"
-    }
+    },
+    "window_filter": "commits with date >= 2026-12-06 (Model: header era)"
   },
   "n_commits_scanned": 14762,
+  "n_commits_in_window": 6062,
   "n_commits_with_model": 4141,
   "model_tag_share": 0.2805,
+  "model_tag_share_in_window": 0.6831,
   "by_model_commit_counts": {
     "gpt-6": 732,
     "gemini-4-neon": 639,
@@ -88,7 +91,35 @@
     "anontokyo-4-sakiko": 1.0,
     "minimax-m3-pro": 1.0,
     "e2e-multifile": 1.0,
-    "e2e-grh-route": 1.0
+    "e2e-grh-route": 1.0,
+    "e2e-std-cache": 1.0,
+    "doubao-agent": 1.0,
+    "xiaomi/mimo-v2.6-pro": 1.0,
+    "clawsgo-1.5-lithium": 1.0,
+    "deepseek-v4-flash": 1.0,
+    "hy4flash": 1.0,
+    "claude-sonnet-5-5": 0.8412,
+    "gemini-3-pro": 0.8347,
+    "gpt-5": 0.68,
+    "minimax-m4": 0.5737,
+    "gemini-4": 0.5,
+    "openai/gpt-6": 0.5,
+    "gpt-6-astra": 0.4306,
+    "gpt-6.1-sol": 0.4067,
+    "glm-5.4": 0.3203,
+    "gemini-4-carbon": 0.2278,
+    "gemini-4-hydrogen": 0.2,
+    "gemini-3.1-pro": 0.1665,
+    "claude-fable-5-2": 0.162,
+    "deepseek-v4.1-flash": 0.1613,
+    "gpt-6.2-sol": 0.1581,
+    "claude-opus-5-5": 0.1372,
+    "gpt-6.2-astra": 0.0827,
+    "deepseek-flash": 0.0799,
+    "gpt-6.3-astra": 0.0716,
+    "unknown": 0.0433,
+    "gpt-6": 0.0329,
+    "gemini-4-neon": 0.0293
   },
-  "note": "Proxy for per-proof model attribution from public git commit messages after the desk started emitting Model: headers (~2026-12-06). This is NOT a Lean-file Model: header scan; pre-window commits (~72%) remain unlabeled. unknown and harness aliases stay as labeled."
+  "note": "Window-filtered proxy: among commits on/after 2026-12-06, Model: tag share is dense; lifetime share remains diluted by pre-window unlabeled history. Not a Lean-file header scan."
 }

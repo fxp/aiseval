@@ -24,7 +24,7 @@ aiseval score examples/goldbach_full_snapshot.json
 pytest && ruff check .
 ```
 
-**v1.1.0** adds capability **rank stability** (weight leave-one-out + model bootstrap), Spearman **bootstrap CIs**, confounder sensitivity tables, offline **sandbox** probes for multi-party/requester paths, and a local Lean `Model:` / signer parser. Public freezes also ingest a **git commit `Model:`** tally from `goldbach-proofs` (partial substitute while Lean file headers stay sparse). v1.0.0 already shipped composite **v2**, analytical §5 probes, efficiency channel, and Elo helpers. Accepted volume, incentive points, and desk tokens stay **out** of capability raw. Goldbach public-desk evaluation reaches **L2** (rule fails P4/P5 by design); L3 needs pairwise votes the desk does not publish.
+**v1.1.0** adds capability **rank stability** (weight leave-one-out + model bootstrap), Spearman **bootstrap CIs**, confounder sensitivity tables, offline **sandbox** probes for multi-party/requester paths, and a local Lean `Model:` / signer parser. Public freezes also ingest a **git commit `Model:`** tally (lifetime vs post-2026-12-06 window densification) and a **board↔commit concordance** diagnostic for self-report contamination, plus an Agents4Science-style **stage-gate** map on public counts. v1.0.0 already shipped composite **v2**, analytical §5 probes, efficiency channel, and Elo helpers. Accepted volume, incentive points, and desk tokens stay **out** of capability raw. Goldbach public-desk evaluation reaches **L2** (rule fails P4/P5 by design); L3 needs pairwise votes the desk does not publish.
 
 ## What “SOTA” means here
 
