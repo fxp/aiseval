@@ -49,3 +49,11 @@ Mark the thread goal **complete** only when:
 4. This file’s “out of scope” table still matches `coverage.missing_fields`.
 
 Until A10 + CI are verified on the latest commit, the goal remains **open**.
+
+## E. Verification log
+
+| When (Asia/Shanghai) | Commit / deploy | Evidence |
+| --- | --- | --- |
+| 2026-12-13 23:36 | PR HEAD `f562e4e` CI 9/9 SUCCESS; site Deploy `390b5f52` success | Live artifact shows `goldbach-2026-12-13-eval-l2-sota-refresh`, Spearman≈0.55, concordance≈0.93, Model×Harness diagnostics; `./data/public_model_harness_sample.json` HTTP 200; `coverage.missing_fields` = Lean header / live probes / L3 votes |
+
+**Gate result:** A1–A10 verified for the standard-track claim; B1–B4 remain disclosed out-of-scope. Thread goal may be marked complete.
