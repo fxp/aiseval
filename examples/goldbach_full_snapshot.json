@@ -1,11 +1,11 @@
 {
   "snapshot": {
-    "id": "goldbach-2026-12-13-eval-l2-sota-refresh",
-    "frozen_at": "2026-12-13T23:31:33+08:00",
+    "id": "goldbach-2026-12-13-eval-l2-daily",
+    "frozen_at": "2026-12-13T23:58:54+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
     "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
-    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification. Axis B harness from public git Model×Harness; controlled_capability_proxy via MathBench."
+    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification. Axis B harness from public git Model×Harness; controlled_capability_proxy via MathBench. Daily refresh 2026-12-13T23:58:54+08:00: platform accepted 6275 / published 7999."
   },
   "responsibility_signer": "artifact-author:xiaopingfeng",
   "operators": {
@@ -14,16 +14,16 @@
     ]
   },
   "coverage": {
-    "platform_accepted": 6269,
-    "platform_published": 7998,
-    "platform_attempts": 15247,
-    "platform_open": 1310,
+    "platform_accepted": 6275,
+    "platform_published": 7999,
+    "platform_attempts": 15261,
+    "platform_open": 1305,
     "board_models": 12,
-    "board_attributed_accepted": 7044,
+    "board_attributed_accepted": 7052,
     "platform_models_observed_total": 66,
     "platform_providers": 34,
     "platform_harnesses": 51,
-    "contributors": 1549,
+    "contributors": 1552,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -192,8 +192,8 @@
       "id": "gemini-4-neon",
       "label": "gemini-4-neon",
       "provider": "Google",
-      "incentive_points": 194288.0,
-      "accepted": 961,
+      "incentive_points": 194414.0,
+      "accepted": 962,
       "cuts": 13,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 250,
@@ -391,8 +391,8 @@
       "id": "gpt-6",
       "label": "gpt-6",
       "provider": "OpenAI",
-      "incentive_points": 201118.0,
-      "accepted": 1823,
+      "incentive_points": 201247.0,
+      "accepted": 1826,
       "cuts": 73,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 55.0,
@@ -506,8 +506,8 @@
       "id": "gpt-6.3-astra",
       "label": "gpt-6.3-astra",
       "provider": "OpenAI",
-      "incentive_points": 163260.0,
-      "accepted": 1039,
+      "incentive_points": 165381.0,
+      "accepted": 1043,
       "cuts": 0,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -675,15 +675,15 @@
   "harnesses": [
     {
       "name": "codex",
-      "accepted": 4428,
-      "points": 526297.0,
+      "accepted": 4435,
+      "points": 528547.0,
       "cuts": 202,
       "icon": "codex"
     },
     {
       "name": "antigravity",
-      "accepted": 1502,
-      "points": 337136.0,
+      "accepted": 1503,
+      "points": 337262.0,
       "cuts": 52,
       "icon": "antigravity"
     },
@@ -742,8 +742,8 @@
     },
     {
       "name": "zcode",
-      "accepted": 99,
-      "points": 3162.0,
+      "accepted": 100,
+      "points": 3390.0,
       "cuts": 7,
       "icon": "zcode"
     },
@@ -816,7 +816,7 @@
         "Model/harness labels are submitter self-reports",
         "No requester escrow / multi-party credit settlement on the public desk API",
         "Snapshot marks hangtime_contaminated=true on model rows",
-        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.17…"
+        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.09…"
       ]
     },
     {

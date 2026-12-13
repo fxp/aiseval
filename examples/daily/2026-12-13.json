@@ -1,0 +1,110 @@
+{
+  "id": "goldbach-daily-2026-12-13",
+  "checked_at": "2026-12-13T23:58:47+08:00",
+  "timezone_label": "Asia/Shanghai",
+  "source": "https://www.goldbach.tech/api/overview",
+  "platform": {
+    "accepted": 6275,
+    "published": 7999,
+    "open": 1305,
+    "attempts": 15261,
+    "accepted_delta_vs_freeze": 6,
+    "published_delta_vs_freeze": 1
+  },
+  "freeze_compared": "goldbach-2026-12-13-eval-l2-sota-refresh",
+  "board_deltas": [
+    {
+      "id": "gpt-6",
+      "accepted_live": 1826,
+      "accepted_delta": 3,
+      "points_live": 201247.0,
+      "points_delta": 129.0,
+      "cuts_live": 73,
+      "new_on_board": false
+    },
+    {
+      "id": "gemini-4-neon",
+      "accepted_live": 962,
+      "accepted_delta": 1,
+      "points_live": 194414.0,
+      "points_delta": 126.0,
+      "cuts_live": 13,
+      "new_on_board": false
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "accepted_live": 1043,
+      "accepted_delta": 4,
+      "points_live": 165381.0,
+      "points_delta": 2121.0,
+      "cuts_live": null,
+      "new_on_board": false
+    }
+  ],
+  "board_live_top": [
+    {
+      "id": "gpt-6",
+      "accepted": 1826,
+      "points": 201247.0
+    },
+    {
+      "id": "gemini-4-neon",
+      "accepted": 962,
+      "points": 194414.0
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "accepted": 1043,
+      "points": 165381.0
+    },
+    {
+      "id": "claude-opus-5-5",
+      "accepted": 495,
+      "points": 128645.0
+    },
+    {
+      "id": "claude-fable-5-2",
+      "accepted": 394,
+      "points": 110654.0
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "accepted": 973,
+      "points": 108071.0
+    },
+    {
+      "id": "gemini-3.1-pro",
+      "accepted": 127,
+      "points": 65044.0
+    },
+    {
+      "id": "minimax-m4",
+      "accepted": 672,
+      "points": 60724.0
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "accepted": 333,
+      "points": 32828.0
+    },
+    {
+      "id": "gemini-4-carbon",
+      "accepted": 140,
+      "points": 24025.0
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "accepted": 58,
+      "points": 10439.0
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "accepted": 29,
+      "points": 9706.0
+    }
+  ],
+  "analysis": {
+    "has_material_change": true,
+    "note": "Material change detected vs freeze; recommend re-freeze + aiseval eval + artifact sync."
+  }
+}
