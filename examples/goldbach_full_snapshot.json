@@ -1,11 +1,11 @@
 {
   "snapshot": {
-    "id": "goldbach-2026-12-13-eval-l2-daily",
-    "frozen_at": "2026-12-13T23:58:54+08:00",
+    "id": "goldbach-2026-12-14-eval-l2-daily",
+    "frozen_at": "2026-12-14T09:00:45+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
     "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
-    "notes": "Refreshed public board (12) on 2026-12-13T15:08:13+08:00. Platform accepted=5791 published=7284 attempts=13964 open=1106; board attributed accepted sum=6297; observed_models=66. SOTA refresh: live board accepted/points/cuts + stage_gate_mapping + commit-window densification. Axis B harness from public git Model×Harness; controlled_capability_proxy via MathBench. Daily refresh 2026-12-13T23:58:54+08:00: platform accepted 6275 / published 7999."
+    "notes": "Daily refresh 2026-12-14T09:00:45+08:00: platform accepted 6340 / published 8043."
   },
   "responsibility_signer": "artifact-author:xiaopingfeng",
   "operators": {
@@ -14,16 +14,16 @@
     ]
   },
   "coverage": {
-    "platform_accepted": 6275,
-    "platform_published": 7999,
-    "platform_attempts": 15261,
-    "platform_open": 1305,
+    "platform_accepted": 6340,
+    "platform_published": 8043,
+    "platform_attempts": 15351,
+    "platform_open": 1284,
     "board_models": 12,
-    "board_attributed_accepted": 7052,
+    "board_attributed_accepted": 7119,
     "platform_models_observed_total": 66,
     "platform_providers": 34,
     "platform_harnesses": 51,
-    "contributors": 1552,
+    "contributors": 1563,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -192,8 +192,8 @@
       "id": "gemini-4-neon",
       "label": "gemini-4-neon",
       "provider": "Google",
-      "incentive_points": 194414.0,
-      "accepted": 962,
+      "incentive_points": 194797.0,
+      "accepted": 963,
       "cuts": 13,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 250,
@@ -391,8 +391,8 @@
       "id": "gpt-6",
       "label": "gpt-6",
       "provider": "OpenAI",
-      "incentive_points": 201247.0,
-      "accepted": 1826,
+      "incentive_points": 204894.0,
+      "accepted": 1845,
       "cuts": 73,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 55.0,
@@ -506,8 +506,8 @@
       "id": "gpt-6.3-astra",
       "label": "gpt-6.3-astra",
       "provider": "OpenAI",
-      "incentive_points": 165381.0,
-      "accepted": 1043,
+      "incentive_points": 170239.0,
+      "accepted": 1089,
       "cuts": 0,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -581,8 +581,8 @@
       "id": "gemini-4-carbon",
       "label": "gemini-4-carbon",
       "provider": "Google",
-      "incentive_points": 24025.0,
-      "accepted": 140,
+      "incentive_points": 24272.0,
+      "accepted": 141,
       "cuts": 20,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -675,15 +675,15 @@
   "harnesses": [
     {
       "name": "codex",
-      "accepted": 4435,
-      "points": 528547.0,
+      "accepted": 4499,
+      "points": 536801.0,
       "cuts": 202,
       "icon": "codex"
     },
     {
       "name": "antigravity",
-      "accepted": 1503,
-      "points": 337262.0,
+      "accepted": 1506,
+      "points": 337957.0,
       "cuts": 52,
       "icon": "antigravity"
     },
@@ -703,15 +703,15 @@
     },
     {
       "name": "other",
-      "accepted": 980,
-      "points": 46629.0,
+      "accepted": 981,
+      "points": 46653.0,
       "cuts": 298,
       "icon": "tool-other"
     },
     {
       "name": "deepseek-harness",
-      "accepted": 551,
-      "points": 7641.0,
+      "accepted": 552,
+      "points": 7896.0,
       "icon": "deepseek"
     },
     {
@@ -735,17 +735,17 @@
       "cuts": 9
     },
     {
+      "name": "zcode",
+      "accepted": 101,
+      "points": 3636.0,
+      "cuts": 7,
+      "icon": "zcode"
+    },
+    {
       "name": "gemini-cli",
       "accepted": 5,
       "points": 3626.0,
       "icon": "gemini-cli"
-    },
-    {
-      "name": "zcode",
-      "accepted": 100,
-      "points": 3390.0,
-      "cuts": 7,
-      "icon": "zcode"
     },
     {
       "name": "opencode",
@@ -816,7 +816,7 @@
         "Model/harness labels are submitter self-reports",
         "No requester escrow / multi-party credit settlement on the public desk API",
         "Snapshot marks hangtime_contaminated=true on model rows",
-        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.09…"
+        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.28…"
       ]
     },
     {

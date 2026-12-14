@@ -1,0 +1,122 @@
+{
+  "id": "goldbach-daily-2026-12-14",
+  "checked_at": "2026-12-14T09:00:40+08:00",
+  "timezone_label": "Asia/Shanghai",
+  "source": "https://www.goldbach.tech/api/overview",
+  "platform": {
+    "accepted": 6340,
+    "published": 8043,
+    "open": 1284,
+    "attempts": 15351,
+    "accepted_delta_vs_freeze": 65,
+    "published_delta_vs_freeze": 44
+  },
+  "freeze_compared": "goldbach-2026-12-13-eval-l2-daily",
+  "board_deltas": [
+    {
+      "id": "gpt-6",
+      "accepted_live": 1845,
+      "accepted_delta": 19,
+      "points_live": 204894.0,
+      "points_delta": 3647.0,
+      "cuts_live": 73,
+      "new_on_board": false
+    },
+    {
+      "id": "gemini-4-neon",
+      "accepted_live": 963,
+      "accepted_delta": 1,
+      "points_live": 194797.0,
+      "points_delta": 383.0,
+      "cuts_live": 13,
+      "new_on_board": false
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "accepted_live": 1089,
+      "accepted_delta": 46,
+      "points_live": 170239.0,
+      "points_delta": 4858.0,
+      "cuts_live": null,
+      "new_on_board": false
+    },
+    {
+      "id": "gemini-4-carbon",
+      "accepted_live": 141,
+      "accepted_delta": 1,
+      "points_live": 24272.0,
+      "points_delta": 247.0,
+      "cuts_live": 20,
+      "new_on_board": false
+    }
+  ],
+  "board_live_top": [
+    {
+      "id": "gpt-6",
+      "accepted": 1845,
+      "points": 204894.0
+    },
+    {
+      "id": "gemini-4-neon",
+      "accepted": 963,
+      "points": 194797.0
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "accepted": 1089,
+      "points": 170239.0
+    },
+    {
+      "id": "claude-opus-5-5",
+      "accepted": 495,
+      "points": 128645.0
+    },
+    {
+      "id": "claude-fable-5-2",
+      "accepted": 394,
+      "points": 110654.0
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "accepted": 973,
+      "points": 108071.0
+    },
+    {
+      "id": "gemini-3.1-pro",
+      "accepted": 127,
+      "points": 65044.0
+    },
+    {
+      "id": "minimax-m4",
+      "accepted": 672,
+      "points": 60724.0
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "accepted": 333,
+      "points": 32828.0
+    },
+    {
+      "id": "gemini-4-carbon",
+      "accepted": 141,
+      "points": 24272.0
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "accepted": 58,
+      "points": 10439.0
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "accepted": 29,
+      "points": 9706.0
+    }
+  ],
+  "analysis": {
+    "has_material_change": true,
+    "refreshed": true,
+    "new_freeze_id": "goldbach-2026-12-14-eval-l2-daily",
+    "note": "Re-froze + probe-eval + report sync after material board deltas (gpt-6/+19, gpt-6.3-astra/+46, neon/+1, carbon/+1).",
+    "completed_at": "2026-12-14T09:01:00+08:00"
+  }
+}

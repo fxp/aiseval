@@ -1,7 +1,7 @@
-# AISEval report — `goldbach-2026-12-13-eval-l2-daily`
+# AISEval report — `goldbach-2026-12-14-eval-l2-daily`
 
 - Standard: **aiseval 1.1.0** (L2)
-- Frozen: 2026-12-13T23:58:54+08:00 · rules `goldbach-desk-hangtime-3min+heartbeat-1h`
+- Frozen: 2026-12-14T09:00:45+08:00 · rules `goldbach-desk-hangtime-3min+heartbeat-1h`
 - Source: https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance
 
 ## Disclaimer
@@ -10,7 +10,7 @@ AISEval does not emit a single model IQ score. Incentive rankings are Axis C, no
 
 ## Verdict
 
-Conformance L2 on snapshot goldbach-2026-12-13-eval-l2-daily. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.5455 CI[0.1,0.8036]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=12. rank stability: bootstrap Kendall τ≈0.8717 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
+Conformance L2 on snapshot goldbach-2026-12-14-eval-l2-daily. n_models=12 (board). capability composite=v2 (weights {'external_lean': 3.0, 'novelty': 1.5, 'anti_copy': 1.5, 'reuse': 1.0, 'cut_survival': 1.0, 'milestone': 0.5, 'refute': 0.5}). incentive↔lean Spearman=0.5455 CI[0.1,0.8036]. probe battery complete=True pass=False (fail=2, blocked=5). coverage: deep_metrics=7, external_lean=10, desk_token_models=12. rank stability: bootstrap Kendall τ≈0.872 (top1 retention=0.65); LOO min τ=0.3846 flips=2. Token gap: Platform has no /usage ledger. M4 has a self-reported 500B desk total; other models use accepted×(M4 tpa)×(ProofBench/MathBench intensity vs M4). USD uses MathBench implied $/MTok × estimated tokens when available. High account concentration (≥70%) on: gemini-4-neon, gpt-6.2-sol, gpt-6, gpt-6.2-astra, claude-opus-5-5, minimax-m4. Incentive rule FAILS probe battery on: P4_self_report_model, P5_delay_for_hangtime.
 
 ## Formula
 
@@ -20,8 +20,8 @@ Conformance L2 on snapshot goldbach-2026-12-13-eval-l2-daily. n_models=12 (board
 
 ## Coverage
 
-- Platform accepted / published / attempts: 6275 / 7999 / 15261
-- Board models: 12 · attributed accepted sum: 7052
+- Platform accepted / published / attempts: 6340 / 8043 / 15351
+- Board models: 12 · attributed accepted sum: 7119
 - Deep metrics models: claude-fable-5-2, claude-opus-5-5, gemini-4-neon, gpt-6, gpt-6.2-astra, gpt-6.2-sol, minimax-m4
 - External Lean models: claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, gemini-4-carbon, gemini-4-neon, gpt-6.1-sol, gpt-6.2-astra, gpt-6.2-sol, gpt-6.3-astra, minimax-m4
 - Desk token models: minimax-m4
@@ -39,7 +39,7 @@ Conformance L2 on snapshot goldbach-2026-12-13-eval-l2-daily. n_models=12 (board
 | claude-fable-5-2 | 54.5 | 55.32 | 41.6 | 49.5 | 16.7 | 7.9 | 0 | — |
 | claude-sonnet-5-5 | 45.5 | 51.7 | 35.6 | — | — | 0.0 | 0 | — |
 | claude-opus-5-5 | 36.4 | 50.68 | 36.4 | 39 | 14.3 | 4.1 | 0 | 1 |
-| gemini-4-carbon | 27.3 | 48.58 | 35.6 | — | — | 12.5 | 0 | — |
+| gemini-4-carbon | 27.3 | 48.6 | 35.6 | — | — | 12.4 | 0 | — |
 | gpt-6.1-sol | 18.2 | 48.28 | 31.6 | — | — | 1.7 | 0 | — |
 | minimax-m4 | 9.1 | 31.39 | 26.8 | 22.0 | 59.7 | 60.9 | 72 | 0 |
 | gemini-3.1-pro | 0.0 | 0.0 | — | — | — | 0.0 | 0 | — |
@@ -48,15 +48,15 @@ Conformance L2 on snapshot goldbach-2026-12-13-eval-l2-daily. n_models=12 (board
 
 | Model | Desk tokens | Conf. | Desk USD est. | Acc/TB | MB $/cell | Lean/USD | PB tokens |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| gpt-6.3-astra | 115112074444 | estimate | 13403474.07 | 9060.735 | 6.88 | 20.494 | — |
-| gemini-4-neon | 523038384730 | estimate | 16369600.51 | 1839.2532 | 9.11 | 9.879 | — |
+| gpt-6.3-astra | 120188925283 | estimate | 13994614.82 | 9060.735 | 6.88 | 20.494 | — |
+| gemini-4-neon | 523582083674 | estimate | 16386616.72 | 1839.2532 | 9.11 | 9.879 | — |
 | gpt-6.2-sol | 28602569929 | estimate | 454058.41 | 11642.3105 | 0.73 | 132.877 | — |
-| gpt-6 | 255960206835 | estimate | 8800496.07 | 7133.9214 | — | — | — |
+| gpt-6 | 258623538669 | estimate | 8892067.5 | 7133.9214 | — | — | — |
 | gpt-6.2-astra | 68228104974 | estimate | 4452701.24 | 14260.9853 | 2.45 | 44.082 | — |
 | claude-fable-5-2 | 14560722850 | estimate | 1093972.4 | 27059.0962 | 17.58 | 5.916 | 69040.0 |
 | claude-sonnet-5-5 | 6524130695 | estimate | 176548.8 | 4445.0366 | 11.77 | 7.562 | 420280.0 |
 | claude-opus-5-5 | 69386803058 | estimate | 3199914.81 | 7133.9214 | 9.41 | 9.671 | 261870.0 |
-| gemini-4-carbon | 70808867338 | estimate | 2434570.46 | 1977.1535 | 9.31 | 9.56 | — |
+| gemini-4-carbon | 71314644962 | estimate | 2451960.25 | 1977.1535 | 9.31 | 9.56 | — |
 | gpt-6.1-sol | 10518895598 | estimate | 189551.83 | 5513.8868 | 0.77 | 102.597 | 338810.0 |
 | minimax-m4 | 500000000000 | self_report | 7644185.15 | 1344.0 | 6.09 | 11.002 | 1390000.0 |
 | gemini-3.1-pro | 17802270683 | estimate | 612082.69 | 7133.9214 | — | — | — |
@@ -89,15 +89,15 @@ _Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accept
 
 | Model | Incentive points | Accepted | Pts/acc | Cut rate % |
 | --- | ---: | ---: | ---: | ---: |
-| gpt-6.3-astra | 165381.0 | 1043 | 158.56 | 0.0 |
-| gemini-4-neon | 194414.0 | 962 | 202.09 | 1.3 |
+| gpt-6.3-astra | 170239.0 | 1089 | 156.33 | 0.0 |
+| gemini-4-neon | 194797.0 | 963 | 202.28 | 1.3 |
 | gpt-6.2-sol | 32828.0 | 333 | 98.58 | 5.4 |
-| gpt-6 | 201247.0 | 1826 | 110.21 | 3.8 |
+| gpt-6 | 204894.0 | 1845 | 111.05 | 3.8 |
 | gpt-6.2-astra | 108071.0 | 973 | 111.07 | 5.3 |
 | claude-fable-5-2 | 110654.0 | 394 | 280.85 | 2.2 |
 | claude-sonnet-5-5 | 9706.0 | 29 | 334.69 | 0.0 |
 | claude-opus-5-5 | 128645.0 | 495 | 259.89 | 6.6 |
-| gemini-4-carbon | 24025.0 | 140 | 171.61 | 12.5 |
+| gemini-4-carbon | 24272.0 | 141 | 172.14 | 12.4 |
 | gpt-6.1-sol | 10439.0 | 58 | 179.98 | 1.7 |
 | minimax-m4 | 60724.0 | 672 | 90.36 | 2.5 |
 | gemini-3.1-pro | 65044.0 | 127 | 512.16 | 0.0 |
@@ -119,7 +119,7 @@ _Desk token totals other than M4 are extrapolated: accepted × (M4 tokens/accept
 
 ## Diagnostics — rank stability & confounders
 
-- Bootstrap Kendall τ (capability ranks): `0.8717` CI95 [0.6061, 1.0] · top1 retention `0.65`
+- Bootstrap Kendall τ (capability ranks): `0.872` CI95 [0.6061, 1.0] · top1 retention `0.65`
 - Leave-one-out weights: min τ `0.3846` · top1 flips `2` (baseline top1 `gpt-6.3-astra`)
 - Hang-time strip proxy Kendall(incentive ranks, accepted ranks) = `0.7273`
 - Self-report model ids: Capability composite prefers external Lean / deep metrics; desk self-report ids still contaminate any narrative that quotes the platform model board as Axis A.
