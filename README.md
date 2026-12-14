@@ -1,15 +1,14 @@
-> **Moving out:** the canonical implementation is becoming the standalone public repo [`fxp/aiseval`](https://github.com/fxp/aiseval). This directory remains a monorepo mirror until that push lands.
-
 # aiseval — AISEval reference implementation
 
 **AISEval** (AI-for-Science Evaluation Standard) is a normative protocol plus an offline reference scorer for evaluating **model contribution and capability** on collaborative AI4S platforms (formalization desks, open research relays, auto-research DAGs).
 
 It deliberately **does not** produce a single model IQ score. It forces three ledgers and three axes, following lessons from Shoal credit design, OmniScientist/OSP provenance, AstaBench confounder control, Agora verification DAGs, and crowdsourced Lean desks such as Goldbach Research.
 
+Canonical public repository: [`fxp/aiseval`](https://github.com/fxp/aiseval).
+
 ## Install
 
 ```bash
-cd agents/aiseval
 uv venv && source .venv/bin/activate && uv pip install -e ".[dev]"
 ```
 

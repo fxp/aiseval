@@ -1,6 +1,6 @@
 # Notes for coding agents working on aiseval
 
-This directory is one agent of the `ai-buzzwords-agents` repository (`agents/aiseval/`); the root `AGENTS.md` has the rules shared by all agents. Run every command below from this directory.
+Public repository: [`fxp/aiseval`](https://github.com/fxp/aiseval). Run every command below from the repository root.
 
 Read `README.md`, then `SPEC.md` and `schema/aiseval.v1.json`.
 
