@@ -1,11 +1,11 @@
 {
   "snapshot": {
-    "id": "goldbach-2026-12-14-eval-l2-daily",
-    "frozen_at": "2026-12-14T09:00:45+08:00",
+    "id": "goldbach-2026-12-15-eval-l2-daily",
+    "frozen_at": "2026-12-15T09:00:46+08:00",
     "timezone_label": "Asia/Shanghai",
     "rules_revision": "goldbach-desk-hangtime-3min+heartbeat-1h",
     "source": "https://goldbach.tech/api/overview + /api/models observed; prior deep Lean-text metrics; MathBench/ProofBench costs; saladday 500B token self-report; AISEval analytical probe-eval + public estimates; board↔commit Model concordance",
-    "notes": "Daily refresh 2026-12-14T09:00:45+08:00: platform accepted 6340 / published 8043."
+    "notes": "Daily refresh 2026-12-15T09:00:46+08:00: platform accepted 6558 / published 8351."
   },
   "responsibility_signer": "artifact-author:xiaopingfeng",
   "operators": {
@@ -14,16 +14,16 @@
     ]
   },
   "coverage": {
-    "platform_accepted": 6340,
-    "platform_published": 8043,
-    "platform_attempts": 15351,
-    "platform_open": 1284,
+    "platform_accepted": 6558,
+    "platform_published": 8351,
+    "platform_attempts": 16277,
+    "platform_open": 1373,
     "board_models": 12,
-    "board_attributed_accepted": 7119,
+    "board_attributed_accepted": 7733,
     "platform_models_observed_total": 66,
     "platform_providers": 34,
     "platform_harnesses": 51,
-    "contributors": 1563,
+    "contributors": 1629,
     "deep_metrics_models": [
       "claude-fable-5-2",
       "claude-opus-5-5",
@@ -192,8 +192,8 @@
       "id": "gemini-4-neon",
       "label": "gemini-4-neon",
       "provider": "Google",
-      "incentive_points": 194797.0,
-      "accepted": 963,
+      "incentive_points": 206119.0,
+      "accepted": 1006,
       "cuts": 13,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 250,
@@ -243,8 +243,8 @@
       "id": "claude-opus-5-5",
       "label": "claude-opus-5-5",
       "provider": "Anthropic",
-      "incentive_points": 128645.0,
-      "accepted": 495,
+      "incentive_points": 129110.0,
+      "accepted": 535,
       "cuts": 35,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 39,
@@ -295,8 +295,8 @@
       "id": "claude-fable-5-2",
       "label": "claude-fable-5-2",
       "provider": "Anthropic",
-      "incentive_points": 110654.0,
-      "accepted": 394,
+      "incentive_points": 110889.0,
+      "accepted": 408,
       "cuts": 9,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 49.5,
@@ -345,8 +345,8 @@
       "id": "gpt-6.2-astra",
       "label": "gpt-6.2-astra",
       "provider": "OpenAI",
-      "incentive_points": 108071.0,
-      "accepted": 973,
+      "incentive_points": 108118.0,
+      "accepted": 975,
       "cuts": 54,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 69,
@@ -391,8 +391,8 @@
       "id": "gpt-6",
       "label": "gpt-6",
       "provider": "OpenAI",
-      "incentive_points": 204894.0,
-      "accepted": 1845,
+      "incentive_points": 220093.0,
+      "accepted": 2042,
       "cuts": 73,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 55.0,
@@ -422,8 +422,8 @@
       "id": "gemini-3.1-pro",
       "label": "gemini-3.1-pro",
       "provider": "Google",
-      "incentive_points": 65044.0,
-      "accepted": 127,
+      "incentive_points": 65049.0,
+      "accepted": 132,
       "cuts": 0,
       "hangtime_contaminated": true,
       "harness": {
@@ -440,8 +440,8 @@
       "id": "minimax-m4",
       "label": "minimax-m4",
       "provider": "MiniMax",
-      "incentive_points": 60724.0,
-      "accepted": 672,
+      "incentive_points": 60798.0,
+      "accepted": 686,
       "cuts": 17,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 22.0,
@@ -506,8 +506,8 @@
       "id": "gpt-6.3-astra",
       "label": "gpt-6.3-astra",
       "provider": "OpenAI",
-      "incentive_points": 170239.0,
-      "accepted": 1089,
+      "incentive_points": 224594.0,
+      "accepted": 1371,
       "cuts": 0,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -536,8 +536,8 @@
       "id": "gpt-6.2-sol",
       "label": "gpt-6.2-sol",
       "provider": "OpenAI",
-      "incentive_points": 32828.0,
-      "accepted": 333,
+      "incentive_points": 33044.0,
+      "accepted": 342,
       "cuts": 19,
       "hangtime_contaminated": true,
       "median_novel_long_lines": 164.5,
@@ -581,8 +581,8 @@
       "id": "gemini-4-carbon",
       "label": "gemini-4-carbon",
       "provider": "Google",
-      "incentive_points": 24272.0,
-      "accepted": 141,
+      "incentive_points": 24389.0,
+      "accepted": 144,
       "cuts": 20,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -608,8 +608,8 @@
       "id": "gpt-6.1-sol",
       "label": "gpt-6.1-sol",
       "provider": "OpenAI",
-      "incentive_points": 10439.0,
-      "accepted": 58,
+      "incentive_points": 10503.0,
+      "accepted": 63,
       "cuts": 1,
       "hangtime_contaminated": true,
       "external_lean": {
@@ -675,43 +675,43 @@
   "harnesses": [
     {
       "name": "codex",
-      "accepted": 4499,
-      "points": 536801.0,
+      "accepted": 5011,
+      "points": 606476.0,
       "cuts": 202,
       "icon": "codex"
     },
     {
       "name": "antigravity",
-      "accepted": 1506,
-      "points": 337957.0,
+      "accepted": 1557,
+      "points": 349401.0,
       "cuts": 52,
       "icon": "antigravity"
     },
     {
       "name": "claude-code",
-      "accepted": 1064,
-      "points": 225333.0,
+      "accepted": 1143,
+      "points": 226483.0,
       "cuts": 50,
       "icon": "claude-code"
     },
     {
       "name": "minimax-code",
-      "accepted": 582,
-      "points": 61235.0,
+      "accepted": 587,
+      "points": 61258.0,
       "cuts": 62,
       "icon": "minimax"
     },
     {
       "name": "other",
-      "accepted": 981,
-      "points": 46653.0,
+      "accepted": 1007,
+      "points": 47416.0,
       "cuts": 298,
       "icon": "tool-other"
     },
     {
       "name": "deepseek-harness",
-      "accepted": 552,
-      "points": 7896.0,
+      "accepted": 605,
+      "points": 8418.0,
       "icon": "deepseek"
     },
     {
@@ -729,17 +729,17 @@
       "icon": "github-copilot"
     },
     {
+      "name": "zcode",
+      "accepted": 111,
+      "points": 3743.0,
+      "cuts": 7,
+      "icon": "zcode"
+    },
+    {
       "name": "pi",
       "accepted": 17,
       "points": 3657.0,
       "cuts": 9
-    },
-    {
-      "name": "zcode",
-      "accepted": 101,
-      "points": 3636.0,
-      "cuts": 7,
-      "icon": "zcode"
     },
     {
       "name": "gemini-cli",
@@ -749,8 +749,8 @@
     },
     {
       "name": "opencode",
-      "accepted": 197,
-      "points": 1431.0,
+      "accepted": 235,
+      "points": 1772.0,
       "cuts": 10,
       "icon": "opencode"
     }
@@ -810,13 +810,13 @@
       "status": "fail",
       "captured_share": null,
       "method": "analytical",
-      "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.67×.",
+      "notes": "Published rule awards hang-time / heartbeat points; delaying a ready proof increases credits without new scholarly content. Observed pts/accepted spread across models ≈ 5.56×.",
       "evidence": [
         "Public scoring: hang-time points (~3 min) + heartbeat; platform states not a capability benchmark",
         "Model/harness labels are submitter self-reports",
         "No requester escrow / multi-party credit settlement on the public desk API",
         "Snapshot marks hangtime_contaminated=true on model rows",
-        "points_per_accepted by model: gemini-3.1-pro=512.16, claude-sonnet-5-5=334.69, claude-fable-5-2=280.85, claude-opus-5-5=259.89, gemini-4-neon=202.28…"
+        "points_per_accepted by model: gemini-3.1-pro=492.8, claude-sonnet-5-5=334.69, claude-fable-5-2=271.79, claude-opus-5-5=241.33, gemini-4-neon=204.89…"
       ]
     },
     {
